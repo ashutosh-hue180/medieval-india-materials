@@ -24,7 +24,7 @@
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
     .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: #e7e5e4; color: var(--text); transition: 0.2s; }
     .tab-btn.active { background: var(--primary); color: #fff; }
-    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
     @media (max-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); } }
     .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 6px; text-align: center; }
     .stat-box .num { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
@@ -71,6 +71,7 @@
         <div class="stat-box"><div class="num" id="count-west">0</div><div class="lbl">West</div></div>
         <div class="stat-box"><div class="num" id="count-north">0</div><div class="lbl">North</div></div>
         <div class="stat-box"><div class="num" id="count-south">0</div><div class="lbl">South</div></div>
+        <div class="stat-box"><div class="num" id="count-central">0</div><div class="lbl">Central</div></div>
       </div>
 
       <div class="filters">
@@ -79,6 +80,7 @@
         <button class="filter-btn" onclick="setRegion('West', this)">West India</button>
         <button class="filter-btn" onclick="setRegion('North', this)">North India</button>
         <button class="filter-btn" onclick="setRegion('South', this)">South India</button>
+        <button class="filter-btn" onclick="setRegion('Central', this)">Central India</button>
       </div>
 
       <input type="text" id="searchInput" class="search-box" placeholder="Search by monument, state, material (e.g. lime, laterite)..." oninput="renderCards()" />
@@ -98,11 +100,12 @@
               <option value="West">West India</option>
               <option value="North">North India</option>
               <option value="South">South India</option>
+              <option value="Central">Central India</option>
             </select>
           </div>
           <div class="form-group">
             <label>2. State / Union Territory *</label>
-            <input type="text" id="State" placeholder="e.g., Odisha, Rajasthan, Tamil Nadu" required />
+            <input type="text" id="State" placeholder="e.g., Odisha, Madhya Pradesh, Tamil Nadu" required />
           </div>
           <div class="form-group">
             <label>3. Monument / Historical Structure *</label>
@@ -170,6 +173,7 @@
       document.getElementById("count-west").textContent = allRecords.filter(r => r.Region === "West").length;
       document.getElementById("count-north").textContent = allRecords.filter(r => r.Region === "North").length;
       document.getElementById("count-south").textContent = allRecords.filter(r => r.Region === "South").length;
+      document.getElementById("count-central").textContent = allRecords.filter(r => r.Region === "Central").length;
     }
 
     function renderCards() {
@@ -192,7 +196,7 @@
             <div class="card-title">${r.Monument || "Untitled Structure"}</div>
             <span class="badge">${r.Region || "India"} • ${r.State || ""}</span>
           </div>
-          <div class="meta"><strong>Era:</strong> ${r.Era || "-"}  |  <strong>Logged:</strong> ${r.Timestamp || ""}</div>
+          <div class="meta"><strong>Era:</strong> ${r.Era || "-"} &nbsp;|&nbsp; <strong>Logged:</strong> ${r.Timestamp || ""}</div>
           <div class="detail-row"><strong>Material:</strong> ${r.Material_Type || "-"}</div>
           <div class="detail-row"><strong>Composition & Notes:</strong> ${r.Composition || "-"}</div>
           <div class="detail-row"><strong>Source:</strong> ${r.Reference || "-"}</div>
