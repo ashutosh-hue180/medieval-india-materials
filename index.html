@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building Materials in Medieval India | NIT Rourkela</title>
+  <style>
+    :root {
+      --primary: #7c2d12;
+      --primary-light: #9a3412;
+      --bg: #fafaf9;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+    header { background: var(--primary); color: #fff; padding: 20px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    header h1 { font-size: 1.35rem; font-weight: 700; margin-bottom: 4px; }
+    header p { font-size: 0.85rem; opacity: 0.9; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: #e7e5e4; color: var(--text); transition: 0.2s; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 6px; text-align: center; }
+    .stat-box .num { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .filter-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); font-size: 0.82rem; cursor: pointer; font-weight: 500; }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-box { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; font-size: 0.92rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+    .badge { background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 12px; white-space: nowrap; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .detail-row { font-size: 0.88rem; margin-bottom: 4px; }
+    .detail-row strong { color: var(--text); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    .form-group textarea { min-height: 75px; resize: vertical; }
+    .submit-btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg { margin-top: 10px; text-align: center; font-size: 0.9rem; font-weight: 600; }
+    .hidden { display: none; }
+    .loader { text-align: center; padding: 30px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Building Materials in Medieval India</h1>
+    <p>Department of Civil Engineering • NIT Rourkela</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('explore')">Explore Database</button>
+      <button class="tab-btn" onclick="switchTab('add')">+ Add New Record</button>
+    </div>
+
+    <!-- EXPLORE SECTION -->
+    <div id="explore-section">
+      <div class="stats">
+        <div class="stat-box"><div class="num" id="count-all">0</div><div class="lbl">Total</div></div>
+        <div class="stat-box"><div class="num" id="count-east">0</div><div class="lbl">East</div></div>
+        <div class="stat-box"><div class="num" id="count-west">0</div><div class="lbl">West</div></div>
+        <div class="stat-box"><div class="num" id="count-north">0</div><div class="lbl">North</div></div>
+        <div class="stat-box"><div class="num" id="count-south">0</div><div class="lbl">South</div></div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="setRegion('All', this)">All Regions</button>
+        <button class="filter-btn" onclick="setRegion('East', this)">East India</button>
+        <button class="filter-btn" onclick="setRegion('West', this)">West India</button>
+        <button class="filter-btn" onclick="setRegion('North', this)">North India</button>
+        <button class="filter-btn" onclick="setRegion('South', this)">South India</button>
+      </div>
+
+      <input type="text" id="searchInput" class="search-box" placeholder="Search by monument, state, material (e.g. lime, laterite)..." oninput="renderCards()" />
+
+      <div id="records-list" class="loader">Loading recorded materials...</div>
+    </div>
+
+    <!-- ADD RECORD SECTION -->
+    <div id="add-section" class="hidden">
+      <div class="card">
+        <form id="materialForm" onsubmit="submitRecord(event)">
+          <div class="form-group">
+            <label>1. Geographical Region *</label>
+            <select id="Region" required>
+              <option value="">-- Select Region --</option>
+              <option value="East">East India</option>
+              <option value="West">West India</option>
+              <option value="North">North India</option>
+              <option value="South">South India</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>2. State / Union Territory *</label>
+            <input type="text" id="State" placeholder="e.g., Odisha, Rajasthan, Tamil Nadu" required />
+          </div>
+          <div class="form-group">
+            <label>3. Monument / Historical Structure *</label>
+            <input type="text" id="Monument" placeholder="e.g., Konark Sun Temple" required />
+          </div>
+          <div class="form-group">
+            <label>4. Era / Dynasty / Century *</label>
+            <input type="text" id="Era" placeholder="e.g., 13th Century CE (Eastern Ganga Dynasty)" required />
+          </div>
+          <div class="form-group">
+            <label>5. Primary Building Material *</label>
+            <input type="text" id="Material_Type" placeholder="e.g., Laterite & Khondalite Stone, Lime-Surkhi Mortar" required />
+          </div>
+          <div class="form-group">
+            <label>6. Composition, Mix Ratio & Engineering Notes *</label>
+            <textarea id="Composition" placeholder="Describe mortar mix, organic additives (jaggery/urad dal), stone joinery, or durability observations..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>7. Literature Source / Reference *</label>
+            <input type="text" id="Reference" placeholder="e.g., ASI Report / Journal paper / Field survey" required />
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">Save Record to Database</button>
+          <div id="statusMsg" class="status-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
+    let allRecords = [];
+    let currentRegion = "All";
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", (tab === "explore" && i === 0) || (tab === "add" && i === 1));
+      });
+      document.getElementById("explore-section").classList.toggle("hidden", tab !== "explore");
+      document.getElementById("add-section").classList.toggle("hidden", tab !== "add");
+    }
+
+    function setRegion(region, btn) {
+      currentRegion = region;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    }
+
+    async function fetchRecords() {
+      const listEl = document.getElementById("records-list");
+      listEl.innerHTML = '<div class="loader">Fetching records from Google Sheets...</div>';
+      try {
+        const res = await fetch(SCRIPT_URL);
+        allRecords = await res.json();
+        updateStats();
+        renderCards();
+      } catch (err) {
+        listEl.innerHTML = '<div class="loader">Unable to load records. Check internet or Apps Script permissions.</div>';
+      }
+    }
+
+    function updateStats() {
+      document.getElementById("count-all").textContent = allRecords.length;
+      document.getElementById("count-east").textContent = allRecords.filter(r => r.Region === "East").length;
+      document.getElementById("count-west").textContent = allRecords.filter(r => r.Region === "West").length;
+      document.getElementById("count-north").textContent = allRecords.filter(r => r.Region === "North").length;
+      document.getElementById("count-south").textContent = allRecords.filter(r => r.Region === "South").length;
+    }
+
+    function renderCards() {
+      const listEl = document.getElementById("records-list");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = allRecords.filter(r => {
+        const matchRegion = currentRegion === "All" || r.Region === currentRegion;
+        const text = `${r.Monument} ${r.State} ${r.Era} ${r.Material_Type} ${r.Composition} ${r.Reference}`.toLowerCase();
+        return matchRegion && text.includes(query);
+      }).reverse();
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="loader">No records found for this filter. Click "+ Add New Record" to log the first entry!</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">${r.Monument || "Untitled Structure"}</div>
+            <span class="badge">${r.Region || "India"} • ${r.State || ""}</span>
+          </div>
+          <div class="meta"><strong>Era:</strong> ${r.Era || "-"}  |  <strong>Logged:</strong> ${r.Timestamp || ""}</div>
+          <div class="detail-row"><strong>Material:</strong> ${r.Material_Type || "-"}</div>
+          <div class="detail-row"><strong>Composition & Notes:</strong> ${r.Composition || "-"}</div>
+          <div class="detail-row"><strong>Source:</strong> ${r.Reference || "-"}</div>
+        </div>
+      `).join("");
+    }
+
+    async function submitRecord(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const msg = document.getElementById("statusMsg");
+      btn.disabled = true;
+      btn.textContent = "Saving to Google Sheet...";
+      msg.textContent = "";
+
+      const payload = {
+        Region: document.getElementById("Region").value,
+        State: document.getElementById("State").value,
+        Monument: document.getElementById("Monument").value,
+        Era: document.getElementById("Era").value,
+        Material_Type: document.getElementById("Material_Type").value,
+        Composition: document.getElementById("Composition").value,
+        Reference: document.getElementById("Reference").value
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        msg.style.color = "#15803d";
+        msg.textContent = "Saved successfully! Switching to database view...";
+        document.getElementById("materialForm").reset();
+        await fetchRecords();
+        setTimeout(() => {
+          msg.textContent = "";
+          switchTab("explore");
+        }, 1200);
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Error saving record. Please try again.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Record to Database";
+      }
+    }
+
+    fetchRecords();
+  </script>
+</body>
+</html>
