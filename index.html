@@ -10,530 +10,408 @@
   <style>
     :root {
       --primary: #7c2d12;
-      --primary-hover: #9a3412;
-      --primary-soft: #fff7ed;
-      --accent: #b45309;
+      --primary-light: #9a3412;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
       --bg: #fafaf9;
       --surface: #ffffff;
       --text: #1c1917;
-      --text-secondary: #44403c;
-      --text-muted: #78716c;
+      --text-secondary: #57534e;
       --border: #e7e5e4;
-      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
-      --shadow-md: 0 10px 28px rgba(28, 25, 23, 0.12);
-      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      padding-bottom: 56px;
     }
 
-    /* Header */
     header {
-      background: linear-gradient(135deg, #431407 0%, #7c2d12 100%);
-      color: #ffffff;
-      padding: 28px 20px 24px;
-      border-bottom: 4px solid #d97706;
-    }
-
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .inst-tag {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      color: #fde68a;
-    }
-
-    h1 {
-      font-family: 'Merriweather', Georgia, serif;
-      font-size: clamp(1.45rem, 3vw, 2.05rem);
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 0.98rem;
-      color: #fed7aa;
-      max-width: 780px;
-    }
-
-    /* Top Action Bar */
-    .nav-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .tab-group, .util-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-radius: 9px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .btn.active, .btn-primary {
       background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.88rem;
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1180px;
-      margin: 24px auto 48px;
-      padding: 0 20px;
-    }
-
-    /* Insights Drawer */
-    .insights-panel {
-      display: none;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .insights-panel.open { display: block; }
-
-    .insights-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .insights-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .active-slice-readout {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--primary-soft);
-      border: 1px solid #fed7aa;
-      padding: 5px 14px;
-      border-radius: 999px;
-    }
-
-    .insights-body {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .donut-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      flex-shrink: 0;
-    }
-
-    .donut-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
+      color: #fff;
+      padding: 24px 16px;
       text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
-
-    .donut-num {
-      font-size: 1.5rem;
+    header h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.45rem;
       font-weight: 700;
-      line-height: 1.1;
-      color: var(--text);
+      margin-bottom: 4px;
     }
+    header p { font-size: 0.86rem; opacity: 0.92; }
 
-    .donut-lbl {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
 
-    .legend-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .legend-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #fafaf9;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .legend-pill:hover, .legend-pill.highlighted {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      transform: translateY(-1px);
-    }
-
-    .legend-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* Search & Filter Toolbar */
-    .toolbar {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr auto;
-      gap: 10px;
-      align-items: center;
-    }
-
-    @media (max-width: 960px) {
-      .toolbar { grid-template-columns: 1fr 1fr; }
-      .toolbar .search-box { grid-column: 1 / -1; }
-    }
-
-    @media (max-width: 560px) {
-      .toolbar { grid-template-columns: 1fr; }
-    }
-
-    input[type="text"], input[type="url"], input[type="password"], select, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      font-size: 0.96rem;
-      font-family: inherit;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      background: #ffffff;
-      color: var(--text);
-      transition: border-color 0.15s;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      overflow: hidden;
-    }
-
-    .view-toggle button {
-      border: none;
-      background: var(--surface);
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text-secondary);
-    }
-
-    .view-toggle button.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    /* Status Bar */
-    .status-strip {
+    /* Clean Top Navigation Bar */
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-      font-size: 0.95rem;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .segmented-tabs {
+      display: inline-flex;
+      background: #e7e5e4;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .tab-btn {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-secondary);
+      transition: 0.18s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-pill {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      background: #f5f5f4;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .sync-pill:hover { background: #e7e5e4; }
+
+    .ghost-btn {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .ghost-btn:hover { background: #f5f5f4; border-color: #a8a29e; }
+    .ghost-btn.active-toggle { background: var(--accent-soft); border-color: #fcd34d; color: #92400e; }
+    .ghost-btn.danger { color: #b91c1c; border-color: #fecaca; }
+    .ghost-btn.danger:hover { background: #fef2f2; }
+
+    /* Unified Interactive Region Filter Strip */
+    .region-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) { .region-strip { grid-template-columns: repeat(3, 1fr); } }
+    .region-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .region-tile:hover { border-color: #d6d3d1; transform: translateY(-1px); }
+    .region-tile.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .region-tile .num {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .region-tile.active .num { color: #fff; }
+    .region-tile .lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .region-tile.active .lbl { color: #fde68a; }
+
+    /* Collapsible Analytics Drawer */
+    .insights-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 720px) { .insights-drawer { grid-template-columns: 1fr; } }
+    .insight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .insight-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--text-secondary);
     }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 20px;
+    .insight-readout {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
-
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
+    .dist-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 6px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: #e7e5e4;
+      cursor: pointer;
     }
+    .dist-seg { transition: opacity 0.15s, transform 0.15s; height: 100%; }
+    .dist-seg:hover { opacity: 0.85; }
+    .seg-east { background: #d97706; }
+    .seg-west { background: #0f766e; }
+    .seg-north { background: #1d4ed8; }
+    .seg-south { background: #7c2d12; }
+    .seg-central { background: #4d7c0f; }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-photo {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      background: #f5f5f4;
-      border-bottom: 1px solid var(--border);
-      display: block;
-    }
-
-    .card-body {
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .badge-row {
+    .legend {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin-top: 9px;
     }
-
-    .badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.01em;
-    }
-
-    .badge-region { background: #fef3c7; color: #92400e; }
-    .badge-era { background: #f5f5f4; color: #44403c; }
-    .badge-mat { background: #ffedd5; color: #9a3412; }
-
-    .card-title {
-      font-size: 1.16rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text);
-    }
-
-    .card-meta {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .card-field {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-    }
-
-    .card-field strong {
-      color: var(--text);
-    }
-
-    .clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-footer {
-      margin-top: auto;
-      padding: 12px 20px;
-      background: #fafaf9;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
+    .legend-item {
+      display: inline-flex;
       align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .legend-item:hover, .legend-item.selected {
+      background: var(--accent-soft);
+      border-color: #fcd34d;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    .mat-pills-summary { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mat-chip {
+      font-size: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mat-chip:hover { background: var(--accent-soft); border-color: #fcd34d; }
+
+    /* Streamlined Single-Row Search & Filter Bar */
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr auto;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 18px;
+      align-items: center;
     }
+    @media (max-width: 820px) { .search-toolbar { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .search-toolbar { grid-template-columns: 1fr; } }
 
-    mark {
-      background: #fde047;
-      color: #1c1917;
-      padding: 0 2px;
-      border-radius: 3px;
-    }
-
-    /* Table View */
-    .table-wrap {
-      display: none;
+    .search-box, .select-control {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
+      color: var(--text);
       box-shadow: var(--shadow-sm);
     }
+    .search-box:focus, .select-control:focus { outline: 2px solid rgba(124, 45, 18, 0.2); border-color: var(--primary); }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-    }
-
-    th, td {
-      padding: 13px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: #f5f5f4;
-      font-weight: 700;
-      color: var(--text);
+    .reset-btn {
+      padding: 9px 12px;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      background: #fff7ed;
+      color: #9a3412;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
       white-space: nowrap;
     }
 
-    tr:hover td { background: #fffbeb; }
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
 
-    /* Form View */
-    .form-card {
+    mark { background: #fde68a; color: #1c1917; padding: 0 2px; border-radius: 3px; }
+
+    /* Record Cards */
+    .card {
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      max-width: 820px;
-      margin: 0 auto;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 680px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-
-    .form-full { grid-column: 1 / -1; }
-
-    label {
-      display: block;
-      font-size: 0.94rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .helper-text {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .guide-box {
-      display: none;
-      background: #fffbeb;
-      border: 1.5px solid #fcd34d;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 12px;
-      font-size: 0.92rem;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
     }
+    .card-body-split {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    @media (max-width: 640px) {
+      .card-body-split { flex-direction: column; }
+    }
+    .card-main { flex: 1; min-width: 0; }
+    .card-thumb {
+      width: 140px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .card-thumb { width: 100%; height: 170px; }
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .meta {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .detail-grid { display: grid; gap: 6px; font-size: 0.88rem; }
+    .detail-row strong { color: var(--text); font-weight: 600; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .card-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    .mini-btn:hover { background: var(--accent-soft); }
 
-    .guide-box.open { display: block; }
-
-    /* Glossary Section */
-    .glossary-section {
-      margin-top: 38px;
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       box-shadow: var(--shadow-sm);
     }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f5f5f4; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    tr:hover td { background: #fafaf9; }
+    .table-thumb {
+      width: 56px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      display: block;
+      cursor: pointer;
+    }
 
-    .glossary-toggle {
+    /* Materials Reference & Glossary */
+    .glossary-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .glossary-header {
       width: 100%;
       background: #f5f5f4;
       border: none;
-      padding: 18px 22px;
+      padding: 13px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -541,949 +419,1078 @@
       text-align: left;
       font-family: inherit;
     }
-
-    .glossary-toggle h2 {
-      font-size: 1.12rem;
-      font-weight: 700;
+    .glossary-header h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 0.96rem;
       color: var(--primary);
     }
-
-    .glossary-toggle span {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
+    .glossary-header span {
+      font-size: 0.78rem;
       font-weight: 600;
+      color: var(--text-secondary);
     }
-
     .glossary-grid {
-      display: none;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
-      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
       border-top: 1px solid var(--border);
     }
-
-    .glossary-grid.open { display: grid; }
-
-    .glossary-item {
+    .glossary-card {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 15px 16px;
-      background: #fafaf9;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      border-radius: 8px;
+      padding: 12px 14px;
     }
-
-    .glossary-item-head {
+    .glossary-card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
+      margin-bottom: 5px;
     }
-
-    .glossary-item h3 {
-      font-size: 1rem;
+    .glossary-card h4 {
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text);
     }
-
-    .usage-chip {
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #fed7aa;
-      padding: 2px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .glossary-item p {
-      font-size: 0.9rem;
+    .glossary-card p {
+      font-size: 0.8rem;
       color: var(--text-secondary);
       line-height: 1.5;
     }
 
-    /* Modal */
+    /* Form Styling */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-top h2 { font-size: 1.06rem; color: var(--primary); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 12px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: 2px solid rgba(124, 45, 18, 0.2);
+      border-color: var(--primary);
+    }
+    .form-group textarea { min-height: 85px; resize: vertical; }
+    .dup-warn {
+      font-size: 0.78rem;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 5px 9px;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .submit-btn:hover { background: var(--primary-light); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg { margin-top: 10px; text-align: center; font-size: 0.88rem; font-weight: 600; }
+
+    /* Modal Backdrop & Dialog */
     .modal-backdrop {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.58);
-      z-index: 100;
-      padding: 20px;
-      overflow-y: auto;
+      background: rgba(28, 25, 23, 0.55);
+      display: flex;
       align-items: center;
       justify-content: center;
+      padding: 16px;
+      z-index: 1000;
     }
-
-    .modal-backdrop.open { display: flex; }
-
     .modal-box {
       background: var(--surface);
-      border-radius: 14px;
-      max-width: 680px;
+      border-radius: 12px;
+      max-width: 620px;
       width: 100%;
-      padding: 24px 26px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
     }
-
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 12px;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
     }
-
-    .modal-close {
-      background: #f5f5f4;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .modal-photo {
+    .modal-header h3 { font-family: 'Merriweather', Georgia, serif; color: var(--primary); font-size: 1.12rem; }
+    .close-x { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-secondary); line-height: 1; }
+    .spec-photo {
       width: 100%;
-      max-height: 280px;
+      max-height: 260px;
       object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 16px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-    }
-
-    .spec-row {
       margin-bottom: 12px;
-      font-size: 0.98rem;
     }
+    .guide-list { padding-left: 18px; font-size: 0.88rem; display: grid; gap: 8px; color: var(--text); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 
-    .spec-label {
-      font-weight: 700;
-      color: var(--primary);
-      display: block;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #1c1917;
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .hidden { display: none !important; }
+    .loader { text-align: center; padding: 36px 16px; color: var(--text-secondary); font-size: 0.9rem; }
 
     footer {
-      text-align: center;
-      padding: 24px 20px 36px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      max-width: 1080px;
+      margin: 28px auto 0;
+      padding: 14px 16px 0;
       border-top: 1px solid var(--border);
-      background: var(--surface);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
     }
 
     @media print {
-      .nav-bar, .toolbar, .card-footer, .util-group, .btn, footer { display: none !important; }
+      body { background: #fff; padding: 0; }
+      header { background: #fff !important; color: #000 !important; border-bottom: 2px solid #7c2d12; box-shadow: none; padding: 12px 0; }
+      header p { color: #333; }
+      .top-bar, .search-toolbar, .card-btns, .no-print, .modal-backdrop { display: none !important; }
       .glossary-grid { display: grid !important; }
-      body { background: #ffffff; }
+      .region-tile, .insights-drawer, .card, .table-wrap { box-shadow: none; border-color: #ccc; }
+      .container { max-width: 100%; padding: 10px 0; }
     }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <span class="inst-tag">Department of Civil Engineering • NIT Rourkela</span>
+  <header>
     <h1>Building Materials in Medieval India</h1>
-    <p class="subtitle">A structured civil engineering archive of historic stones, lime-surkhi binders, organic bio-additives, and masonry techniques across Indian regions.</p>
-  </div>
-</header>
+    <p>Department of Civil Engineering • NIT Rourkela</p>
+  </header>
 
-<nav class="nav-bar">
-  <div class="nav-inner">
-    <div class="tab-group">
-      <button class="btn active" id="tabExplore" onclick="switchTab('explore')">📚 Explore Database</button>
-      <button class="btn" id="tabAdd" onclick="switchTab('add')">➕ Add New Record</button>
-    </div>
-    <div class="util-group">
-      <button class="btn" onclick="openOverviewModal()">ℹ️ Overview</button>
-      <button class="btn" id="btnInsights" onclick="toggleInsights()">📊 Insights</button>
-      <button class="btn" onclick="exportCSV()">⬇️ Export CSV</button>
-      <button class="btn" onclick="window.print()">🖨️ Print</button>
-    </div>
-  </div>
-</nav>
-
-<main>
-  <!-- EXPLORE VIEW -->
-  <section id="exploreView">
-    <!-- Collapsible Insights Panel -->
-    <div class="insights-panel" id="insightsPanel">
-      <div class="insights-header">
-        <span class="insights-title">Regional Distribution of Logged Monuments</span>
-        <span class="active-slice-readout" id="sliceReadout">Tap or hover a region to inspect share</span>
+  <div class="container">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="segmented-tabs">
+        <button class="tab-btn active" onclick="switchTab('explore')">Explore Database</button>
+        <button class="tab-btn" onclick="switchTab('add')">+ Add New Record</button>
       </div>
-      <div class="insights-body">
-        <div class="donut-wrap">
-          <svg id="donutSvg" width="148" height="148" viewBox="0 0 148 148"></svg>
-          <div class="donut-center">
-            <span class="donut-num" id="donutTotal">0</span>
-            <span class="donut-lbl">Records</span>
-          </div>
+      <div class="utility-actions" id="explore-actions">
+        <span class="sync-pill" id="syncStatus" onclick="fetchRecords(true)" title="Click to refresh from Google Sheets">Syncing...</span>
+        <button class="ghost-btn" id="insightsToggleBtn" onclick="toggleInsights()">Insights</button>
+        <button class="ghost-btn" id="viewToggleBtn" onclick="toggleView()">Table View</button>
+        <button class="ghost-btn" onclick="exportCSV()">Export CSV</button>
+        <button class="ghost-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <!-- EXPLORE SECTION -->
+    <div id="explore-section">
+      <!-- UNIFIED REGION FILTER + KPI STRIP -->
+      <div class="region-strip">
+        <div class="region-tile active" data-region="All" onclick="setRegion('All', this)">
+          <div class="num" id="count-all">0</div>
+          <div class="lbl">All Regions</div>
         </div>
-        <div class="legend-grid" id="legendGrid"></div>
+        <div class="region-tile" data-region="East" onclick="setRegion('East', this)">
+          <div class="num" id="count-east">0</div>
+          <div class="lbl">East India</div>
+        </div>
+        <div class="region-tile" data-region="West" onclick="setRegion('West', this)">
+          <div class="num" id="count-west">0</div>
+          <div class="lbl">West India</div>
+        </div>
+        <div class="region-tile" data-region="North" onclick="setRegion('North', this)">
+          <div class="num" id="count-north">0</div>
+          <div class="lbl">North India</div>
+        </div>
+        <div class="region-tile" data-region="South" onclick="setRegion('South', this)">
+          <div class="num" id="count-south">0</div>
+          <div class="lbl">South India</div>
+        </div>
+        <div class="region-tile" data-region="Central" onclick="setRegion('Central', this)">
+          <div class="num" id="count-central">0</div>
+          <div class="lbl">Central India</div>
+        </div>
       </div>
-    </div>
 
-    <!-- Search & Filter Toolbar -->
-    <div class="toolbar">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search monument, city, binder (e.g. surkhi, jaggery, khondalite)..." oninput="renderRecords()" />
-      </div>
-      <select id="regionFilter" onchange="renderRecords()">
-        <option value="">All Regions</option>
-        <option value="East India">East India</option>
-        <option value="West India">West India</option>
-        <option value="North India">North India</option>
-        <option value="South India">South India</option>
-        <option value="Central India">Central India</option>
-      </select>
-      <select id="eraFilter" onchange="renderRecords()">
-        <option value="">All Medieval Eras</option>
-        <option value="Early">Early Medieval (6th–12th C.)</option>
-        <option value="Late">Late Medieval (13th–18th C.)</option>
-      </select>
-      <select id="materialFilter" onchange="renderRecords()">
-        <option value="">All Material Classes</option>
-        <option value="Stone">Stone Masonry</option>
-        <option value="Lime & Surkhi">Lime & Surkhi</option>
-        <option value="Brick">Burnt Brick</option>
-        <option value="Plaster">Plaster & Stucco</option>
-        <option value="Metal/Timber">Metal / Timber</option>
-      </select>
-      <div class="view-toggle">
-        <button id="btnCardView" class="active" onclick="setViewMode('card')">Cards</button>
-        <button id="btnTableView" onclick="setViewMode('table')">Table</button>
-      </div>
-    </div>
-
-    <div class="status-strip">
-      <span id="recordCountText">Loading database records...</span>
-      <button class="btn btn-sm" id="btnResetFilters" style="display:none;" onclick="resetFilters()">Clear Filters</button>
-    </div>
-
-    <!-- Card View Container -->
-    <div class="cards-grid" id="cardsGrid"></div>
-
-    <!-- Table View Container -->
-    <div class="table-wrap" id="tableWrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Monument & Location</th>
-            <th>Region & Era</th>
-            <th>Primary Material</th>
-            <th>Composition & Engineering Notes</th>
-            <th>Reference</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-
-    <!-- Collapsible Materials Reference & Glossary -->
-    <section class="glossary-section">
-      <button class="glossary-toggle" onclick="toggleGlossary()">
+      <!-- COLLAPSIBLE ANALYTICS DRAWER -->
+      <div class="insights-drawer hidden" id="insightsDrawer">
         <div>
-          <h2>📖 Materials Reference & Engineering Glossary</h2>
-          <span>Plain-language guide to traditional binders, stones, and additives used in medieval India</span>
+          <div class="insight-header">
+            <span class="insight-title">Regional Share</span>
+            <span class="insight-readout" id="regionReadout">Tap/hover a zone</span>
+          </div>
+          <div class="dist-bar">
+            <div class="dist-seg seg-east" id="bar-east" style="width: 20%" onmouseenter="inspectRegion('East')" onclick="inspectRegion('East')"></div>
+            <div class="dist-seg seg-west" id="bar-west" style="width: 20%" onmouseenter="inspectRegion('West')" onclick="inspectRegion('West')"></div>
+            <div class="dist-seg seg-north" id="bar-north" style="width: 20%" onmouseenter="inspectRegion('North')" onclick="inspectRegion('North')"></div>
+            <div class="dist-seg seg-south" id="bar-south" style="width: 20%" onmouseenter="inspectRegion('South')" onclick="inspectRegion('South')"></div>
+            <div class="dist-seg seg-central" id="bar-central" style="width: 20%" onmouseenter="inspectRegion('Central')" onclick="inspectRegion('Central')"></div>
+          </div>
+          <div class="legend" id="regionLegend"></div>
         </div>
-        <span id="glossaryArrow">Show Guide ▼</span>
-      </button>
-      <div class="glossary-grid" id="glossaryGrid"></div>
-    </section>
-  </section>
-
-  <!-- ADD / EDIT FORM VIEW -->
-  <section id="addView" style="display:none;">
-    <div class="form-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h2 id="formHeading" style="font-size:1.3rem; color:var(--primary);">Add New Monument Record</h2>
-        <button type="button" class="btn btn-sm" onclick="toggleGuide()">❓ Formatting Guide</button>
+        <div>
+          <div class="insight-header">
+            <span class="insight-title">Material Classes (Click to Filter)</span>
+          </div>
+          <div class="mat-pills-summary" id="material-summary-chips"></div>
+        </div>
       </div>
 
-      <div class="guide-box" id="guideBox">
-        <strong>Standard Entry Format:</strong><br>
-        • <strong>Monument:</strong> Official structure name (e.g., <em>Sun Temple, Konark</em>)<br>
-        • <strong>Era:</strong> Century + Dynasty (e.g., <em>13th Century CE (Eastern Ganga)</em>)<br>
-        • <strong>Composition:</strong> Specify binder ratios (e.g., <em>1:2 lime-surkhi</em>), stone mineralogy, or organic additives (<em>jaggery, urad dal, kadukkai</em>)<br>
-        • <strong>Photo URL (Optional):</strong> Direct image link (ending in <code>.jpg</code> / <code>.png</code>) from Wikimedia Commons or ASI archives.
+      <!-- SINGLE-ROW SEARCH & FILTER TOOLBAR -->
+      <div class="search-toolbar">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search monument, state, century, lime, surkhi, laterite..." oninput="renderRecords()" />
+        <select id="materialFilter" class="select-control" onchange="renderRecords()">
+          <option value="All">All Material Types</option>
+        </select>
+        <select id="sortOrder" class="select-control" onchange="renderRecords()">
+          <option value="newest">Sort: Latest Logged</option>
+          <option value="oldest">Sort: Oldest Logged</option>
+          <option value="chrono_asc">Sort: Oldest Century</option>
+          <option value="chrono_desc">Sort: Latest Century</option>
+          <option value="monument">Sort: Monument (A–Z)</option>
+          <option value="state">Sort: State (A–Z)</option>
+        </select>
+        <button class="reset-btn hidden" id="resetFiltersBtn" onclick="resetFilters()">Reset</button>
       </div>
 
-      <form id="recordForm" onsubmit="handleFormSubmit(event)">
-        <input type="hidden" id="editRowId" value="" />
+      <div class="results-meta">
+        <span id="showing-label">Showing 0 records</span>
+        <span id="active-zone-label">Zone: All Regions</span>
+      </div>
+
+      <div id="records-container" class="loader">Loading recorded materials...</div>
+
+      <!-- MATERIALS REFERENCE & GLOSSARY -->
+      <div class="glossary-box">
+        <button type="button" class="glossary-header" onclick="toggleGlossary()">
+          <h2>Materials Reference & Glossary</h2>
+          <span id="glossaryToggleLabel">Expand Reference</span>
+        </button>
+        <div class="glossary-grid hidden" id="glossaryGrid"></div>
+      </div>
+    </div>
+
+    <!-- ADD RECORD SECTION -->
+    <div id="add-section" class="hidden">
+      <div class="form-card">
+        <div class="form-top">
+          <h2>Add New Material Record</h2>
+          <button type="button" class="ghost-btn" onclick="openModal('guideModal')">? Formatting Guide</button>
+        </div>
+        <form id="materialForm" onsubmit="submitRecord(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>1. Geographical Region *</label>
+              <select id="Region" required>
+                <option value="">-- Select Region --</option>
+                <option value="East">East India</option>
+                <option value="West">West India</option>
+                <option value="North">North India</option>
+                <option value="South">South India</option>
+                <option value="Central">Central India</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>2. State / Union Territory *</label>
+              <input type="text" id="State" placeholder="e.g., Odisha, Madhya Pradesh, Tamil Nadu" required />
+            </div>
+            <div class="form-group">
+              <label>3. Monument / Historical Structure *</label>
+              <input type="text" id="Monument" placeholder="e.g., Konark Sun Temple" oninput="checkDuplicate(this.value)" required />
+              <div id="dupWarning" class="dup-warn hidden"></div>
+            </div>
+            <div class="form-group">
+              <label>4. Era / Dynasty / Century *</label>
+              <input type="text" id="Era" placeholder="e.g., 13th Century CE (Eastern Ganga Dynasty)" required />
+            </div>
+            <div class="form-group full">
+              <label>5. Primary Building Material *</label>
+              <input type="text" id="Material_Type" placeholder="e.g., Khondalite Stone, Laterite & Wrought Iron Clamps" required />
+            </div>
+            <div class="form-group full">
+              <label>6. Composition, Mix Ratio & Engineering Notes *</label>
+              <textarea id="Composition" placeholder="Describe mortar mix, organic additives (jaggery/urad dal), stone joinery, or durability observations..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label>7. Literature Source / Reference *</label>
+              <input type="text" id="Reference" placeholder="e.g., ASI Report / Journal paper / Field survey" required />
+            </div>
+            <div class="form-group">
+              <label>8. Monument Image URL (Optional)</label>
+              <input type="url" id="Image_URL" placeholder="https://upload.wikimedia.org/... (leave blank if unavailable)" />
+            </div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">Save Record to Database</button>
+          <div id="statusMsg" class="status-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL SPECS MODAL -->
+  <div id="specsModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'specsModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="specTitle">Monument Specifications</h3>
+        <button class="close-x" onclick="closeModal('specsModal')">×</button>
+      </div>
+      <div id="specBody" class="detail-grid"></div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="specCiteBtn">Copy Citation</button>
+        <button class="ghost-btn" onclick="closeModal('specsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMATTING GUIDE MODAL -->
+  <div id="guideModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'guideModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Standardized Data Entry Guidelines</h3>
+        <button class="close-x" onclick="closeModal('guideModal')">×</button>
+      </div>
+      <ol class="guide-list">
+        <li><strong>Monument Naming:</strong> Include city/district if helpful, e.g., <em>Brihadisvara Temple, Thanjavur</em>.</li>
+        <li><strong>Era / Century Format:</strong> Always use CE/BCE with dynasty in parentheses, e.g., <em>11th Century CE (Chola Dynasty)</em> so chronological sorting works cleanly.</li>
+        <li><strong>Primary Material:</strong> List main structural materials separated by commas or <code>&</code> (new materials are auto-indexed in the filter dropdown).</li>
+        <li><strong>Composition & Engineering Notes:</strong> Mention binder-to-aggregate ratios (e.g., 1:3 lime-surkhi), organic additives (jaggery, urad dal, kadukkai), joinery, or weathering behavior.</li>
+        <li><strong>Reference Format:</strong> Cite verifiable sources such as <em>ASI Conservation Report / Author (Year)</em>, <em>UNESCO World Heritage Dossier</em>, or peer-reviewed journal papers.</li>
+        <li><strong>Image URL (Optional):</strong> Paste a direct image link (ending in <code>.jpg</code> / <code>.png</code>) if available; leave blank if unavailable.</li>
+      </ol>
+      <div class="modal-actions">
+        <button class="ghost-btn" onclick="closeModal('guideModal')">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN-PROTECTED EDIT / DELETE MODAL -->
+  <div id="editModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'editModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Edit or Delete Database Record</h3>
+        <button class="close-x" onclick="closeModal('editModal')">×</button>
+      </div>
+      <form id="editForm" onsubmit="saveEditedRecord(event)">
+        <input type="hidden" id="editRow" />
         <div class="form-grid">
-          <div>
-            <label for="fMonument">Monument / Structure Name *</label>
-            <input type="text" id="fMonument" required placeholder="e.g., Brihadeeswarar Temple" />
-          </div>
-          <div>
-            <label for="fLocation">City / District & State *</label>
-            <input type="text" id="fLocation" required placeholder="e.g., Thanjavur, Tamil Nadu" />
-          </div>
-          <div>
-            <label for="fRegion">Geographical Region *</label>
-            <select id="fRegion" required>
-              <option value="East India">East India</option>
-              <option value="West India">West India</option>
-              <option value="North India">North India</option>
-              <option value="South India">South India</option>
-              <option value="Central India">Central India</option>
+          <div class="form-group">
+            <label>Region *</label>
+            <select id="editRegion" required>
+              <option value="East">East India</option>
+              <option value="West">West India</option>
+              <option value="North">North India</option>
+              <option value="South">South India</option>
+              <option value="Central">Central India</option>
             </select>
           </div>
-          <div>
-            <label for="fEra">Historical Period / Dynasty *</label>
-            <input type="text" id="fEra" required placeholder="e.g., 11th Century CE (Chola Dynasty)" />
+          <div class="form-group">
+            <label>State / UT *</label>
+            <input type="text" id="editState" required />
           </div>
-          <div>
-            <label for="fMaterialClass">Material Category *</label>
-            <select id="fMaterialClass" required>
-              <option value="Stone">Stone Masonry</option>
-              <option value="Lime & Surkhi">Lime & Surkhi</option>
-              <option value="Brick">Burnt Brick</option>
-              <option value="Plaster">Plaster & Stucco</option>
-              <option value="Metal/Timber">Metal / Timber</option>
-            </select>
+          <div class="form-group">
+            <label>Monument *</label>
+            <input type="text" id="editMonument" required />
           </div>
-          <div>
-            <label for="fPrimaryMaterial">Primary Building Material *</label>
-            <input type="text" id="fPrimaryMaterial" required placeholder="e.g., Charnockite Granite & Shell Lime Plaster" />
+          <div class="form-group">
+            <label>Era / Dynasty *</label>
+            <input type="text" id="editEra" required />
           </div>
-          <div class="form-full">
-            <label for="fComposition">Composition, Mix Ratio & Engineering Notes *</label>
-            <textarea id="fComposition" rows="4" required placeholder="Describe stone dressing, mortar mix proportions, organic additives, joinery, or laboratory characterization findings..."></textarea>
+          <div class="form-group full">
+            <label>Primary Building Material *</label>
+            <input type="text" id="editMaterial" required />
           </div>
-          <div>
-            <label for="fReference">Literature / ASI / UNESCO Reference *</label>
-            <input type="text" id="fReference" required placeholder="e.g., ASI Conservation Report / Author (Year)" />
+          <div class="form-group full">
+            <label>Composition & Engineering Notes *</label>
+            <textarea id="editComposition" required></textarea>
           </div>
-          <div>
-            <label for="fImageUrl">Monument Photo URL (Optional)</label>
-            <input type="url" id="fImageUrl" placeholder="https://upload.wikimedia.org/..." />
-            <div class="helper-text">Leave blank if no verified photo URL is available.</div>
+          <div class="form-group">
+            <label>Literature Reference *</label>
+            <input type="text" id="editReference" required />
           </div>
-          <div class="form-full" id="pinFieldWrap" style="display:none;">
-            <label for="fAdminPin">Admin PIN (Required to Save Changes) *</label>
-            <input type="password" id="fAdminPin" placeholder="Enter 4-digit Admin PIN" maxlength="8" />
+          <div class="form-group">
+            <label>Image URL (Optional)</label>
+            <input type="url" id="editImageUrl" placeholder="https://..." />
+          </div>
+          <div class="form-group full">
+            <label>Admin Security PIN (Required to Modify/Delete) *</label>
+            <input type="password" id="editPin" placeholder="Enter 4-digit Admin PIN" required />
           </div>
         </div>
-
-        <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary" id="submitBtn">Save Record to Database</button>
-          <button type="button" class="btn" onclick="cancelForm()">Cancel</button>
+        <div id="editStatusMsg" class="status-msg"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn danger" id="deleteRecordBtn" onclick="deleteRecord()">Delete Record</button>
+          <button type="button" class="ghost-btn" onclick="closeModal('editModal')">Cancel</button>
+          <button type="submit" class="ghost-btn" id="saveEditBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);">Save Changes</button>
         </div>
       </form>
     </div>
-  </section>
-</main>
-
-<!-- FULL SPECS MODAL -->
-<div class="modal-backdrop" id="specsModal" onclick="closeModalOnBackdrop(event, 'specsModal')">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div>
-        <div class="badge-row" id="modalBadges" style="margin-bottom:6px;"></div>
-        <h2 id="modalTitle" style="font-size:1.3rem;"></h2>
-        <p id="modalLoc" style="color:var(--text-muted); font-size:0.95rem;"></p>
-      </div>
-      <button class="modal-close" onclick="closeModal('specsModal')">✕ Close</button>
-    </div>
-    <img id="modalPhoto" class="modal-photo" style="display:none;" alt="Monument photograph" />
-    <div class="spec-row">
-      <span class="spec-label">Primary Building Material</span>
-      <div id="modalPrimaryMat"></div>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Composition, Mix Ratio & Engineering Notes</span>
-      <div id="modalComp" style="white-space:pre-line;"></div>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Verified Source / Reference</span>
-      <div id="modalRef"></div>
-    </div>
-    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
-      <button class="btn btn-sm" id="modalCiteBtn">📋 Copy Citation</button>
-      <button class="btn btn-sm" id="modalEditBtn">✏️ Edit Record</button>
-      <button class="btn btn-sm" id="modalDeleteBtn" style="color:#b91c1c;">🗑️ Delete</button>
-    </div>
   </div>
-</div>
 
-<!-- OVERVIEW MODAL -->
-<div class="modal-backdrop" id="overviewModal" onclick="closeModalOnBackdrop(event, 'overviewModal')">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div>
-        <span class="badge badge-region" style="margin-bottom:6px; display:inline-block;">Project Scope & Methodology</span>
-        <h2 style="font-size:1.28rem;">About This Digital Archive</h2>
-      </div>
-      <button class="modal-close" onclick="closeModal('overviewModal')">✕ Close</button>
-    </div>
-    <div class="spec-row">
-      <p>This database documents the material science and structural engineering behind <strong>Medieval Indian Architecture (6th to 18th Century CE)</strong> across five geographical zones.</p>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Historical Classification</span>
-      <p>• <strong>Early Medieval (6th–12th Century CE):</strong> Dry ashlar stone temples, precision iron/copper dowels, corbelled spans, and early shell-lime plasters.<br>
-      • <strong>Late Medieval (13th–18th Century CE):</strong> Hydraulic lime-<em>surkhi</em> mortars, fermented organic bio-additives, thin <em>Lakhauri</em> burnt bricks, and burnished <em>Vajra/Araish</em> stucco.</p>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">How to Use This Portal</span>
-      <p>• Use the <strong>Search & Filter</strong> bar to filter by Region, Medieval Era, or Material Class.<br>
-      • Switch between <strong>Cards</strong> and <strong>Table</strong> views for side-by-side comparison.<br>
-      • Open the <strong>Materials Reference & Glossary</strong> at the bottom of the page for engineering definitions of traditional binders and stones.</p>
-    </div>
-  </div>
-</div>
+  <footer>
+    Department of Civil Engineering, National Institute of Technology Rourkela
+  </footer>
 
-<div class="toast" id="toast"></div>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
+    const CACHE_KEY = "nitr_medieval_materials_cache_v2";
+    let allRecords = [];
+    let currentFiltered = [];
+    let currentRegion = "All";
+    let viewMode = "card";
+    let activeTab = "explore";
+    let regionStats = { East: 0, West: 0, North: 0, South: 0, Central: 0 };
 
-<footer>
-  Department of Civil Engineering, National Institute of Technology Rourkela • Indian Knowledge Systems (IKS) Research Initiative
-</footer>
+    const CORE_TAXONOMY = [
+      { key: "cat:stone", label: "Stone & Ashlar Masonry", regex: /stone|granite|marble|sandstone|laterite|khondalite|chlorite|ashlar|basalt|limestone/i },
+      { key: "cat:lime", label: "Lime, Surkhi & Organic Mortar", regex: /lime|surkhi|mortar|jaggery|urad|organic|binder|pozzolan/i },
+      { key: "cat:brick", label: "Brick & Terracotta", regex: /brick|terracotta|lakhauri|kiln|burnt clay/i },
+      { key: "cat:plaster", label: "Plaster & Stucco", regex: /plaster|stucco|vajra|chunam|araish/i },
+      { key: "cat:metal_timber", label: "Timber, Bamboo & Metal Joinery", regex: /iron|timber|wood|bamboo|copper|dowel|cramp|clamp/i }
+    ];
 
-<script>
-  // REPLACE WITH YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL (/exec)
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec';
+    const MATERIALS_GLOSSARY = [
+      {
+        name: "Ashlar Stone Masonry",
+        catKey: "cat:stone",
+        desc: "Precision-dressed stone blocks (khondalite, granite, sandstone, basalt) laid either dry with mortise-and-tenon / iron dowel joints or bedded in thin lime mortar."
+      },
+      {
+        name: "Slaked Lime (Chuna)",
+        catKey: "cat:lime",
+        desc: "Traditional cementitious binder produced by calcining limestone, seashells, or kankar nodules and slaking with water; hardens via atmospheric carbonation."
+      },
+      {
+        name: "Surkhi (Pozzolanic Brick Powder)",
+        catKey: "cat:lime",
+        desc: "Finely ground powder from under-burnt clay bricks mixed with slaked lime (commonly 1:1:1 or 1:2). Reactive silica forms water-resistant C-S-H gels."
+      },
+      {
+        name: "Organic Bio-Additives",
+        catKey: "cat:lime",
+        desc: "Fermented jaggery, black gram (urad dal), and gallnut (kadukkai) extracts added to lime mortar to improve workability, reduce shrinkage cracks, and repel moisture."
+      },
+      {
+        name: "Lakhauri & Burnt Clay Bricks",
+        catKey: "cat:brick",
+        desc: "Thin, flat, dense burnt bricks used widely in Sultanate, Mughal, Bengal, and Ahom structures, allowing thick lime-surkhi joints to carbonate thoroughly."
+      },
+      {
+        name: "Vajra / Chunam / Araish Plaster",
+        catKey: "cat:plaster",
+        desc: "Multi-coat polished lime stucco burnished with agate stones using marble dust and shell lime for waterproofing and thermal insulation."
+      },
+      {
+        name: "Wrought Iron & Timber Joinery",
+        catKey: "cat:metal_timber",
+        desc: "High-slag corrosion-resistant wrought iron dowels locking stone blocks together, alongside alternating timber-and-stone courses (Kath-Kuni) for seismic resistance."
+      }
+    ];
 
-  const REGION_COLORS = {
-    'East India': '#b45309',
-    'West India': '#0369a1',
-    'North India': '#15803d',
-    'South India': '#7e22ce',
-    'Central India': '#be123c'
-  };
-
-  const GLOSSARY_DATA = [
-    {
-      title: 'Ashlar Stone Masonry (Khondalite, Granite, Sandstone, Basalt)',
-      filterClass: 'Stone',
-      keyword: 'stone',
-      desc: 'Precision-dressed stone blocks laid either dry with interlocking mortise-and-tenon / iron dowel joints or bedded in thin lime mortar for high compressive load transfer.'
-    },
-    {
-      title: 'Slaked Lime Binder (Chuna)',
-      filterClass: 'Lime & Surkhi',
-      keyword: 'lime',
-      desc: 'Produced by calcining limestone, seashells, or kankar nodules and slaking with water. Hardens by absorbing atmospheric CO2, offering high flexibility and breathability.'
-    },
-    {
-      title: 'Surkhi (Pozzolanic Burnt-Brick Powder)',
-      filterClass: 'Lime & Surkhi',
-      keyword: 'surkhi',
-      desc: 'Finely ground powder from under-burnt clay bricks mixed with slaked lime (commonly 1:1:1 or 1:2). Reactive silica forms water-resistant C-S-H gels for hydraulic strength.'
-    },
-    {
-      title: 'Organic Bio-Additives (Jaggery, Urad Dal, Kadukkai)',
-      filterClass: 'Lime & Surkhi',
-      keyword: 'jaggery',
-      desc: 'Fermented plant extracts, black gram paste, and gallnut tannins added to lime mortar to improve workability, retard rapid drying, reduce shrinkage cracks, and repel water.'
-    },
-    {
-      title: 'Burnt Clay Bricks (Lakhauri & Regional Kiln Bricks)',
-      filterClass: 'Brick',
-      keyword: 'brick',
-      desc: 'Thin, high-density bricks used extensively in Sultanate, Mughal, Bengal, and Ahom structures, allowing thick lime-surkhi mortar joints to carbonate thoroughly.'
-    },
-    {
-      title: 'Vajra / Chunam / Araish Lime Plaster',
-      filterClass: 'Plaster',
-      keyword: 'plaster',
-      desc: 'Multi-coat polished lime stucco burnished with agate stones using marble dust and shell lime to create a glossy, waterproof, and thermally insulating finish.'
-    },
-    {
-      title: 'Wrought Iron Clamps & Timber Framing (Kath-Kuni)',
-      filterClass: 'Metal/Timber',
-      keyword: 'iron',
-      desc: 'High-slag, corrosion-resistant wrought iron dowels locking stone blocks together, alongside alternating timber-and-stone courses designed for seismic energy dissipation.'
+    function renderTabUI(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", (tab === "explore" && i === 0) || (tab === "add" && i === 1));
+      });
+      document.getElementById("explore-section").classList.toggle("hidden", tab !== "explore");
+      document.getElementById("add-section").classList.toggle("hidden", tab !== "add");
+      document.getElementById("explore-actions").classList.toggle("hidden", tab !== "explore");
     }
-  ];
 
-  let allRecords = [];
-  let viewMode = 'card';
-  let activeRegionHighlight = null;
+    function switchTab(tab) {
+      if (tab === activeTab) return;
+      renderTabUI(tab);
+      if (tab === "add") {
+        history.pushState({ tab: "add" }, "", "#add");
+      } else if (window.location.hash === "#add") {
+        history.back();
+      }
+    }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    fetchRecords();
-  });
+    window.addEventListener("popstate", () => {
+      if (activeTab === "add") {
+        renderTabUI("explore");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
 
-  async function fetchRecords() {
-    const countEl = document.getElementById('recordCountText');
-    countEl.textContent = 'Loading database records...';
-    try {
-      const res = await fetch(API_URL);
-      const json = await res.json();
-      if (json.status === 'success') {
-        allRecords = json.records || [];
-        renderInsights();
-        renderGlossary();
-        renderRecords();
+    function toggleInsights() {
+      const drawer = document.getElementById("insightsDrawer");
+      const btn = document.getElementById("insightsToggleBtn");
+      const isHidden = drawer.classList.toggle("hidden");
+      btn.classList.toggle("active-toggle", !isHidden);
+    }
+
+    function toggleGlossary() {
+      const grid = document.getElementById("glossaryGrid");
+      const lbl = document.getElementById("glossaryToggleLabel");
+      const isHidden = grid.classList.toggle("hidden");
+      lbl.textContent = isHidden ? "Expand Reference" : "Collapse Reference";
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById("glossaryGrid");
+      grid.innerHTML = MATERIALS_GLOSSARY.map(item => {
+        const cat = CORE_TAXONOMY.find(c => c.key === item.catKey);
+        const count = cat ? allRecords.filter(r => cat.regex.test(`${r.Material_Type} ${r.Composition}`)).length : 0;
+        return `
+          <div class="glossary-card">
+            <div class="glossary-card-top">
+              <h4>${item.name}</h4>
+              <span class="mat-chip" onclick="filterByMaterialClass('${item.catKey}')">${count} logged</span>
+            </div>
+            <p>${item.desc}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleView() {
+      viewMode = viewMode === "card" ? "table" : "card";
+      document.getElementById("viewToggleBtn").textContent = viewMode === "card" ? "Table View" : "Card View";
+      renderRecords();
+    }
+
+    function setRegion(region, el) {
+      currentRegion = region;
+      document.querySelectorAll(".region-tile").forEach(b => b.classList.remove("active"));
+      if (el) {
+        el.classList.add("active");
       } else {
-        countEl.textContent = 'Could not load records. Please check Apps Script deployment.';
+        const tile = document.querySelector(`.region-tile[data-region="${region}"]`);
+        if (tile) tile.classList.add("active");
       }
-    } catch (err) {
-      countEl.textContent = 'Connection error while fetching database records.';
+      document.getElementById("active-zone-label").textContent = region === "All" ? "Zone: All Regions" : `Zone: ${region} India`;
+      renderRecords();
     }
-  }
 
-  function classifyMedievalEra(eraText) {
-    const text = (eraText || '').toLowerCase();
-    const match = text.match(/(\d{1,2})(st|nd|rd|th)/);
-    if (match) {
-      const century = parseInt(match[1], 10);
-      if (century >= 5 && century <= 12) return 'Early';
-      if (century >= 13 && century <= 18) return 'Late';
+    function filterByMaterialClass(catKey) {
+      const select = document.getElementById("materialFilter");
+      select.value = select.value === catKey ? "All" : catKey;
+      renderRecords();
     }
-    if (text.includes('early') || text.includes('chola') || text.includes('chandela') || text.includes('pallava') || text.includes('chalukya')) return 'Early';
-    if (text.includes('late') || text.includes('mughal') || text.includes('sultanate') || text.includes('vijayanagara') || text.includes('maratha') || text.includes('rajput')) return 'Late';
-    return 'Other';
-  }
 
-  function renderRecords() {
-    const q = document.getElementById('searchInput').value.trim().toLowerCase();
-    const region = document.getElementById('regionFilter').value;
-    const era = document.getElementById('eraFilter').value;
-    const matClass = document.getElementById('materialFilter').value;
+    function resetFilters() {
+      currentRegion = "All";
+      document.querySelectorAll(".region-tile").forEach(b => b.classList.toggle("active", b.dataset.region === "All"));
+      document.getElementById("active-zone-label").textContent = "Zone: All Regions";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("materialFilter").value = "All";
+      document.getElementById("sortOrder").value = "newest";
+      renderRecords();
+    }
 
-    const hasFilters = Boolean(q || region || era || matClass);
-    document.getElementById('btnResetFilters').style.display = hasFilters ? 'inline-flex' : 'none';
-
-    const filtered = allRecords.filter(r => {
-      if (region && r.region !== region) return false;
-      if (matClass && r.materialClass !== matClass) return false;
-      if (era && classifyMedievalEra(r.era) !== era) return false;
-      if (q) {
-        const hay = `${r.monument} ${r.location} ${r.region} ${r.era} ${r.materialClass} ${r.primaryMaterial} ${r.composition} ${r.reference}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+    function extractCenturyScore(eraText) {
+      const str = String(eraText || "");
+      const centMatch = str.match(/(\d{1,2})(?:st|nd|rd|th)?\s*cent/i);
+      if (centMatch) {
+        const num = parseInt(centMatch[1], 10);
+        return /bce|bc\b/i.test(str) ? -num : num;
       }
-      return true;
-    });
-
-    document.getElementById('recordCountText').textContent =
-      `Showing ${filtered.length} of ${allRecords.length} verified monument records`;
-
-    renderCards(filtered, q);
-    renderTable(filtered, q);
-  }
-
-  function highlightText(text, query) {
-    const safe = escapeHtml(text || '');
-    if (!query) return safe;
-    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return safe.replace(new RegExp(`(${escapedQuery})`, 'gi'), '<mark>$1</mark>');
-  }
-
-  function renderCards(records, q) {
-    const grid = document.getElementById('cardsGrid');
-    if (!records.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:#fff; border:1.5px solid var(--border); border-radius:12px;">
-        <strong>No matching monuments found.</strong><br><span style="color:var(--text-muted);">Try clearing your search or filter selections.</span>
-      </div>`;
-      return;
+      const yearMatch = str.match(/(\d{3,4})\s*(?:ce|ad|bce|bc)?/i);
+      if (yearMatch) {
+        const yr = parseInt(yearMatch[1], 10);
+        const cent = Math.ceil(yr / 100);
+        return /bce|bc\b/i.test(str) ? -cent : cent;
+      }
+      return 999;
     }
 
-    grid.innerHTML = records.map(r => `
-      <article class="card">
-        ${r.imageUrl ? `<img class="card-photo" src="${escapeHtml(r.imageUrl)}" alt="${escapeHtml(r.monument)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
-        <div class="card-body">
-          <div class="badge-row">
-            <span class="badge badge-region">${escapeHtml(r.region)}</span>
-            <span class="badge badge-era">${escapeHtml(r.era)}</span>
-            <span class="badge badge-mat">${escapeHtml(r.materialClass)}</span>
+    function buildDynamicMaterials() {
+      const select = document.getElementById("materialFilter");
+      const currentVal = select.value;
+      const summaryEl = document.getElementById("material-summary-chips");
+      const total = allRecords.length;
+
+      const coreCounts = CORE_TAXONOMY.map(cat => {
+        const count = allRecords.filter(r => cat.regex.test(`${r.Material_Type} ${r.Composition}`)).length;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return { ...cat, count, pct };
+      });
+
+      const detectedTokens = new Set();
+      allRecords.forEach(r => {
+        String(r.Material_Type || "").split(/[,&+/]/).forEach(part => {
+          const clean = part.trim();
+          if (clean.length >= 3 && clean.length <= 36) detectedTokens.add(clean);
+        });
+      });
+
+      const activeChips = coreCounts.filter(c => c.count > 0);
+      summaryEl.innerHTML = activeChips.length > 0
+        ? activeChips.map(c => `<span class="mat-chip" onclick="filterByMaterialClass('${c.key}')">${c.label.split("&")[0].trim()}: <strong>${c.count}</strong> (${c.pct}%)</span>`).join("")
+        : `<span class="mat-chip">No records indexed yet</span>`;
+
+      let opts = `<option value="All">All Material Types (${allRecords.length})</option>`;
+      opts += `<optgroup label="Broad Material Classes">`;
+      coreCounts.forEach(c => {
+        opts += `<option value="${c.key}">${c.label} (${c.count})</option>`;
+      });
+      opts += `</optgroup>`;
+
+      if (detectedTokens.size > 0) {
+        opts += `<optgroup label="Specific Logged Raw Materials (Auto-Detected)">`;
+        Array.from(detectedTokens).sort().forEach(tok => {
+          opts += `<option value="raw:${tok.toLowerCase()}">${tok}</option>`;
+        });
+        opts += `</optgroup>`;
+      }
+
+      select.innerHTML = opts;
+      if ([...select.options].some(o => o.value === currentVal)) select.value = currentVal;
+    }
+
+    function applyLoadedData(records, labelText) {
+      allRecords = records;
+      updateStats();
+      buildDynamicMaterials();
+      renderGlossary();
+      renderRecords();
+      document.getElementById("syncStatus").textContent = labelText;
+    }
+
+    async function fetchRecords(manual = false) {
+      const container = document.getElementById("records-container");
+      const syncEl = document.getElementById("syncStatus");
+      syncEl.textContent = "Syncing...";
+
+      if (allRecords.length === 0) {
+        try {
+          const cached = localStorage.getItem(CACHE_KEY);
+          if (cached) {
+            applyLoadedData(JSON.parse(cached), "Cached • Syncing...");
+          } else {
+            container.innerHTML = '<div class="loader">Loading recorded materials...</div>';
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const fresh = await res.json();
+        localStorage.setItem(CACHE_KEY, JSON.stringify(fresh));
+        const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        applyLoadedData(fresh, `Synced ${timeStr}`);
+      } catch (err) {
+        if (allRecords.length > 0) {
+          syncEl.textContent = "Offline (Cached)";
+        } else {
+          syncEl.textContent = "Offline";
+          container.innerHTML = '<div class="loader">Unable to load records. Check internet connection.</div>';
+        }
+      }
+    }
+
+    function inspectRegion(region) {
+      const total = allRecords.length;
+      const count = regionStats[region] || 0;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      document.getElementById("regionReadout").textContent = `${region} India: ${count} of ${total} (${pct}%)`;
+      document.querySelectorAll(".legend-item").forEach(el => {
+        el.classList.toggle("selected", el.dataset.zone === region);
+      });
+    }
+
+    function updateStats() {
+      const total = allRecords.length;
+      regionStats = {
+        East: allRecords.filter(r => r.Region === "East").length,
+        West: allRecords.filter(r => r.Region === "West").length,
+        North: allRecords.filter(r => r.Region === "North").length,
+        South: allRecords.filter(r => r.Region === "South").length,
+        Central: allRecords.filter(r => r.Region === "Central").length
+      };
+
+      document.getElementById("count-all").textContent = total;
+      document.getElementById("count-east").textContent = regionStats.East;
+      document.getElementById("count-west").textContent = regionStats.West;
+      document.getElementById("count-north").textContent = regionStats.North;
+      document.getElementById("count-south").textContent = regionStats.South;
+      document.getElementById("count-central").textContent = regionStats.Central;
+
+      const zones = [
+        { key: "East", cls: "seg-east" },
+        { key: "West", cls: "seg-west" },
+        { key: "North", cls: "seg-north" },
+        { key: "South", cls: "seg-south" },
+        { key: "Central", cls: "seg-central" }
+      ];
+
+      zones.forEach(z => {
+        const pct = total > 0 ? (regionStats[z.key] / total) * 100 : 20;
+        const barEl = document.getElementById(`bar-${z.key.toLowerCase()}`);
+        if (barEl) {
+          barEl.style.width = pct + "%";
+          barEl.title = `${z.key} India: ${regionStats[z.key]} (${Math.round(pct)}%)`;
+        }
+      });
+
+      document.getElementById("regionLegend").innerHTML = zones.map(z => {
+        const cnt = regionStats[z.key];
+        const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+        return `<span class="legend-item" data-zone="${z.key}" onmouseenter="inspectRegion('${z.key}')" onclick="inspectRegion('${z.key}')"><i class="dot ${z.cls}"></i> ${z.key}: <strong>${pct}%</strong> (${cnt})</span>`;
+      }).join("");
+
+      if (total > 0) {
+        inspectRegion("East");
+      } else {
+        document.getElementById("regionReadout").textContent = "No records yet";
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&").replace(/"/g, """).replace(/</g, "<").replace(/>/g, ">");
+    }
+
+    function highlightText(text, query) {
+      const safe = String(text || "-").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+      if (!query || query.trim().length < 2) return safe;
+      const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+    }
+
+    function renderRecords() {
+      const container = document.getElementById("records-container");
+      const rawQuery = document.getElementById("searchInput").value;
+      const query = rawQuery.toLowerCase();
+      const matFilter = document.getElementById("materialFilter").value;
+      const sortBy = document.getElementById("sortOrder").value;
+
+      const isFiltered = currentRegion !== "All" || query.trim() !== "" || matFilter !== "All";
+      document.getElementById("resetFiltersBtn").classList.toggle("hidden", !isFiltered);
+
+      let filtered = allRecords.filter(r => {
+        const matchRegion = currentRegion === "All" || r.Region === currentRegion;
+        const searchable = `${r.Monument} ${r.State} ${r.Era} ${r.Material_Type} ${r.Composition} ${r.Reference}`.toLowerCase();
+        const matchQuery = searchable.includes(query);
+
+        let matchMat = true;
+        if (matFilter.startsWith("cat:")) {
+          const cat = CORE_TAXONOMY.find(c => c.key === matFilter);
+          if (cat) matchMat = cat.regex.test(`${r.Material_Type} ${r.Composition}`);
+        } else if (matFilter.startsWith("raw:")) {
+          const token = matFilter.slice(4);
+          matchMat = `${r.Material_Type} ${r.Composition}`.toLowerCase().includes(token);
+        }
+        return matchRegion && matchQuery && matchMat;
+      });
+
+      if (sortBy === "newest") filtered = [...filtered].reverse();
+      if (sortBy === "chrono_asc") filtered.sort((a, b) => extractCenturyScore(a.Era) - extractCenturyScore(b.Era));
+      if (sortBy === "chrono_desc") filtered.sort((a, b) => extractCenturyScore(b.Era) - extractCenturyScore(a.Era));
+      if (sortBy === "monument") filtered.sort((a, b) => (a.Monument || "").localeCompare(b.Monument || ""));
+      if (sortBy === "state") filtered.sort((a, b) => (a.State || "").localeCompare(b.State || ""));
+
+      currentFiltered = filtered;
+      document.getElementById("showing-label").textContent = `Showing ${filtered.length} of ${allRecords.length} records`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="loader">No records match the current filter criteria.</div>';
+        return;
+      }
+
+      if (viewMode === "table") {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>State</th>
+                  <th>Monument</th>
+                  <th>Era / Dynasty</th>
+                  <th>Primary Material</th>
+                  <th>Composition & Engineering Notes</th>
+                  <th>Reference</th>
+                  <th>Image</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map((r, idx) => `
+                  <tr>
+                    <td><strong>${r.Region || "-"}</strong></td>
+                    <td>${highlightText(r.State, rawQuery)}</td>
+                    <td><strong>${highlightText(r.Monument, rawQuery)}</strong></td>
+                    <td>${highlightText(r.Era, rawQuery)}</td>
+                    <td>${highlightText(r.Material_Type, rawQuery)}</td>
+                    <td>${highlightText(r.Composition, rawQuery)}</td>
+                    <td>${highlightText(r.Reference, rawQuery)}</td>
+                    <td>${r.Image_URL ? `<img class="table-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onclick="openSpecsModal(${idx})" onerror="this.outerHTML='-'" />` : "-"}</td>
+                    <td class="no-print"><button class="mini-btn" onclick="openEditModal(${idx})">Edit</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
           </div>
-          <h3 class="card-title">${highlightText(r.monument, q)}</h3>
-          <div class="card-meta">📍 ${highlightText(r.location, q)}</div>
-          <div class="card-field"><strong>Primary Material:</strong> ${highlightText(r.primaryMaterial, q)}</div>
-          <div class="card-field clamp-3"><strong>Composition:</strong> ${highlightText(r.composition, q)}</div>
-        </div>
-        <div class="card-footer">
-          <button class="btn btn-sm btn-primary" onclick="openSpecsModal(${r.id})">View Full Specs</button>
-          <button class="btn btn-sm" onclick="copyCitation(${r.id})">📋 Cite</button>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  function renderTable(records, q) {
-    const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = records.map(r => `
-      <tr>
-        <td><strong>${highlightText(r.monument, q)}</strong><br><span style="color:var(--text-muted); font-size:0.86rem;">${highlightText(r.location, q)}</span></td>
-        <td><span class="badge badge-region">${escapeHtml(r.region)}</span><br><span style="font-size:0.86rem;">${escapeHtml(r.era)}</span></td>
-        <td><span class="badge badge-mat">${escapeHtml(r.materialClass)}</span><br>${highlightText(r.primaryMaterial, q)}</td>
-        <td style="max-width:340px;">${highlightText(r.composition, q)}</td>
-        <td style="font-size:0.88rem;">${highlightText(r.reference, q)}</td>
-        <td><button class="btn btn-sm" onclick="openSpecsModal(${r.id})">Details</button></td>
-      </tr>
-    `).join('');
-  }
-
-  function renderInsights() {
-    const regions = Object.keys(REGION_COLORS);
-    const counts = {};
-    regions.forEach(reg => counts[reg] = 0);
-    allRecords.forEach(r => {
-      if (counts[r.region] !== undefined) counts[r.region]++;
-    });
-
-    const total = allRecords.length;
-    document.getElementById('donutTotal').textContent = total;
-
-    const svg = document.getElementById('donutSvg');
-    const legend = document.getElementById('legendGrid');
-    const radius = 54;
-    const circumference = 2 * Math.PI * radius;
-    let offset = 0;
-
-    if (total === 0) {
-      svg.innerHTML = `<circle cx="74" cy="74" r="${radius}" fill="none" stroke="#e7e5e4" stroke-width="20" />`;
-      legend.innerHTML = '<span style="color:var(--text-muted);">No records available yet.</span>';
-      return;
-    }
-
-    let circlesHtml = '';
-    let legendHtml = '';
-
-    regions.forEach(reg => {
-      const count = counts[reg];
-      const pct = Math.round((count / total) * 100);
-      const dash = (count / total) * circumference;
-
-      if (count > 0) {
-        circlesHtml += `
-          <circle cx="74" cy="74" r="${radius}"
-            fill="none"
-            stroke="${REGION_COLORS[reg]}"
-            stroke-width="20"
-            stroke-dasharray="${dash} ${circumference}"
-            stroke-dashoffset="${-offset}"
-            transform="rotate(-90 74 74)"
-            style="cursor:pointer; transition: stroke-width 0.15s;"
-            onmouseenter="highlightRegion('${reg}', ${count}, ${pct})"
-            onclick="highlightRegion('${reg}', ${count}, ${pct})"
-          />`;
-        offset += dash;
+        `;
+        return;
       }
 
-      legendHtml += `
-        <button type="button" class="legend-pill" id="pill-${reg.replace(/\s+/g, '')}"
-          onmouseenter="highlightRegion('${reg}', ${count}, ${pct})"
-          onclick="filterByRegionFromInsight('${reg}', ${count}, ${pct})">
-          <span class="legend-dot" style="background:${REGION_COLORS[reg]}"></span>
-          <span>${reg}: ${pct}% (${count})</span>
-        </button>`;
-    });
-
-    svg.innerHTML = circlesHtml;
-    legend.innerHTML = legendHtml;
-  }
-
-  function highlightRegion(reg, count, pct) {
-    document.getElementById('sliceReadout').textContent = `${reg}: ${pct}% (${count} of ${allRecords.length} records)`;
-    document.querySelectorAll('.legend-pill').forEach(p => p.classList.remove('highlighted'));
-    const activePill = document.getElementById(`pill-${reg.replace(/\s+/g, '')}`);
-    if (activePill) activePill.classList.add('highlighted');
-  }
-
-  function filterByRegionFromInsight(reg, count, pct) {
-    highlightRegion(reg, count, pct);
-    const sel = document.getElementById('regionFilter');
-    sel.value = sel.value === reg ? '' : reg;
-    renderRecords();
-  }
-
-  function renderGlossary() {
-    const grid = document.getElementById('glossaryGrid');
-    grid.innerHTML = GLOSSARY_DATA.map(item => {
-      const matches = allRecords.filter(r =>
-        r.materialClass === item.filterClass ||
-        `${r.primaryMaterial} ${r.composition}`.toLowerCase().includes(item.keyword)
-      ).length;
-
-      return `
-        <div class="glossary-item">
-          <div class="glossary-item-head">
-            <h3>${escapeHtml(item.title)}</h3>
-            <span class="usage-chip" onclick="filterFromGlossary('${item.filterClass}')" title="Filter database by ${item.filterClass}">
-              ${matches} ${matches === 1 ? 'record' : 'records'}
-            </span>
+      container.innerHTML = filtered.map((r, idx) => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">${highlightText(r.Monument || "Untitled Structure", rawQuery)}</div>
+            <span class="badge">${r.Region || "India"} India • ${highlightText(r.State || "", rawQuery)}</span>
           </div>
-          <p>${escapeHtml(item.desc)}</p>
+          <div class="meta"><strong>Era:</strong> ${highlightText(r.Era, rawQuery)}</div>
+          <div class="card-body-split">
+            <div class="card-main detail-grid">
+              <div class="detail-row"><strong>Material:</strong> ${highlightText(r.Material_Type, rawQuery)}</div>
+              <div class="detail-row"><strong>Composition & Notes:</strong> ${highlightText(r.Composition, rawQuery)}</div>
+              <div class="detail-row"><strong>Source:</strong> ${highlightText(r.Reference, rawQuery)}</div>
+            </div>
+            ${r.Image_URL ? `<img class="card-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" loading="lazy" onclick="openSpecsModal(${idx})" onerror="this.style.display='none'" />` : ""}
+          </div>
+          <div class="card-footer">
+            <span>Logged: ${r.Timestamp ? String(r.Timestamp).split("T")[0] : "Database Record"}</span>
+            <div class="card-btns">
+              <button class="mini-btn" onclick="openSpecsModal(${idx})">Full Specs</button>
+              <button class="mini-btn" onclick="copyCitation(${idx}, this)">Cite</button>
+              <button class="mini-btn" onclick="openEditModal(${idx})">Edit</button>
+            </div>
+          </div>
         </div>
+      `).join("");
+    }
+
+    function checkDuplicate(val) {
+      const warn = document.getElementById("dupWarning");
+      const clean = val.trim().toLowerCase();
+      if (clean.length < 4) { warn.classList.add("hidden"); return; }
+      const match = allRecords.find(r => String(r.Monument || "").toLowerCase().includes(clean));
+      if (match) {
+        warn.textContent = `Heads up: "${match.Monument}" (${match.State}) is already logged in the database.`;
+        warn.classList.remove("hidden");
+      } else {
+        warn.classList.add("hidden");
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function openSpecsModal(idx) {
+      const r = currentFiltered[idx];
+      document.getElementById("specTitle").textContent = r.Monument || "Monument Specifications";
+      document.getElementById("specBody").innerHTML = `
+        ${r.Image_URL ? `<img class="spec-photo" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onerror="this.style.display='none'" />` : ""}
+        <div class="detail-row"><strong>Geographical Zone:</strong> ${r.Region || "-"} India (${r.State || "-"})</div>
+        <div class="detail-row"><strong>Era / Dynasty:</strong> ${r.Era || "-"}</div>
+        <div class="detail-row"><strong>Primary Building Material:</strong> ${r.Material_Type || "-"}</div>
+        <div class="detail-row"><strong>Composition, Mix Ratio & Engineering Notes:</strong><br>${r.Composition || "-"}</div>
+        <div class="detail-row"><strong>Literature Reference:</strong> ${r.Reference || "-"}</div>
+        <div class="detail-row"><strong>Archive Timestamp:</strong> ${r.Timestamp || "-"}</div>
       `;
-    }).join('');
-  }
-
-  function filterFromGlossary(matClass) {
-    document.getElementById('materialFilter').value = matClass;
-    renderRecords();
-    document.querySelector('.toolbar').scrollIntoView({ behavior: 'smooth' });
-    showToast(`Filtered by ${matClass}`);
-  }
-
-  function toggleGlossary() {
-    const grid = document.getElementById('glossaryGrid');
-    const arrow = document.getElementById('glossaryArrow');
-    const open = grid.classList.toggle('open');
-    arrow.textContent = open ? 'Hide Guide ▲' : 'Show Guide ▼';
-  }
-
-  function toggleInsights() {
-    const panel = document.getElementById('insightsPanel');
-    const btn = document.getElementById('btnInsights');
-    const isOpen = panel.classList.toggle('open');
-    btn.classList.toggle('active', isOpen);
-  }
-
-  function setViewMode(mode) {
-    viewMode = mode;
-    document.getElementById('btnCardView').classList.toggle('active', mode === 'card');
-    document.getElementById('btnTableView').classList.toggle('active', mode === 'table');
-    document.getElementById('cardsGrid').style.display = mode === 'card' ? 'grid' : 'none';
-    document.getElementById('tableWrap').style.display = mode === 'table' ? 'block' : 'none';
-  }
-
-  function resetFilters() {
-    document.getElementById('searchInput').value = '';
-    document.getElementById('regionFilter').value = '';
-    document.getElementById('eraFilter').value = '';
-    document.getElementById('materialFilter').value = '';
-    renderRecords();
-  }
-
-  function switchTab(tab) {
-    const isExplore = tab === 'explore';
-    document.getElementById('exploreView').style.display = isExplore ? 'block' : 'none';
-    document.getElementById('addView').style.display = isExplore ? 'none' : 'block';
-    document.getElementById('tabExplore').classList.toggle('active', isExplore);
-    document.getElementById('tabAdd').classList.toggle('active', !isExplore);
-  }
-
-  function toggleGuide() {
-    document.getElementById('guideBox').classList.toggle('open');
-  }
-
-  function openOverviewModal() {
-    document.getElementById('overviewModal').classList.add('open');
-  }
-
-  function openSpecsModal(id) {
-    const r = allRecords.find(item => item.id === id);
-    if (!r) return;
-
-    document.getElementById('modalBadges').innerHTML = `
-      <span class="badge badge-region">${escapeHtml(r.region)}</span>
-      <span class="badge badge-era">${escapeHtml(r.era)}</span>
-      <span class="badge badge-mat">${escapeHtml(r.materialClass)}</span>
-    `;
-    document.getElementById('modalTitle').textContent = r.monument;
-    document.getElementById('modalLoc').textContent = `📍 ${r.location}`;
-    document.getElementById('modalPrimaryMat').textContent = r.primaryMaterial;
-    document.getElementById('modalComp').textContent = r.composition;
-    document.getElementById('modalRef').textContent = r.reference;
-
-    const photoEl = document.getElementById('modalPhoto');
-    if (r.imageUrl) {
-      photoEl.src = r.imageUrl;
-      photoEl.style.display = 'block';
-      photoEl.onerror = () => { photoEl.style.display = 'none'; };
-    } else {
-      photoEl.style.display = 'none';
+      document.getElementById("specCiteBtn").onclick = function() { copyCitation(idx, this); };
+      openModal("specsModal");
     }
 
-    document.getElementById('modalCiteBtn').onclick = () => copyCitation(r.id);
-    document.getElementById('modalEditBtn').onclick = () => {
-      closeModal('specsModal');
-      startEditRecord(r);
-    };
-    document.getElementById('modalDeleteBtn').onclick = () => deleteRecord(r.id);
-
-    document.getElementById('specsModal').classList.add('open');
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-  }
-
-  function closeModalOnBackdrop(e, id) {
-    if (e.target.id === id) closeModal(id);
-  }
-
-  function startEditRecord(r) {
-    document.getElementById('formHeading').textContent = `Edit Record: ${r.monument}`;
-    document.getElementById('editRowId').value = r.id;
-    document.getElementById('fMonument').value = r.monument;
-    document.getElementById('fLocation').value = r.location;
-    document.getElementById('fRegion').value = r.region;
-    document.getElementById('fEra').value = r.era;
-    document.getElementById('fMaterialClass').value = r.materialClass;
-    document.getElementById('fPrimaryMaterial').value = r.primaryMaterial;
-    document.getElementById('fComposition').value = r.composition;
-    document.getElementById('fReference').value = r.reference;
-    document.getElementById('fImageUrl').value = r.imageUrl || '';
-    document.getElementById('pinFieldWrap').style.display = 'block';
-    document.getElementById('fAdminPin').required = true;
-    document.getElementById('submitBtn').textContent = 'Update Record';
-    switchTab('add');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function cancelForm() {
-    document.getElementById('recordForm').reset();
-    document.getElementById('editRowId').value = '';
-    document.getElementById('formHeading').textContent = 'Add New Monument Record';
-    document.getElementById('pinFieldWrap').style.display = 'none';
-    document.getElementById('fAdminPin').required = false;
-    document.getElementById('submitBtn').textContent = 'Save Record to Database';
-    switchTab('explore');
-  }
-
-  async function handleFormSubmit(e) {
-    e.preventDefault();
-    const editId = document.getElementById('editRowId').value;
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = editId ? 'Updating...' : 'Saving...';
-
-    const payload = {
-      action: editId ? 'update' : 'create',
-      id: editId ? Number(editId) : null,
-      pin: document.getElementById('fAdminPin').value.trim(),
-      monument: document.getElementById('fMonument').value.trim(),
-      location: document.getElementById('fLocation').value.trim(),
-      region: document.getElementById('fRegion').value,
-      era: document.getElementById('fEra').value.trim(),
-      materialClass: document.getElementById('fMaterialClass').value,
-      primaryMaterial: document.getElementById('fPrimaryMaterial').value.trim(),
-      composition: document.getElementById('fComposition').value.trim(),
-      reference: document.getElementById('fReference').value.trim(),
-      imageUrl: document.getElementById('fImageUrl').value.trim()
-    };
-
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
-      const json = await res.json();
-      if (json.status === 'success') {
-        showToast(json.message);
-        cancelForm();
-        await fetchRecords();
-      } else {
-        showToast(json.message || 'Action failed.');
+    function openEditModal(idx) {
+      const r = currentFiltered[idx];
+      if (!r._row) {
+        alert("Please ensure your Google Apps Script backend is updated and re-deployed as a New Version.");
+        return;
       }
-    } catch (err) {
-      showToast('Network error while saving record.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = editId ? 'Update Record' : 'Save Record to Database';
+      document.getElementById("editRow").value = r._row;
+      document.getElementById("editRegion").value = r.Region || "East";
+      document.getElementById("editState").value = r.State || "";
+      document.getElementById("editMonument").value = r.Monument || "";
+      document.getElementById("editEra").value = r.Era || "";
+      document.getElementById("editMaterial").value = r.Material_Type || "";
+      document.getElementById("editComposition").value = r.Composition || "";
+      document.getElementById("editReference").value = r.Reference || "";
+      document.getElementById("editImageUrl").value = r.Image_URL || "";
+      document.getElementById("editPin").value = "";
+      document.getElementById("editStatusMsg").textContent = "";
+      openModal("editModal");
     }
-  }
 
-  async function deleteRecord(id) {
-    const pin = prompt('Enter 4-digit Admin PIN to delete this record:');
-    if (!pin) return;
+    async function saveEditedRecord(e) {
+      e.preventDefault();
+      const btn = document.getElementById("saveEditBtn");
+      const msg = document.getElementById("editStatusMsg");
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+      msg.textContent = "";
 
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'delete', id: id, pin: pin.trim() })
-      });
-      const json = await res.json();
-      if (json.status === 'success') {
-        closeModal('specsModal');
-        showToast('Record deleted.');
-        await fetchRecords();
-      } else {
-        showToast(json.message || 'Invalid PIN.');
+      const payload = {
+        action: "update",
+        pin: document.getElementById("editPin").value,
+        _row: document.getElementById("editRow").value,
+        Region: document.getElementById("editRegion").value,
+        State: document.getElementById("editState").value,
+        Monument: document.getElementById("editMonument").value,
+        Era: document.getElementById("editEra").value,
+        Material_Type: document.getElementById("editMaterial").value,
+        Composition: document.getElementById("editComposition").value,
+        Reference: document.getElementById("editReference").value,
+        Image_URL: document.getElementById("editImageUrl").value.trim()
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        const result = await res.json();
+        if (result.status === "error") {
+          msg.style.color = "#b91c1c";
+          msg.textContent = result.message || "Incorrect Admin PIN.";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "Record updated!";
+          await fetchRecords();
+          setTimeout(() => closeModal("editModal"), 800);
+        }
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error while updating record.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Changes";
       }
-    } catch (err) {
-      showToast('Error deleting record.');
     }
-  }
 
-  function copyCitation(id) {
-    const r = allRecords.find(item => item.id === id);
-    if (!r) return;
-    const citation = `${r.monument} (${r.location}, ${r.era}). Primary Material: ${r.primaryMaterial}. Source: ${r.reference}. Accessed via Building Materials in Medieval India Archive, Dept. of Civil Engineering, NIT Rourkela.`;
-    navigator.clipboard.writeText(citation).then(() => {
-      showToast('Academic citation copied to clipboard.');
-    });
-  }
+    async function deleteRecord() {
+      const pin = document.getElementById("editPin").value;
+      const msg = document.getElementById("editStatusMsg");
+      if (!pin) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Enter your 4-digit Admin PIN above before deleting.";
+        return;
+      }
+      if (!confirm("Permanently delete this record from the database?")) return;
 
-  function exportCSV() {
-    if (!allRecords.length) {
-      showToast('No records to export.');
-      return;
+      const btn = document.getElementById("deleteRecordBtn");
+      btn.disabled = true;
+      btn.textContent = "Deleting...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "delete",
+            pin: pin,
+            _row: document.getElementById("editRow").value
+          })
+        });
+        const result = await res.json();
+        if (result.status === "error") {
+          msg.style.color = "#b91c1c";
+          msg.textContent = result.message || "Incorrect Admin PIN.";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "Record deleted.";
+          await fetchRecords();
+          setTimeout(() => closeModal("editModal"), 700);
+        }
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error while deleting record.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Delete Record";
+      }
     }
-    const headers = ['Monument', 'Location', 'Region', 'Era', 'Material_Class', 'Primary_Material', 'Composition', 'Reference', 'Image_URL'];
-    const rows = allRecords.map(r => [
-      r.monument, r.location, r.region, r.era, r.materialClass, r.primaryMaterial, r.composition, r.reference, r.imageUrl || ''
-    ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
 
-    const csv = [headers.join(','), ...rows].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Medieval_India_Building_Materials.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('CSV downloaded.');
-  }
+    function copyCitation(idx, btn) {
+      const r = currentFiltered[idx];
+      const citation = `${r.Monument} (${r.State}, ${r.Region} India) — ${r.Era}. Material: ${r.Material_Type}. Source: ${r.Reference}. [Medieval Building Materials Database, NIT Rourkela]`;
+      navigator.clipboard.writeText(citation);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1400);
+    }
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"');
-  }
+    function exportCSV() {
+      if (currentFiltered.length === 0) return alert("No records to export.");
+      const headers = ["Timestamp", "Region", "State", "Monument", "Era", "Material_Type", "Composition", "Reference", "Image_URL"];
+      const csvRows = [
+        headers.join(","),
+        ...currentFiltered.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Medieval_India_Materials_${currentRegion}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
-</script>
+    async function submitRecord(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const msg = document.getElementById("statusMsg");
+      btn.disabled = true;
+      btn.textContent = "Saving to Google Sheet...";
+      msg.textContent = "";
+
+      const payload = {
+        action: "create",
+        Region: document.getElementById("Region").value,
+        State: document.getElementById("State").value,
+        Monument: document.getElementById("Monument").value,
+        Era: document.getElementById("Era").value,
+        Material_Type: document.getElementById("Material_Type").value,
+        Composition: document.getElementById("Composition").value,
+        Reference: document.getElementById("Reference").value,
+        Image_URL: document.getElementById("Image_URL").value.trim()
+      };
+
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        msg.style.color = "#15803d";
+        msg.textContent = "Saved successfully! Switching to database view...";
+        document.getElementById("materialForm").reset();
+        document.getElementById("dupWarning").classList.add("hidden");
+        await fetchRecords();
+        setTimeout(() => {
+          msg.textContent = "";
+          switchTab("explore");
+        }, 1200);
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Error saving record. Please try again.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Record to Database";
+      }
+    }
+
+    if (window.location.hash === "#add") {
+      history.replaceState(null, "", window.location.pathname);
+    }
+    fetchRecords();
+  </script>
 </body>
 </html>
