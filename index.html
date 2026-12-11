@@ -113,7 +113,7 @@
     .ghost-btn.danger { color: #b91c1c; border-color: #fecaca; }
     .ghost-btn.danger:hover { background: #fef2f2; }
 
-    /* Unified Interactive Region Filter Strip (Replaces Double Counter + Filter Rows) */
+    /* Unified Interactive Region Filter Strip */
     .region-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -161,40 +161,74 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
     }
     @media (max-width: 720px) { .insights-drawer { grid-template-columns: 1fr; } }
+    .insight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
     .insight-title {
       font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--text-secondary);
-      margin-bottom: 8px;
+    }
+    .insight-readout {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
     .dist-bar {
       display: flex;
-      height: 10px;
+      height: 12px;
       border-radius: 6px;
       overflow: hidden;
       background: #e7e5e4;
+      cursor: pointer;
     }
+    .dist-seg { transition: opacity 0.15s, transform 0.15s; height: 100%; }
+    .dist-seg:hover { opacity: 0.85; }
     .seg-east { background: #d97706; }
     .seg-west { background: #0f766e; }
     .seg-north { background: #1d4ed8; }
     .seg-south { background: #7c2d12; }
     .seg-central { background: #4d7c0f; }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 0.74rem;
-      color: var(--text-secondary);
+      gap: 6px;
+      margin-top: 9px;
     }
-    .legend span { display: inline-flex; align-items: center; gap: 4px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .legend-item:hover, .legend-item.selected {
+      background: var(--accent-soft);
+      border-color: #fcd34d;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
     .mat-pills-summary { display: flex; flex-wrap: wrap; gap: 6px; }
     .mat-chip {
       font-size: 0.75rem;
@@ -203,7 +237,10 @@
       padding: 3px 9px;
       border-radius: 6px;
       color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
     }
+    .mat-chip:hover { background: var(--accent-soft); border-color: #fcd34d; }
 
     /* Streamlined Single-Row Search & Filter Bar */
     .search-toolbar {
@@ -459,7 +496,7 @@
   </header>
 
   <div class="container">
-    <!-- TOP BAR: Segmented Tabs + Compact Action Controls -->
+    <!-- TOP BAR -->
     <div class="top-bar">
       <div class="segmented-tabs">
         <button class="tab-btn active" onclick="switchTab('explore')">Explore Database</button>
@@ -507,24 +544,23 @@
       <!-- COLLAPSIBLE ANALYTICS DRAWER -->
       <div class="insights-drawer hidden" id="insightsDrawer">
         <div>
-          <div class="insight-title">Regional Breakdown</div>
+          <div class="insight-header">
+            <span class="insight-title">Regional Share</span>
+            <span class="insight-readout" id="regionReadout">Tap/hover a zone</span>
+          </div>
           <div class="dist-bar">
-            <div class="seg-east" id="bar-east" style="width: 20%"></div>
-            <div class="seg-west" id="bar-west" style="width: 20%"></div>
-            <div class="seg-north" id="bar-north" style="width: 20%"></div>
-            <div class="seg-south" id="bar-south" style="width: 20%"></div>
-            <div class="seg-central" id="bar-central" style="width: 20%"></div>
+            <div class="dist-seg seg-east" id="bar-east" style="width: 20%" onmouseenter="inspectRegion('East')" onclick="inspectRegion('East')"></div>
+            <div class="dist-seg seg-west" id="bar-west" style="width: 20%" onmouseenter="inspectRegion('West')" onclick="inspectRegion('West')"></div>
+            <div class="dist-seg seg-north" id="bar-north" style="width: 20%" onmouseenter="inspectRegion('North')" onclick="inspectRegion('North')"></div>
+            <div class="dist-seg seg-south" id="bar-south" style="width: 20%" onmouseenter="inspectRegion('South')" onclick="inspectRegion('South')"></div>
+            <div class="dist-seg seg-central" id="bar-central" style="width: 20%" onmouseenter="inspectRegion('Central')" onclick="inspectRegion('Central')"></div>
           </div>
-          <div class="legend">
-            <span><i class="dot seg-east"></i> East</span>
-            <span><i class="dot seg-west"></i> West</span>
-            <span><i class="dot seg-north"></i> North</span>
-            <span><i class="dot seg-south"></i> South</span>
-            <span><i class="dot seg-central"></i> Central</span>
-          </div>
+          <div class="legend" id="regionLegend"></div>
         </div>
         <div>
-          <div class="insight-title">Auto-Indexed Material Classes</div>
+          <div class="insight-header">
+            <span class="insight-title">Material Classes (Click to Filter)</span>
+          </div>
           <div class="mat-pills-summary" id="material-summary-chips"></div>
         </div>
       </div>
@@ -713,6 +749,7 @@
     let currentRegion = "All";
     let viewMode = "card";
     let activeTab = "explore";
+    let regionStats = { East: 0, West: 0, North: 0, South: 0, Central: 0 };
 
     const CORE_TAXONOMY = [
       { key: "cat:stone", label: "Stone & Ashlar Masonry", regex: /stone|granite|marble|sandstone|laterite|khondalite|chlorite|ashlar|basalt|limestone/i },
@@ -765,8 +802,19 @@
     function setRegion(region, el) {
       currentRegion = region;
       document.querySelectorAll(".region-tile").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
+      if (el) {
+        el.classList.add("active");
+      } else {
+        const tile = document.querySelector(`.region-tile[data-region="${region}"]`);
+        if (tile) tile.classList.add("active");
+      }
       document.getElementById("active-zone-label").textContent = region === "All" ? "Zone: All Regions" : `Zone: ${region} India`;
+      renderRecords();
+    }
+
+    function filterByMaterialClass(catKey) {
+      const select = document.getElementById("materialFilter");
+      select.value = select.value === catKey ? "All" : catKey;
       renderRecords();
     }
 
@@ -800,10 +848,12 @@
       const select = document.getElementById("materialFilter");
       const currentVal = select.value;
       const summaryEl = document.getElementById("material-summary-chips");
+      const total = allRecords.length;
 
       const coreCounts = CORE_TAXONOMY.map(cat => {
         const count = allRecords.filter(r => cat.regex.test(`${r.Material_Type} ${r.Composition}`)).length;
-        return { ...cat, count };
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return { ...cat, count, pct };
       });
 
       const detectedTokens = new Set();
@@ -816,7 +866,7 @@
 
       const activeChips = coreCounts.filter(c => c.count > 0);
       summaryEl.innerHTML = activeChips.length > 0
-        ? activeChips.map(c => `<span class="mat-chip">${c.label.split("&")[0].trim()}: <strong>${c.count}</strong></span>`).join("")
+        ? activeChips.map(c => `<span class="mat-chip" onclick="filterByMaterialClass('${c.key}')">${c.label.split("&")[0].trim()}: <strong>${c.count}</strong> (${c.pct}%)</span>`).join("")
         : `<span class="mat-chip">No records indexed yet</span>`;
 
       let opts = `<option value="All">All Material Types (${allRecords.length})</option>`;
@@ -878,9 +928,19 @@
       }
     }
 
+    function inspectRegion(region) {
+      const total = allRecords.length;
+      const count = regionStats[region] || 0;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      document.getElementById("regionReadout").textContent = `${region} India: ${count} of ${total} (${pct}%)`;
+      document.querySelectorAll(".legend-item").forEach(el => {
+        el.classList.toggle("selected", el.dataset.zone === region);
+      });
+    }
+
     function updateStats() {
       const total = allRecords.length;
-      const counts = {
+      regionStats = {
         East: allRecords.filter(r => r.Region === "East").length,
         West: allRecords.filter(r => r.Region === "West").length,
         North: allRecords.filter(r => r.Region === "North").length,
@@ -889,18 +949,39 @@
       };
 
       document.getElementById("count-all").textContent = total;
-      document.getElementById("count-east").textContent = counts.East;
-      document.getElementById("count-west").textContent = counts.West;
-      document.getElementById("count-north").textContent = counts.North;
-      document.getElementById("count-south").textContent = counts.South;
-      document.getElementById("count-central").textContent = counts.Central;
+      document.getElementById("count-east").textContent = regionStats.East;
+      document.getElementById("count-west").textContent = regionStats.West;
+      document.getElementById("count-north").textContent = regionStats.North;
+      document.getElementById("count-south").textContent = regionStats.South;
+      document.getElementById("count-central").textContent = regionStats.Central;
+
+      const zones = [
+        { key: "East", cls: "seg-east" },
+        { key: "West", cls: "seg-west" },
+        { key: "North", cls: "seg-north" },
+        { key: "South", cls: "seg-south" },
+        { key: "Central", cls: "seg-central" }
+      ];
+
+      zones.forEach(z => {
+        const pct = total > 0 ? (regionStats[z.key] / total) * 100 : 20;
+        const barEl = document.getElementById(`bar-${z.key.toLowerCase()}`);
+        if (barEl) {
+          barEl.style.width = pct + "%";
+          barEl.title = `${z.key} India: ${regionStats[z.key]} (${Math.round(pct)}%)`;
+        }
+      });
+
+      document.getElementById("regionLegend").innerHTML = zones.map(z => {
+        const cnt = regionStats[z.key];
+        const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+        return `<span class="legend-item" data-zone="${z.key}" onmouseenter="inspectRegion('${z.key}')" onclick="inspectRegion('${z.key}')"><i class="dot ${z.cls}"></i> ${z.key}: <strong>${pct}%</strong> (${cnt})</span>`;
+      }).join("");
 
       if (total > 0) {
-        document.getElementById("bar-east").style.width = (counts.East / total * 100) + "%";
-        document.getElementById("bar-west").style.width = (counts.West / total * 100) + "%";
-        document.getElementById("bar-north").style.width = (counts.North / total * 100) + "%";
-        document.getElementById("bar-south").style.width = (counts.South / total * 100) + "%";
-        document.getElementById("bar-central").style.width = (counts.Central / total * 100) + "%";
+        inspectRegion("East");
+      } else {
+        document.getElementById("regionReadout").textContent = "No records yet";
       }
     }
 
