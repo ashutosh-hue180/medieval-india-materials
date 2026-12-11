@@ -1169,11 +1169,18 @@
     }
 
     function escapeAttr(str) {
-      return String(str || "").replace(/&/g, "&").replace(/"/g, """).replace(/</g, "<").replace(/>/g, ">");
+      return String(str || "")
+        .replace(/&/g, "\x26amp;")
+        .replace(/\x22/g, "\x26quot;")
+        .replace(/</g, "\x26lt;")
+        .replace(/>/g, "\x26gt;");
     }
 
     function highlightText(text, query) {
-      const safe = String(text || "-").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+      const safe = String(text || "-")
+        .replace(/&/g, "\x26amp;")
+        .replace(/</g, "\x26lt;")
+        .replace(/>/g, "\x26gt;");
       if (!query || query.trim().length < 2) return safe;
       const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
@@ -1436,7 +1443,7 @@
       const headers = ["Timestamp", "Region", "State", "Monument", "Era", "Material_Type", "Composition", "Reference", "Image_URL"];
       const csvRows = [
         headers.join(","),
-        ...currentFiltered.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
+        ...currentFiltered.map(r => headers.map(h => `"${String(r[h] || "").replace(/\x22/g, '""')}"`).join(","))
       ];
       const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
