@@ -410,21 +410,25 @@
     .glossary-header {
       width: 100%;
       background: #f5f5f4;
-      border: none;
-      padding: 13px 18px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       cursor: pointer;
-      text-align: left;
-      font-family: inherit;
     }
     .glossary-header h2 {
       font-family: 'Merriweather', Georgia, serif;
       font-size: 0.96rem;
       color: var(--primary);
     }
-    .glossary-header span {
+    .glossary-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .glossary-toggle-lbl {
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-secondary);
@@ -453,6 +457,27 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--text);
+    }
+    .glossary-card-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .icon-edit-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .icon-edit-btn:hover {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border-color: #fcd34d;
     }
     .glossary-card p {
       font-size: 0.8rem;
@@ -584,7 +609,7 @@
       body { background: #fff; padding: 0; }
       header { background: #fff !important; color: #000 !important; border-bottom: 2px solid #7c2d12; box-shadow: none; padding: 12px 0; }
       header p { color: #333; }
-      .top-bar, .search-toolbar, .card-btns, .no-print, .modal-backdrop { display: none !important; }
+      .top-bar, .search-toolbar, .card-btns, .no-print, .modal-backdrop, .icon-edit-btn { display: none !important; }
       .glossary-grid { display: grid !important; }
       .region-tile, .insights-drawer, .card, .table-wrap { box-shadow: none; border-color: #ccc; }
       .container { max-width: 100%; padding: 10px 0; }
@@ -674,12 +699,18 @@
           <option value="All">All Material Types</option>
         </select>
         <select id="sortOrder" class="select-control" onchange="renderRecords()">
-          <option value="newest">Sort: Latest Logged</option>
-          <option value="oldest">Sort: Oldest Logged</option>
-          <option value="chrono_asc">Sort: Oldest Century</option>
-          <option value="chrono_desc">Sort: Latest Century</option>
-          <option value="monument">Sort: Monument (A–Z)</option>
-          <option value="state">Sort: State (A–Z)</option>
+          <optgroup label="Sort Order">
+            <option value="newest">Sort: Latest Logged</option>
+            <option value="oldest">Sort: Oldest Logged</option>
+            <option value="chrono_asc">Sort: Oldest Century</option>
+            <option value="chrono_desc">Sort: Latest Century</option>
+            <option value="monument">Sort: Monument (A–Z)</option>
+            <option value="state">Sort: State (A–Z)</option>
+          </optgroup>
+          <optgroup label="Medieval Period">
+            <option value="era_early">Early Medieval (6th–12th C.)</option>
+            <option value="era_late">Late Medieval (13th–18th C.)</option>
+          </optgroup>
         </select>
         <button class="reset-btn hidden" id="resetFiltersBtn" onclick="resetFilters()">Reset</button>
       </div>
@@ -693,10 +724,13 @@
 
       <!-- MATERIALS REFERENCE & GLOSSARY -->
       <div class="glossary-box">
-        <button type="button" class="glossary-header" onclick="toggleGlossary()">
+        <div class="glossary-header" onclick="toggleGlossary()">
           <h2>Materials Reference & Glossary</h2>
-          <span id="glossaryToggleLabel">Expand Reference</span>
-        </button>
+          <div class="glossary-header-actions">
+            <button type="button" class="mini-btn no-print" onclick="event.stopPropagation(); openGlossaryModal(-1)">+ Add Material</button>
+            <span class="glossary-toggle-lbl" id="glossaryToggleLabel">Expand Reference</span>
+          </div>
+        </div>
         <div class="glossary-grid hidden" id="glossaryGrid"></div>
       </div>
     </div>
@@ -794,7 +828,7 @@
     </div>
   </div>
 
-  <!-- PIN-PROTECTED EDIT / DELETE MODAL -->
+  <!-- PIN-PROTECTED EDIT / DELETE RECORD MODAL -->
   <div id="editModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'editModal')">
     <div class="modal-box">
       <div class="modal-header">
@@ -857,14 +891,66 @@
     </div>
   </div>
 
+  <!-- ADD / EDIT GLOSSARY MODAL -->
+  <div id="glossaryModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'glossaryModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="glossaryModalTitle">Add Glossary Material</h3>
+        <button class="close-x" onclick="closeModal('glossaryModal')">×</button>
+      </div>
+      <form id="glossaryForm" onsubmit="saveGlossaryItem(event)">
+        <input type="hidden" id="gRow" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Material Title *</label>
+            <input type="text" id="gName" placeholder="e.g., Kankar Lime Concrete" required />
+          </div>
+          <div class="form-group">
+            <label>Material Class (For Record Counter) *</label>
+            <select id="gCatKey" required>
+              <option value="cat:stone">Stone & Ashlar Masonry</option>
+              <option value="cat:lime">Lime, Surkhi & Organic Mortar</option>
+              <option value="cat:brick">Brick & Terracotta</option>
+              <option value="cat:plaster">Plaster & Stucco</option>
+              <option value="cat:metal_timber">Timber, Bamboo & Metal Joinery</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Technical Definition & Engineering Notes *</label>
+            <textarea id="gDesc" placeholder="Describe composition, preparation method, and structural role..." required></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Admin Security PIN *</label>
+            <input type="password" id="gPin" placeholder="Enter 4-digit Admin PIN" required />
+          </div>
+        </div>
+        <div id="gStatusMsg" class="status-msg"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn danger hidden" id="gDeleteBtn" onclick="deleteGlossaryItem()">Delete</button>
+          <button type="button" class="ghost-btn" onclick="closeModal('glossaryModal')">Cancel</button>
+          <button type="submit" class="ghost-btn" id="gSaveBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);">Save Material</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer>
     Department of Civil Engineering, National Institute of Technology Rourkela
   </footer>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
-    const CACHE_KEY = "nitr_medieval_materials_cache_v2";
+    const CACHE_KEY = "nitr_medieval_materials_cache_v3";
     let allRecords = [];
+    let glossaryItems = [
+      { name: "Ashlar Stone Masonry", catKey: "cat:stone", desc: "Precision-dressed stone blocks (khondalite, granite, sandstone, basalt) laid either dry with mortise-and-tenon / iron dowel joints or bedded in thin lime mortar." },
+      { name: "Slaked Lime (Chuna)", catKey: "cat:lime", desc: "Traditional cementitious binder produced by calcining limestone, seashells, or kankar nodules and slaking with water; hardens via atmospheric carbonation." },
+      { name: "Surkhi (Pozzolanic Brick Powder)", catKey: "cat:lime", desc: "Finely ground powder from under-burnt clay bricks mixed with slaked lime (commonly 1:1:1 or 1:2). Reactive silica forms water-resistant C-S-H gels." },
+      { name: "Organic Bio-Additives", catKey: "cat:lime", desc: "Fermented jaggery, black gram (urad dal), and gallnut (kadukkai) extracts added to lime mortar to improve workability, reduce shrinkage cracks, and repel moisture." },
+      { name: "Lakhauri & Burnt Clay Bricks", catKey: "cat:brick", desc: "Thin, flat, dense burnt bricks used widely in Sultanate, Mughal, Bengal, and Ahom structures, allowing thick lime-surkhi joints to carbonate thoroughly." },
+      { name: "Vajra / Chunam / Araish Plaster", catKey: "cat:plaster", desc: "Multi-coat polished lime stucco burnished with agate stones using marble dust and shell lime for waterproofing and thermal insulation." },
+      { name: "Wrought Iron & Timber Joinery", catKey: "cat:metal_timber", desc: "High-slag corrosion-resistant wrought iron dowels locking stone blocks together, alongside alternating timber-and-stone courses (Kath-Kuni) for seismic resistance." }
+    ];
     let currentFiltered = [];
     let currentRegion = "All";
     let viewMode = "card";
@@ -877,44 +963,6 @@
       { key: "cat:brick", label: "Brick & Terracotta", regex: /brick|terracotta|lakhauri|kiln|burnt clay/i },
       { key: "cat:plaster", label: "Plaster & Stucco", regex: /plaster|stucco|vajra|chunam|araish/i },
       { key: "cat:metal_timber", label: "Timber, Bamboo & Metal Joinery", regex: /iron|timber|wood|bamboo|copper|dowel|cramp|clamp/i }
-    ];
-
-    const MATERIALS_GLOSSARY = [
-      {
-        name: "Ashlar Stone Masonry",
-        catKey: "cat:stone",
-        desc: "Precision-dressed stone blocks (khondalite, granite, sandstone, basalt) laid either dry with mortise-and-tenon / iron dowel joints or bedded in thin lime mortar."
-      },
-      {
-        name: "Slaked Lime (Chuna)",
-        catKey: "cat:lime",
-        desc: "Traditional cementitious binder produced by calcining limestone, seashells, or kankar nodules and slaking with water; hardens via atmospheric carbonation."
-      },
-      {
-        name: "Surkhi (Pozzolanic Brick Powder)",
-        catKey: "cat:lime",
-        desc: "Finely ground powder from under-burnt clay bricks mixed with slaked lime (commonly 1:1:1 or 1:2). Reactive silica forms water-resistant C-S-H gels."
-      },
-      {
-        name: "Organic Bio-Additives",
-        catKey: "cat:lime",
-        desc: "Fermented jaggery, black gram (urad dal), and gallnut (kadukkai) extracts added to lime mortar to improve workability, reduce shrinkage cracks, and repel moisture."
-      },
-      {
-        name: "Lakhauri & Burnt Clay Bricks",
-        catKey: "cat:brick",
-        desc: "Thin, flat, dense burnt bricks used widely in Sultanate, Mughal, Bengal, and Ahom structures, allowing thick lime-surkhi joints to carbonate thoroughly."
-      },
-      {
-        name: "Vajra / Chunam / Araish Plaster",
-        catKey: "cat:plaster",
-        desc: "Multi-coat polished lime stucco burnished with agate stones using marble dust and shell lime for waterproofing and thermal insulation."
-      },
-      {
-        name: "Wrought Iron & Timber Joinery",
-        catKey: "cat:metal_timber",
-        desc: "High-slag corrosion-resistant wrought iron dowels locking stone blocks together, alongside alternating timber-and-stone courses (Kath-Kuni) for seismic resistance."
-      }
     ];
 
     function renderTabUI(tab) {
@@ -951,28 +999,126 @@
       btn.classList.toggle("active-toggle", !isHidden);
     }
 
-    function toggleGlossary() {
+    function toggleGlossary(forceOpen = false) {
       const grid = document.getElementById("glossaryGrid");
       const lbl = document.getElementById("glossaryToggleLabel");
-      const isHidden = grid.classList.toggle("hidden");
+      const isHidden = forceOpen ? (grid.classList.remove("hidden"), false) : grid.classList.toggle("hidden");
       lbl.textContent = isHidden ? "Expand Reference" : "Collapse Reference";
     }
 
     function renderGlossary() {
       const grid = document.getElementById("glossaryGrid");
-      grid.innerHTML = MATERIALS_GLOSSARY.map(item => {
+      grid.innerHTML = glossaryItems.map((item, idx) => {
         const cat = CORE_TAXONOMY.find(c => c.key === item.catKey);
         const count = cat ? allRecords.filter(r => cat.regex.test(`${r.Material_Type} ${r.Composition}`)).length : 0;
         return `
           <div class="glossary-card">
             <div class="glossary-card-top">
-              <h4>${item.name}</h4>
-              <span class="mat-chip" onclick="filterByMaterialClass('${item.catKey}')">${count} logged</span>
+              <h4>${highlightText(item.name, "")}</h4>
+              <div class="glossary-card-controls">
+                <span class="mat-chip" onclick="filterByMaterialClass('${escapeAttr(item.catKey)}')">${count} logged</span>
+                <button type="button" class="icon-edit-btn no-print" title="Edit or delete material" onclick="openGlossaryModal(${idx})">✎</button>
+              </div>
             </div>
-            <p>${item.desc}</p>
+            <p>${highlightText(item.desc, "")}</p>
           </div>
         `;
       }).join("");
+    }
+
+    function openGlossaryModal(idx) {
+      toggleGlossary(true);
+      const isEdit = idx >= 0 && glossaryItems[idx];
+      document.getElementById("glossaryModalTitle").textContent = isEdit ? "Edit Glossary Material" : "Add Glossary Material";
+      document.getElementById("gRow").value = isEdit ? (glossaryItems[idx]._row || "") : "";
+      document.getElementById("gName").value = isEdit ? glossaryItems[idx].name : "";
+      document.getElementById("gCatKey").value = isEdit ? (glossaryItems[idx].catKey || "cat:stone") : "cat:stone";
+      document.getElementById("gDesc").value = isEdit ? glossaryItems[idx].desc : "";
+      document.getElementById("gPin").value = "";
+      document.getElementById("gStatusMsg").textContent = "";
+      document.getElementById("gDeleteBtn").classList.toggle("hidden", !isEdit || !glossaryItems[idx]._row);
+      openModal("glossaryModal");
+    }
+
+    async function saveGlossaryItem(e) {
+      e.preventDefault();
+      const btn = document.getElementById("gSaveBtn");
+      const msg = document.getElementById("gStatusMsg");
+      const rowVal = document.getElementById("gRow").value;
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      msg.textContent = "";
+
+      const payload = {
+        action: rowVal ? "glossary_update" : "glossary_create",
+        pin: document.getElementById("gPin").value,
+        _row: rowVal,
+        name: document.getElementById("gName").value.trim(),
+        catKey: document.getElementById("gCatKey").value,
+        desc: document.getElementById("gDesc").value.trim()
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        const result = await res.json();
+        if (result.status === "error") {
+          msg.style.color = "#b91c1c";
+          msg.textContent = result.message || "Incorrect Admin PIN.";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "Glossary updated!";
+          await fetchRecords(true);
+          setTimeout(() => closeModal("glossaryModal"), 700);
+        }
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error while saving glossary.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Material";
+      }
+    }
+
+    async function deleteGlossaryItem() {
+      const pin = document.getElementById("gPin").value;
+      const msg = document.getElementById("gStatusMsg");
+      if (!pin) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Enter your 4-digit Admin PIN above before deleting.";
+        return;
+      }
+      if (!confirm("Delete this glossary material entry?")) return;
+
+      const btn = document.getElementById("gDeleteBtn");
+      btn.disabled = true;
+      btn.textContent = "Deleting...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "glossary_delete",
+            pin: pin,
+            _row: document.getElementById("gRow").value
+          })
+        });
+        const result = await res.json();
+        if (result.status === "error") {
+          msg.style.color = "#b91c1c";
+          msg.textContent = result.message || "Incorrect Admin PIN.";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "Deleted.";
+          await fetchRecords(true);
+          setTimeout(() => closeModal("glossaryModal"), 600);
+        }
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error while deleting.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Delete";
+      }
     }
 
     function toggleView() {
@@ -1070,8 +1216,15 @@
       if ([...select.options].some(o => o.value === currentVal)) select.value = currentVal;
     }
 
-    function applyLoadedData(records, labelText) {
-      allRecords = records;
+    function applyLoadedData(payload, labelText) {
+      if (Array.isArray(payload)) {
+        allRecords = payload;
+      } else if (payload && Array.isArray(payload.records)) {
+        allRecords = payload.records;
+        if (Array.isArray(payload.glossary) && payload.glossary.length > 0) {
+          glossaryItems = payload.glossary;
+        }
+      }
       updateStats();
       buildDynamicMaterials();
       renderGlossary();
@@ -1193,7 +1346,7 @@
       const matFilter = document.getElementById("materialFilter").value;
       const sortBy = document.getElementById("sortOrder").value;
 
-      const isFiltered = currentRegion !== "All" || query.trim() !== "" || matFilter !== "All";
+      const isFiltered = currentRegion !== "All" || query.trim() !== "" || matFilter !== "All" || sortBy === "era_early" || sortBy === "era_late";
       document.getElementById("resetFiltersBtn").classList.toggle("hidden", !isFiltered);
 
       let filtered = allRecords.filter(r => {
@@ -1209,7 +1362,14 @@
           const token = matFilter.slice(4);
           matchMat = `${r.Material_Type} ${r.Composition}`.toLowerCase().includes(token);
         }
-        return matchRegion && matchQuery && matchMat;
+
+        let matchEra = true;
+        if (sortBy === "era_early" || sortBy === "era_late") {
+          const c = extractCenturyScore(r.Era);
+          matchEra = sortBy === "era_early" ? (c >= 6 && c <= 12) : (c >= 13 && c <= 18);
+        }
+
+        return matchRegion && matchQuery && matchMat && matchEra;
       });
 
       if (sortBy === "newest") filtered = [...filtered].reverse();
