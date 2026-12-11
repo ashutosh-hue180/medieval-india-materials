@@ -3,64 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building Materials in Medieval India | NIT Rourkela</title>
+  <title>Building Materials in Medieval India | Dept. of Civil Engineering, NIT Rourkela</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #7c2d12;
-      --primary-light: #9a3412;
-      --bg: #fafaf9;
-      --card: #ffffff;
+      --primary: #6b2110;
+      --primary-dark: #4a1509;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --bg: #f8f7f4;
+      --surface: #ffffff;
       --text: #1c1917;
-      --muted: #57534e;
-      --border: #e7e5e4;
-      --accent: #d97706;
+      --text-secondary: #57534e;
+      --border: #e5e2dc;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 4px 12px rgba(28, 25, 23, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
-    header { background: var(--primary); color: #fff; padding: 20px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
-    header h1 { font-size: 1.35rem; font-weight: 700; margin-bottom: 4px; }
-    header p { font-size: 0.85rem; opacity: 0.9; }
-    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
-    .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: #e7e5e4; color: var(--text); transition: 0.2s; }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
-    @media (max-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); } }
-    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 6px; text-align: center; }
-    .stat-box .num { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
-    .stat-box .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #852d18 100%);
+      color: #fff;
+      padding: 26px 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    header p {
+      font-size: 0.86rem;
+      color: #f5f5f4;
+      opacity: 0.92;
+    }
+    .project-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Main Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      padding: 9px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-group { display: flex; gap: 8px; }
+    .outline-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .outline-btn:hover { background: #f5f5f4; border-color: #a8a29e; }
+
+    /* KPI Summary Cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-box .num { font-size: 1.35rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+    .stat-box .lbl { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+
+    /* Distribution Bar */
+    .dist-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dist-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .dist-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #e7e5e4;
+    }
+    .seg-east { background: #b45309; }
+    .seg-west { background: #0f766e; }
+    .seg-north { background: #1d4ed8; }
+    .seg-south { background: #6b2110; }
+    .seg-central { background: #4d7c0f; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Filter & Search Control Panel */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
     .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .filter-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); font-size: 0.82rem; cursor: pointer; font-weight: 500; }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .search-box { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; font-size: 0.92rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-    .card-title { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
-    .badge { background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 12px; white-space: nowrap; }
-    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
-    .detail-row { font-size: 0.88rem; margin-bottom: 4px; }
-    .detail-row strong { color: var(--text); }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff; }
-    .form-group textarea { min-height: 75px; resize: vertical; }
-    .submit-btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .filter-btn {
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+    }
+    @media (max-width: 680px) { .toolbar-row { grid-template-columns: 1fr; } }
+    .search-box, .select-control {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .search-box:focus, .select-control:focus { outline: 2px solid rgba(107, 33, 16, 0.2); border-color: var(--primary); background: #fff; }
+
+    /* Record Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.18s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .detail-grid { display: grid; gap: 6px; font-size: 0.88rem; }
+    .detail-row strong { color: var(--text); font-weight: 600; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .cite-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    .cite-btn:hover { background: var(--accent-soft); }
+
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f3f1ed; font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
+    tr:hover td { background: #faf9f6; }
+
+    /* Form Styling */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-intro {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-intro h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 2px; }
+    .form-intro p { font-size: 0.82rem; color: var(--text-secondary); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 14px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: var(--bg);
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: 2px solid rgba(107, 33, 16, 0.2);
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .form-group textarea { min-height: 90px; resize: vertical; }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .submit-btn:hover { background: var(--primary-dark); }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status-msg { margin-top: 10px; text-align: center; font-size: 0.9rem; font-weight: 600; }
+    .status-msg { margin-top: 10px; text-align: center; font-size: 0.88rem; font-weight: 600; }
+
     .hidden { display: none; }
-    .loader { text-align: center; padding: 30px; color: var(--muted); }
+    .loader { text-align: center; padding: 36px 16px; color: var(--text-secondary); font-size: 0.9rem; }
+
+    footer {
+      max-width: 1080px;
+      margin: 28px auto 0;
+      padding: 14px 16px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Building Materials in Medieval India</h1>
-    <p>Department of Civil Engineering • NIT Rourkela</p>
+    <div class="header-inner">
+      <div>
+        <h1>Building Materials in Medieval India</h1>
+        <p>Digital Material Characterization & Heritage Masonry Archive • Dept. of Civil Engineering, NIT Rourkela</p>
+      </div>
+      <div class="project-pill">Research Database Portal</div>
+    </div>
   </header>
 
   <div class="container">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('explore')">Explore Database</button>
-      <button class="tab-btn" onclick="switchTab('add')">+ Add New Record</button>
+    <div class="nav-bar">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('explore')">Explore Archive</button>
+        <button class="tab-btn" onclick="switchTab('add')">+ Log Material Record</button>
+      </div>
+      <div class="action-group" id="explore-actions">
+        <button class="outline-btn" onclick="toggleView()" id="viewToggleBtn">Switch to Table View</button>
+        <button class="outline-btn" onclick="exportCSV()">Export CSV</button>
+      </div>
     </div>
 
     <!-- EXPLORE SECTION -->
@@ -74,70 +414,122 @@
         <div class="stat-box"><div class="num" id="count-central">0</div><div class="lbl">Central</div></div>
       </div>
 
-      <div class="filters">
-        <button class="filter-btn active" onclick="setRegion('All', this)">All Regions</button>
-        <button class="filter-btn" onclick="setRegion('East', this)">East India</button>
-        <button class="filter-btn" onclick="setRegion('West', this)">West India</button>
-        <button class="filter-btn" onclick="setRegion('North', this)">North India</button>
-        <button class="filter-btn" onclick="setRegion('South', this)">South India</button>
-        <button class="filter-btn" onclick="setRegion('Central', this)">Central India</button>
+      <div class="dist-wrap">
+        <div class="dist-header">
+          <span>Regional Distribution Across India</span>
+          <span id="showing-label">Showing 0 records</span>
+        </div>
+        <div class="dist-bar">
+          <div class="seg-east" id="bar-east" style="width: 20%"></div>
+          <div class="seg-west" id="bar-west" style="width: 20%"></div>
+          <div class="seg-north" id="bar-north" style="width: 20%"></div>
+          <div class="seg-south" id="bar-south" style="width: 20%"></div>
+          <div class="seg-central" id="bar-central" style="width: 20%"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot seg-east"></i> East</span>
+          <span><i class="dot seg-west"></i> West</span>
+          <span><i class="dot seg-north"></i> North</span>
+          <span><i class="dot seg-south"></i> South</span>
+          <span><i class="dot seg-central"></i> Central</span>
+        </div>
       </div>
 
-      <input type="text" id="searchInput" class="search-box" placeholder="Search by monument, state, material (e.g. lime, laterite)..." oninput="renderCards()" />
+      <div class="control-panel">
+        <span class="filter-label">Filter by Geographical Zone</span>
+        <div class="filters">
+          <button class="filter-btn active" onclick="setRegion('All', this)">All Zones</button>
+          <button class="filter-btn" onclick="setRegion('East', this)">East India</button>
+          <button class="filter-btn" onclick="setRegion('West', this)">West India</button>
+          <button class="filter-btn" onclick="setRegion('North', this)">North India</button>
+          <button class="filter-btn" onclick="setRegion('South', this)">South India</button>
+          <button class="filter-btn" onclick="setRegion('Central', this)">Central India</button>
+        </div>
 
-      <div id="records-list" class="loader">Loading recorded materials...</div>
+        <div class="toolbar-row">
+          <input type="text" id="searchInput" class="search-box" placeholder="Search monument, state, dynasty, lime, surkhi, laterite, sandstone..." oninput="renderRecords()" />
+          <select id="materialFilter" class="select-control" onchange="renderRecords()">
+            <option value="All">All Material Classes</option>
+            <option value="stone">Stone & Ashlar Masonry</option>
+            <option value="lime">Lime, Surkhi & Organic Mortar</option>
+            <option value="brick">Brick & Terracotta</option>
+            <option value="plaster">Plaster & Stucco</option>
+            <option value="iron">Iron & Timber Joinery</option>
+          </select>
+          <select id="sortOrder" class="select-control" onchange="renderRecords()">
+            <option value="newest">Sort: Latest Logged</option>
+            <option value="oldest">Sort: Oldest Logged</option>
+            <option value="monument">Sort: Monument (A–Z)</option>
+            <option value="state">Sort: State (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="records-container" class="loader">Loading archived materials...</div>
     </div>
 
     <!-- ADD RECORD SECTION -->
     <div id="add-section" class="hidden">
-      <div class="card">
+      <div class="form-card">
+        <div class="form-intro">
+          <h2>Log Verified Material Characterization Entry</h2>
+          <p>Ensure all entries are backed by ASI reports, UNESCO dossiers, INTACH studies, or peer-reviewed literature.</p>
+        </div>
         <form id="materialForm" onsubmit="submitRecord(event)">
-          <div class="form-group">
-            <label>1. Geographical Region *</label>
-            <select id="Region" required>
-              <option value="">-- Select Region --</option>
-              <option value="East">East India</option>
-              <option value="West">West India</option>
-              <option value="North">North India</option>
-              <option value="South">South India</option>
-              <option value="Central">Central India</option>
-            </select>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>1. Geographical Region *</label>
+              <select id="Region" required>
+                <option value="">-- Select Region --</option>
+                <option value="East">East India</option>
+                <option value="West">West India</option>
+                <option value="North">North India</option>
+                <option value="South">South India</option>
+                <option value="Central">Central India</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>2. State / Union Territory *</label>
+              <input type="text" id="State" placeholder="e.g., Odisha, Madhya Pradesh, Tamil Nadu" required />
+            </div>
+            <div class="form-group">
+              <label>3. Monument / Historical Structure *</label>
+              <input type="text" id="Monument" placeholder="e.g., Konark Sun Temple" required />
+            </div>
+            <div class="form-group">
+              <label>4. Era / Dynasty / Century *</label>
+              <input type="text" id="Era" placeholder="e.g., 13th Century CE (Eastern Ganga Dynasty)" required />
+            </div>
+            <div class="form-group full">
+              <label>5. Primary Building Material *</label>
+              <input type="text" id="Material_Type" placeholder="e.g., Khondalite Stone, Laterite & Wrought Iron Clamps" required />
+            </div>
+            <div class="form-group full">
+              <label>6. Composition, Mix Ratio & Engineering Observations *</label>
+              <textarea id="Composition" placeholder="Document mortar mix ratios, organic additives (jaggery, urad dal, kadukkai), masonry joinery, or durability notes..." required></textarea>
+            </div>
+            <div class="form-group full">
+              <label>7. Authoritative Source / Literature Citation *</label>
+              <input type="text" id="Reference" placeholder="e.g., ASI Conservation Report / Author (Year)" required />
+            </div>
           </div>
-          <div class="form-group">
-            <label>2. State / Union Territory *</label>
-            <input type="text" id="State" placeholder="e.g., Odisha, Madhya Pradesh, Tamil Nadu" required />
-          </div>
-          <div class="form-group">
-            <label>3. Monument / Historical Structure *</label>
-            <input type="text" id="Monument" placeholder="e.g., Konark Sun Temple" required />
-          </div>
-          <div class="form-group">
-            <label>4. Era / Dynasty / Century *</label>
-            <input type="text" id="Era" placeholder="e.g., 13th Century CE (Eastern Ganga Dynasty)" required />
-          </div>
-          <div class="form-group">
-            <label>5. Primary Building Material *</label>
-            <input type="text" id="Material_Type" placeholder="e.g., Laterite & Khondalite Stone, Lime-Surkhi Mortar" required />
-          </div>
-          <div class="form-group">
-            <label>6. Composition, Mix Ratio & Engineering Notes *</label>
-            <textarea id="Composition" placeholder="Describe mortar mix, organic additives (jaggery/urad dal), stone joinery, or durability observations..." required></textarea>
-          </div>
-          <div class="form-group">
-            <label>7. Literature Source / Reference *</label>
-            <input type="text" id="Reference" placeholder="e.g., ASI Report / Journal paper / Field survey" required />
-          </div>
-          <button type="submit" class="submit-btn" id="submitBtn">Save Record to Database</button>
+          <button type="submit" class="submit-btn" id="submitBtn">Commit Record to Archive</button>
           <div id="statusMsg" class="status-msg"></div>
         </form>
       </div>
     </div>
   </div>
 
+  <footer>
+    Department of Civil Engineering, National Institute of Technology Rourkela
+  </footer>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
     let allRecords = [];
+    let currentFiltered = [];
     let currentRegion = "All";
+    let viewMode = "card";
 
     function switchTab(tab) {
       document.querySelectorAll(".tab-btn").forEach((b, i) => {
@@ -145,63 +537,173 @@
       });
       document.getElementById("explore-section").classList.toggle("hidden", tab !== "explore");
       document.getElementById("add-section").classList.toggle("hidden", tab !== "add");
+      document.getElementById("explore-actions").classList.toggle("hidden", tab !== "explore");
+    }
+
+    function toggleView() {
+      viewMode = viewMode === "card" ? "table" : "card";
+      document.getElementById("viewToggleBtn").textContent = viewMode === "card" ? "Switch to Table View" : "Switch to Card View";
+      renderRecords();
     }
 
     function setRegion(region, btn) {
       currentRegion = region;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderCards();
+      renderRecords();
     }
 
     async function fetchRecords() {
-      const listEl = document.getElementById("records-list");
-      listEl.innerHTML = '<div class="loader">Fetching records from Google Sheets...</div>';
+      const container = document.getElementById("records-container");
+      container.innerHTML = '<div class="loader">Synchronizing with research archive...</div>';
       try {
         const res = await fetch(SCRIPT_URL);
         allRecords = await res.json();
         updateStats();
-        renderCards();
+        renderRecords();
       } catch (err) {
-        listEl.innerHTML = '<div class="loader">Unable to load records. Check internet or Apps Script permissions.</div>';
+        container.innerHTML = '<div class="loader">Unable to load records. Check internet connection or Apps Script deployment.</div>';
       }
     }
 
     function updateStats() {
-      document.getElementById("count-all").textContent = allRecords.length;
-      document.getElementById("count-east").textContent = allRecords.filter(r => r.Region === "East").length;
-      document.getElementById("count-west").textContent = allRecords.filter(r => r.Region === "West").length;
-      document.getElementById("count-north").textContent = allRecords.filter(r => r.Region === "North").length;
-      document.getElementById("count-south").textContent = allRecords.filter(r => r.Region === "South").length;
-      document.getElementById("count-central").textContent = allRecords.filter(r => r.Region === "Central").length;
+      const total = allRecords.length;
+      const counts = {
+        East: allRecords.filter(r => r.Region === "East").length,
+        West: allRecords.filter(r => r.Region === "West").length,
+        North: allRecords.filter(r => r.Region === "North").length,
+        South: allRecords.filter(r => r.Region === "South").length,
+        Central: allRecords.filter(r => r.Region === "Central").length
+      };
+
+      document.getElementById("count-all").textContent = total;
+      document.getElementById("count-east").textContent = counts.East;
+      document.getElementById("count-west").textContent = counts.West;
+      document.getElementById("count-north").textContent = counts.North;
+      document.getElementById("count-south").textContent = counts.South;
+      document.getElementById("count-central").textContent = counts.Central;
+
+      if (total > 0) {
+        document.getElementById("bar-east").style.width = (counts.East / total * 100) + "%";
+        document.getElementById("bar-west").style.width = (counts.West / total * 100) + "%";
+        document.getElementById("bar-north").style.width = (counts.North / total * 100) + "%";
+        document.getElementById("bar-south").style.width = (counts.South / total * 100) + "%";
+        document.getElementById("bar-central").style.width = (counts.Central / total * 100) + "%";
+      }
     }
 
-    function renderCards() {
-      const listEl = document.getElementById("records-list");
+    function renderRecords() {
+      const container = document.getElementById("records-container");
       const query = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = allRecords.filter(r => {
+      const matClass = document.getElementById("materialFilter").value;
+      const sortBy = document.getElementById("sortOrder").value;
+
+      let filtered = allRecords.filter(r => {
         const matchRegion = currentRegion === "All" || r.Region === currentRegion;
-        const text = `${r.Monument} ${r.State} ${r.Era} ${r.Material_Type} ${r.Composition} ${r.Reference}`.toLowerCase();
-        return matchRegion && text.includes(query);
-      }).reverse();
+        const searchable = `${r.Monument} ${r.State} ${r.Era} ${r.Material_Type} ${r.Composition} ${r.Reference}`.toLowerCase();
+        const matchQuery = searchable.includes(query);
+
+        let matchMat = true;
+        if (matClass !== "All") {
+          const matText = `${r.Material_Type} ${r.Composition}`.toLowerCase();
+          if (matClass === "stone") matchMat = /stone|granite|marble|sandstone|laterite|khondalite|chlorite|ashlar/.test(matText);
+          if (matClass === "lime") matchMat = /lime|surkhi|mortar|jaggery|urad|organic|binder/.test(matText);
+          if (matClass === "brick") matchMat = /brick|terracotta|lakhauri|kiln/.test(matText);
+          if (matClass === "plaster") matchMat = /plaster|stucco|vajra|chunam/.test(matText);
+          if (matClass === "iron") matchMat = /iron|timber|wood|dowel|cramp|clamp/.test(matText);
+        }
+        return matchRegion && matchQuery && matchMat;
+      });
+
+      if (sortBy === "newest") filtered = [...filtered].reverse();
+      if (sortBy === "monument") filtered.sort((a, b) => (a.Monument || "").localeCompare(b.Monument || ""));
+      if (sortBy === "state") filtered.sort((a, b) => (a.State || "").localeCompare(b.State || ""));
+
+      currentFiltered = filtered;
+      document.getElementById("showing-label").textContent = `Showing ${filtered.length} of ${allRecords.length} records`;
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="loader">No records found for this filter. Click "+ Add New Record" to log the first entry!</div>';
+        container.innerHTML = '<div class="loader">No records match the current filter criteria.</div>';
         return;
       }
 
-      listEl.innerHTML = filtered.map(r => `
+      if (viewMode === "table") {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>State</th>
+                  <th>Monument</th>
+                  <th>Era / Dynasty</th>
+                  <th>Primary Material</th>
+                  <th>Composition & Engineering Notes</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(r => `
+                  <tr>
+                    <td><strong>${r.Region || "-"}</strong></td>
+                    <td>${r.State || "-"}</td>
+                    <td><strong>${r.Monument || "-"}</strong></td>
+                    <td>${r.Era || "-"}</td>
+                    <td>${r.Material_Type || "-"}</td>
+                    <td>${r.Composition || "-"}</td>
+                    <td>${r.Reference || "-"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((r, idx) => `
         <div class="card">
           <div class="card-header">
             <div class="card-title">${r.Monument || "Untitled Structure"}</div>
-            <span class="badge">${r.Region || "India"} • ${r.State || ""}</span>
+            <span class="badge">${r.Region || "India"} India • ${r.State || ""}</span>
           </div>
-          <div class="meta"><strong>Era:</strong> ${r.Era || "-"} &nbsp;|&nbsp; <strong>Logged:</strong> ${r.Timestamp || ""}</div>
-          <div class="detail-row"><strong>Material:</strong> ${r.Material_Type || "-"}</div>
-          <div class="detail-row"><strong>Composition & Notes:</strong> ${r.Composition || "-"}</div>
-          <div class="detail-row"><strong>Source:</strong> ${r.Reference || "-"}</div>
+          <div class="meta"><strong>Era / Dynasty:</strong> ${r.Era || "-"}</div>
+          <div class="detail-grid">
+            <div class="detail-row"><strong>Primary Material:</strong> ${r.Material_Type || "-"}</div>
+            <div class="detail-row"><strong>Composition & Mix Details:</strong> ${r.Composition || "-"}</div>
+            <div class="detail-row"><strong>Literature Reference:</strong> ${r.Reference || "-"}</div>
+          </div>
+          <div class="card-footer">
+            <span>Logged: ${r.Timestamp || "Archive Record"}</span>
+            <button class="cite-btn" onclick="copyCitation(${idx}, this)">Copy Citation</button>
+          </div>
         </div>
       `).join("");
+    }
+
+    function copyCitation(idx, btn) {
+      const r = currentFiltered[idx];
+      const citation = `${r.Monument} (${r.State}, ${r.Region} India) — ${r.Era}. Material: ${r.Material_Type}. Source: ${r.Reference}. [Medieval Building Materials Archive, NIT Rourkela]`;
+      navigator.clipboard.writeText(citation);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1400);
+    }
+
+    function exportCSV() {
+      if (currentFiltered.length === 0) return alert("No records to export.");
+      const headers = ["Timestamp", "Region", "State", "Monument", "Era", "Material_Type", "Composition", "Reference"];
+      const csvRows = [
+        headers.join(","),
+        ...currentFiltered.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Medieval_India_Materials_${currentRegion}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     async function submitRecord(e) {
@@ -209,7 +711,7 @@
       const btn = document.getElementById("submitBtn");
       const msg = document.getElementById("statusMsg");
       btn.disabled = true;
-      btn.textContent = "Saving to Google Sheet...";
+      btn.textContent = "Committing to Archive...";
       msg.textContent = "";
 
       const payload = {
@@ -228,7 +730,7 @@
           body: JSON.stringify(payload)
         });
         msg.style.color = "#15803d";
-        msg.textContent = "Saved successfully! Switching to database view...";
+        msg.textContent = "Record archived successfully! Returning to explorer...";
         document.getElementById("materialForm").reset();
         await fetchRecords();
         setTimeout(() => {
@@ -237,10 +739,10 @@
         }, 1200);
       } catch (err) {
         msg.style.color = "#b91c1c";
-        msg.textContent = "Error saving record. Please try again.";
+        msg.textContent = "Error saving record. Please verify your connection and retry.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Save Record to Database";
+        btn.textContent = "Commit Record to Archive";
       }
     }
 
