@@ -113,19 +113,20 @@
     .ghost-btn.danger { color: #b91c1c; border-color: #fecaca; }
     .ghost-btn.danger:hover { background: #fef2f2; }
 
-    /* Unified Interactive Region Filter Strip */
+    /* Unified Interactive Region Filter Strip (7 Tiles) */
     .region-strip {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
-    @media (max-width: 720px) { .region-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 820px) { .region-strip { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 520px) { .region-strip { grid-template-columns: repeat(3, 1fr); } }
     .region-tile {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 8px;
+      padding: 10px 6px;
       text-align: center;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -145,7 +146,7 @@
     }
     .region-tile.active .num { color: #fff; }
     .region-tile .lbl {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: var(--text-secondary);
       margin-top: 2px;
@@ -198,6 +199,7 @@
     .dist-seg { transition: opacity 0.15s, transform 0.15s; height: 100%; }
     .dist-seg:hover { opacity: 0.85; }
     .seg-east { background: #d97706; }
+    .seg-northeast { background: #7e22ce; }
     .seg-west { background: #0f766e; }
     .seg-north { background: #1d4ed8; }
     .seg-south { background: #7c2d12; }
@@ -650,6 +652,10 @@
           <div class="num" id="count-east">0</div>
           <div class="lbl">East India</div>
         </div>
+        <div class="region-tile" data-region="North East" onclick="setRegion('North East', this)">
+          <div class="num" id="count-northeast">0</div>
+          <div class="lbl">North East</div>
+        </div>
         <div class="region-tile" data-region="West" onclick="setRegion('West', this)">
           <div class="num" id="count-west">0</div>
           <div class="lbl">West India</div>
@@ -676,11 +682,12 @@
             <span class="insight-readout" id="regionReadout">Tap/hover a zone</span>
           </div>
           <div class="dist-bar">
-            <div class="dist-seg seg-east" id="bar-east" style="width: 20%" onmouseenter="inspectRegion('East')" onclick="inspectRegion('East')"></div>
-            <div class="dist-seg seg-west" id="bar-west" style="width: 20%" onmouseenter="inspectRegion('West')" onclick="inspectRegion('West')"></div>
-            <div class="dist-seg seg-north" id="bar-north" style="width: 20%" onmouseenter="inspectRegion('North')" onclick="inspectRegion('North')"></div>
-            <div class="dist-seg seg-south" id="bar-south" style="width: 20%" onmouseenter="inspectRegion('South')" onclick="inspectRegion('South')"></div>
-            <div class="dist-seg seg-central" id="bar-central" style="width: 20%" onmouseenter="inspectRegion('Central')" onclick="inspectRegion('Central')"></div>
+            <div class="dist-seg seg-east" id="bar-east" style="width: 17%" onmouseenter="inspectRegion('East')" onclick="inspectRegion('East')"></div>
+            <div class="dist-seg seg-northeast" id="bar-northeast" style="width: 16%" onmouseenter="inspectRegion('North East')" onclick="inspectRegion('North East')"></div>
+            <div class="dist-seg seg-west" id="bar-west" style="width: 17%" onmouseenter="inspectRegion('West')" onclick="inspectRegion('West')"></div>
+            <div class="dist-seg seg-north" id="bar-north" style="width: 17%" onmouseenter="inspectRegion('North')" onclick="inspectRegion('North')"></div>
+            <div class="dist-seg seg-south" id="bar-south" style="width: 17%" onmouseenter="inspectRegion('South')" onclick="inspectRegion('South')"></div>
+            <div class="dist-seg seg-central" id="bar-central" style="width: 16%" onmouseenter="inspectRegion('Central')" onclick="inspectRegion('Central')"></div>
           </div>
           <div class="legend" id="regionLegend"></div>
         </div>
@@ -749,6 +756,7 @@
               <select id="Region" required>
                 <option value="">-- Select Region --</option>
                 <option value="East">East India</option>
+                <option value="North East">North East India</option>
                 <option value="West">West India</option>
                 <option value="North">North India</option>
                 <option value="South">South India</option>
@@ -757,7 +765,7 @@
             </div>
             <div class="form-group">
               <label>2. State / Union Territory *</label>
-              <input type="text" id="State" placeholder="e.g., Odisha, Madhya Pradesh, Tamil Nadu" required />
+              <input type="text" id="State" placeholder="e.g., Odisha, Assam, Madhya Pradesh" required />
             </div>
             <div class="form-group">
               <label>3. Monument / Historical Structure *</label>
@@ -842,6 +850,7 @@
             <label>Region *</label>
             <select id="editRegion" required>
               <option value="East">East India</option>
+              <option value="North East">North East India</option>
               <option value="West">West India</option>
               <option value="North">North India</option>
               <option value="South">South India</option>
@@ -940,7 +949,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
-    const CACHE_KEY = "nitr_medieval_materials_cache_v3";
+    const CACHE_KEY = "nitr_medieval_materials_cache_v4";
     let allRecords = [];
     let glossaryItems = [
       { name: "Ashlar Stone Masonry", catKey: "cat:stone", desc: "Precision-dressed stone blocks (khondalite, granite, sandstone, basalt) laid either dry with mortise-and-tenon / iron dowel joints or bedded in thin lime mortar." },
@@ -955,15 +964,20 @@
     let currentRegion = "All";
     let viewMode = "card";
     let activeTab = "explore";
-    let regionStats = { East: 0, West: 0, North: 0, South: 0, Central: 0 };
+    let regionStats = { East: 0, "North East": 0, West: 0, North: 0, South: 0, Central: 0 };
 
     const CORE_TAXONOMY = [
       { key: "cat:stone", label: "Stone & Ashlar Masonry", regex: /stone|granite|marble|sandstone|laterite|khondalite|chlorite|ashlar|basalt|limestone/i },
-      { key: "cat:lime", label: "Lime, Surkhi & Organic Mortar", regex: /lime|surkhi|mortar|jaggery|urad|organic|binder|pozzolan/i },
-      { key: "cat:brick", label: "Brick & Terracotta", regex: /brick|terracotta|lakhauri|kiln|burnt clay/i },
-      { key: "cat:plaster", label: "Plaster & Stucco", regex: /plaster|stucco|vajra|chunam|araish/i },
+      { key: "cat:lime", label: "Lime, Surkhi & Organic Mortar", regex: /lime|surkhi|mortar|jaggery|urad|organic|binder|pozzolan|karal/i },
+      { key: "cat:brick", label: "Brick & Terracotta", regex: /brick|terracotta|lakhauri|chakori|kiln|burnt clay/i },
+      { key: "cat:plaster", label: "Plaster & Stucco", regex: /plaster|stucco|vajra|chunam|araish|sudhai/i },
       { key: "cat:metal_timber", label: "Timber, Bamboo & Metal Joinery", regex: /iron|timber|wood|bamboo|copper|dowel|cramp|clamp/i }
     ];
+
+    function formatZoneLabel(region) {
+      if (!region || region === "All") return "All Regions";
+      return region === "North East" ? "North East" : `${region} India`;
+    }
 
     function renderTabUI(tab) {
       activeTab = tab;
@@ -1136,7 +1150,7 @@
         const tile = document.querySelector(`.region-tile[data-region="${region}"]`);
         if (tile) tile.classList.add("active");
       }
-      document.getElementById("active-zone-label").textContent = region === "All" ? "Zone: All Regions" : `Zone: ${region} India`;
+      document.getElementById("active-zone-label").textContent = `Zone: ${formatZoneLabel(region)}`;
       renderRecords();
     }
 
@@ -1268,7 +1282,7 @@
       const total = allRecords.length;
       const count = regionStats[region] || 0;
       const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-      document.getElementById("regionReadout").textContent = `${region} India: ${count} of ${total} (${pct}%)`;
+      document.getElementById("regionReadout").textContent = `${formatZoneLabel(region)}: ${count} of ${total} (${pct}%)`;
       document.querySelectorAll(".legend-item").forEach(el => {
         el.classList.toggle("selected", el.dataset.zone === region);
       });
@@ -1278,6 +1292,7 @@
       const total = allRecords.length;
       regionStats = {
         East: allRecords.filter(r => r.Region === "East").length,
+        "North East": allRecords.filter(r => r.Region === "North East").length,
         West: allRecords.filter(r => r.Region === "West").length,
         North: allRecords.filter(r => r.Region === "North").length,
         South: allRecords.filter(r => r.Region === "South").length,
@@ -1286,25 +1301,27 @@
 
       document.getElementById("count-all").textContent = total;
       document.getElementById("count-east").textContent = regionStats.East;
+      document.getElementById("count-northeast").textContent = regionStats["North East"];
       document.getElementById("count-west").textContent = regionStats.West;
       document.getElementById("count-north").textContent = regionStats.North;
       document.getElementById("count-south").textContent = regionStats.South;
       document.getElementById("count-central").textContent = regionStats.Central;
 
       const zones = [
-        { key: "East", cls: "seg-east" },
-        { key: "West", cls: "seg-west" },
-        { key: "North", cls: "seg-north" },
-        { key: "South", cls: "seg-south" },
-        { key: "Central", cls: "seg-central" }
+        { key: "East", id: "east", cls: "seg-east" },
+        { key: "North East", id: "northeast", cls: "seg-northeast" },
+        { key: "West", id: "west", cls: "seg-west" },
+        { key: "North", id: "north", cls: "seg-north" },
+        { key: "South", id: "south", cls: "seg-south" },
+        { key: "Central", id: "central", cls: "seg-central" }
       ];
 
       zones.forEach(z => {
-        const pct = total > 0 ? (regionStats[z.key] / total) * 100 : 20;
-        const barEl = document.getElementById(`bar-${z.key.toLowerCase()}`);
+        const pct = total > 0 ? (regionStats[z.key] / total) * 100 : (100 / 6);
+        const barEl = document.getElementById(`bar-${z.id}`);
         if (barEl) {
           barEl.style.width = pct + "%";
-          barEl.title = `${z.key} India: ${regionStats[z.key]} (${Math.round(pct)}%)`;
+          barEl.title = `${formatZoneLabel(z.key)}: ${regionStats[z.key]} (${Math.round(pct)}%)`;
         }
       });
 
@@ -1428,7 +1445,7 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">${highlightText(r.Monument || "Untitled Structure", rawQuery)}</div>
-            <span class="badge">${r.Region || "India"} India • ${highlightText(r.State || "", rawQuery)}</span>
+            <span class="badge">${formatZoneLabel(r.Region)} • ${highlightText(r.State || "", rawQuery)}</span>
           </div>
           <div class="meta"><strong>Era:</strong> ${highlightText(r.Era, rawQuery)}</div>
           <div class="card-body-split">
@@ -1473,7 +1490,7 @@
       document.getElementById("specTitle").textContent = r.Monument || "Monument Specifications";
       document.getElementById("specBody").innerHTML = `
         ${r.Image_URL ? `<img class="spec-photo" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onerror="this.style.display='none'" />` : ""}
-        <div class="detail-row"><strong>Geographical Zone:</strong> ${r.Region || "-"} India (${r.State || "-"})</div>
+        <div class="detail-row"><strong>Geographical Zone:</strong> ${formatZoneLabel(r.Region)} (${r.State || "-"})</div>
         <div class="detail-row"><strong>Era / Dynasty:</strong> ${r.Era || "-"}</div>
         <div class="detail-row"><strong>Primary Building Material:</strong> ${r.Material_Type || "-"}</div>
         <div class="detail-row"><strong>Composition, Mix Ratio & Engineering Notes:</strong><br>${r.Composition || "-"}</div>
@@ -1591,7 +1608,7 @@
 
     function copyCitation(idx, btn) {
       const r = currentFiltered[idx];
-      const citation = `${r.Monument} (${r.State}, ${r.Region} India) — ${r.Era}. Material: ${r.Material_Type}. Source: ${r.Reference}. [Medieval Building Materials Database, NIT Rourkela]`;
+      const citation = `${r.Monument} (${r.State}, ${formatZoneLabel(r.Region)}) — ${r.Era}. Material: ${r.Material_Type}. Source: ${r.Reference}. [Medieval Building Materials Database, NIT Rourkela]`;
       navigator.clipboard.writeText(citation);
       const orig = btn.textContent;
       btn.textContent = "Copied!";
@@ -1609,7 +1626,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Medieval_India_Materials_${currentRegion}.csv`;
+      a.download = `Medieval_India_Materials_${currentRegion.replace(/\s+/g, "_")}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
