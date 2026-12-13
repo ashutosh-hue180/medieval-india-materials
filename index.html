@@ -13,13 +13,13 @@
       --primary-light: #9a3412;
       --accent: #d97706;
       --accent-soft: #fef3c7;
-      --bg: #f8f5f0;
+      --bg: #fafaf9;
       --surface: #ffffff;
-      --text: #2c2a29;
-      --text-secondary: #5c5752;
-      --border: #e6dfd5;
-      --shadow-sm: 0 2px 8px rgba(44, 42, 41, 0.04);
-      --shadow-md: 0 10px 28px rgba(44, 42, 41, 0.12);
+      --text: #1c1917;
+      --text-secondary: #57534e;
+      --border: #e7e5e4;
+      --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 10px 28px rgba(28, 25, 23, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +29,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
     /* Standalone Editorial Masthead */
@@ -49,7 +49,7 @@
     }
     header p {
       font-size: 0.86rem;
-      opacity: 0.9;
+      opacity: 0.92;
       letter-spacing: 0.02em;
     }
 
@@ -66,7 +66,7 @@
     }
     .segmented-tabs {
       display: inline-flex;
-      background: #ede7de;
+      background: #e7e5e4;
       padding: 4px;
       border-radius: 10px;
       gap: 4px;
@@ -98,11 +98,11 @@
       font-size: 0.75rem;
       color: var(--text-secondary);
       padding: 5px 10px;
-      background: #ede7de;
+      background: #f5f5f4;
       border-radius: 20px;
       cursor: pointer;
     }
-    .sync-pill:hover { background: #e2d9cd; }
+    .sync-pill:hover { background: #e7e5e4; }
 
     .ghost-btn {
       padding: 7px 12px;
@@ -115,14 +115,14 @@
       cursor: pointer;
       transition: 0.15s;
     }
-    .ghost-btn:hover { background: #f3ede4; border-color: #c7bdb0; }
+    .ghost-btn:hover { background: #f5f5f4; border-color: #a8a29e; }
     .ghost-btn.active-toggle { background: var(--accent-soft); border-color: #f59e0b; color: #92400e; }
     .ghost-btn.jump-btn { border-color: #fed7aa; background: #fff7ed; color: var(--primary); }
     .ghost-btn.jump-btn:hover { background: var(--accent-soft); }
     .ghost-btn.danger { color: #b91c1c; border-color: #fecaca; }
     .ghost-btn.danger:hover { background: #fef2f2; }
 
-    /* Box-Free Underlined Region Tabs */
+    /* Underlined Region Tabs */
     .region-tabs-bar {
       display: flex;
       align-items: center;
@@ -130,7 +130,6 @@
       overflow-x: auto;
       border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
-      padding-bottom: 0;
       scrollbar-width: none;
     }
     .region-tabs-bar::-webkit-scrollbar { display: none; }
@@ -160,7 +159,7 @@
       font-weight: 700;
       padding: 1px 7px;
       border-radius: 10px;
-      background: #ede7de;
+      background: #f5f5f4;
       color: var(--text-secondary);
     }
     .region-tab.active .cnt {
@@ -168,17 +167,22 @@
       color: #fff;
     }
 
-    /* High-Contrast Borderless Insights Strip */
+    /* High-Contrast Data-Driven Insights Panel */
     .insights-panel {
-      padding: 16px 0 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px 18px;
       margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
     .kpi-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 24px;
+      padding-bottom: 12px;
       margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
     }
     .kpi-item {
       display: flex;
@@ -186,13 +190,13 @@
       gap: 7px;
     }
     .kpi-val {
-      font-family: 'Merriweather', Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--primary);
+      font-variant-numeric: tabular-nums;
     }
     .kpi-lbl {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--text-secondary);
       text-transform: uppercase;
@@ -200,16 +204,17 @@
     }
     .insights-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 26px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
     }
-    @media (max-width: 740px) { .insights-grid { grid-template-columns: 1fr; gap: 18px; } }
+    @media (max-width: 780px) { .insights-grid { grid-template-columns: 1fr; gap: 18px; } }
     .insight-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
     .insight-title {
       font-size: 0.75rem;
@@ -226,57 +231,79 @@
       padding: 2px 8px;
       border-radius: 6px;
     }
-    .dist-bar {
-      display: flex;
-      gap: 2px;
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-      background: transparent;
-      cursor: pointer;
-    }
-    .dist-seg {
-      height: 100%;
-      border-radius: 3px;
-      transition: opacity 0.15s, transform 0.15s;
-    }
-    .dist-seg:hover { opacity: 0.85; transform: scaleY(1.08); }
-    .seg-east { background: #7c2d12; }
-    .seg-northeast { background: #0f766e; }
-    .seg-west { background: #d97706; }
-    .seg-north { background: #1e3a8a; }
-    .seg-south { background: #15803d; }
-    .seg-central { background: #b91c1c; }
 
+    /* Data-Driven India Geo-Tile Schematic */
+    .geo-map-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 520px) { .geo-map-wrap { grid-template-columns: 1fr; } }
+    .india-schematic {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: 26px;
+      gap: 3px;
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .state-tile {
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s, box-shadow 0.12s;
+      user-select: none;
+    }
+    .state-tile:hover {
+      transform: scale(1.08);
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .state-tile.active-state-tile {
+      outline: 2px solid #1c1917;
+      z-index: 3;
+    }
     .legend {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px 10px;
-      margin-top: 11px;
+      grid-template-columns: 1fr;
+      gap: 5px;
     }
-    @media (max-width: 480px) { .legend { grid-template-columns: repeat(2, 1fr); } }
     .legend-item {
-      display: inline-flex;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 6px;
       font-size: 0.76rem;
       color: var(--text);
       cursor: pointer;
-      padding: 2px 5px;
+      padding: 4px 7px;
       border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid transparent;
       transition: 0.12s;
     }
     .legend-item:hover, .legend-item.selected {
       background: var(--accent-soft);
+      border-color: #fcd34d;
       color: #92400e;
       font-weight: 600;
     }
+    .legend-left { display: inline-flex; align-items: center; gap: 6px; }
     .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 
-    .mat-bars-list { display: grid; gap: 8px; }
+    /* High-Contrast Material Share Bars */
+    .mat-bars-list { display: grid; gap: 9px; }
     .mat-bar-row {
       display: grid;
-      grid-template-columns: 140px 1fr 64px;
+      grid-template-columns: 132px 1fr 62px;
       align-items: center;
       gap: 10px;
       font-size: 0.76rem;
@@ -284,7 +311,7 @@
     }
     .mat-bar-row:hover .mat-bar-lbl { color: var(--primary); font-weight: 600; }
     .mat-bar-lbl { color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mat-bar-track { height: 8px; background: #e8e1d7; border-radius: 4px; overflow: hidden; }
+    .mat-bar-track { height: 8px; background: #f5f5f4; border-radius: 4px; overflow: hidden; }
     .mat-bar-fill { height: 100%; background: var(--primary); border-radius: 4px; transition: width 0.25s ease; }
     .mat-bar-val { text-align: right; color: var(--text-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
 
@@ -345,11 +372,11 @@
       padding: 17px 20px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: box-shadow 0.14s ease;
       break-inside: avoid;
     }
     .card:hover {
-      box-shadow: 0 4px 14px rgba(44, 42, 41, 0.07);
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.07);
     }
     .card-body-split {
       display: flex;
@@ -402,18 +429,19 @@
       padding-bottom: 8px;
       border-bottom: 1px dashed var(--border);
     }
-    .mat-tags-row {
+    .mat-row-inline {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 5px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .mat-tag {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--primary);
-      background: #fdf8f3;
-      border: 1px solid #eadfd2;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
       padding: 2px 8px;
       border-radius: 5px;
     }
@@ -443,6 +471,11 @@
       color: var(--primary);
     }
     .mini-btn:hover { background: var(--accent-soft); }
+    .mini-btn.selected-compare {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
     .mat-chip {
       font-size: 0.73rem;
       background: var(--surface);
@@ -454,6 +487,46 @@
     }
     .mat-chip:hover { background: var(--accent-soft); color: #92400e; border-color: #fcd34d; }
 
+    /* Floating Side-by-Side Comparison Dock */
+    .compare-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1917;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 900;
+      font-size: 0.82rem;
+      max-width: 94vw;
+    }
+    .compare-dock-btn {
+      background: var(--accent);
+      color: #1c1917;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .compare-dock-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .compare-clear {
+      background: transparent;
+      border: 1px solid #57534e;
+      color: #d6d3d1;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
     /* Table View */
     .table-wrap {
       overflow-x: auto;
@@ -464,8 +537,8 @@
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f3ede4; font-weight: 700; color: var(--primary); white-space: nowrap; }
-    tr:hover td { background: #faf7f2; }
+    th { background: #f5f5f4; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    tr:hover td { background: #fafaf9; }
     .table-thumb {
       width: 56px;
       height: 42px;
@@ -488,7 +561,7 @@
     }
     .glossary-header {
       width: 100%;
-      background: #f5efe6;
+      background: #f5f5f4;
       padding: 15px 18px;
       display: flex;
       justify-content: space-between;
@@ -498,7 +571,7 @@
       cursor: pointer;
       transition: background 0.15s;
     }
-    .glossary-header:hover { background: #efe7db; }
+    .glossary-header:hover { background: #eceae8; }
     .glossary-title-group h2 {
       font-family: 'Merriweather', Georgia, serif;
       font-size: 1.05rem;
@@ -543,7 +616,7 @@
       cursor: pointer;
       transition: 0.15s;
     }
-    .div-pill:hover { border-color: #b8aea0; color: var(--text); }
+    .div-pill:hover { border-color: #a8a29e; color: var(--text); }
     .div-pill.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -638,38 +711,40 @@
       line-height: 1.54;
     }
 
-    /* Box-Free Stacked Attribution & Back to Top */
+    /* Proportional Box-Free Stacked Attribution & Back to Top */
     .credits-section {
       margin-top: 28px;
-      padding-top: 18px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       display: grid;
-      gap: 12px;
-      font-size: 0.84rem;
+      gap: 14px;
+      font-size: 0.9rem;
     }
     .credits-row strong {
       color: var(--primary);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
     .credits-row span {
       color: var(--text);
       font-weight: 500;
+      line-height: 1.5;
     }
     .back-to-top-wrap {
-      margin-top: 18px;
+      margin-top: 20px;
       text-align: center;
     }
     .back-top-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 20px;
       cursor: pointer;
       transition: 0.15s;
@@ -756,7 +831,7 @@
     .modal-box {
       background: var(--surface);
       border-radius: 12px;
-      max-width: 620px;
+      max-width: 680px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -783,6 +858,24 @@
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+    .compare-table th {
+      background: #f5f5f4;
+      color: var(--primary);
+      width: 22%;
+      font-weight: 700;
+    }
+    .compare-table td { width: 39%; }
     .guide-list { padding-left: 18px; font-size: 0.88rem; display: grid; gap: 8px; color: var(--text); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 
@@ -795,7 +888,7 @@
       padding: 12px 16px 0;
       border-top: 1px solid var(--border);
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-secondary);
     }
 
@@ -803,7 +896,7 @@
       body { background: #fff; padding: 0; }
       header { background: #fff !important; color: #000 !important; border-bottom: 2px solid #7c2d12; padding: 12px 0; }
       header p { color: #333; }
-      .top-bar, .search-toolbar, .card-btns, .no-print, .modal-backdrop, .icon-edit-btn, .div-filter-bar, .back-to-top-wrap, .glossary-toggle-btn { display: none !important; }
+      .top-bar, .search-toolbar, .card-btns, .no-print, .modal-backdrop, .icon-edit-btn, .div-filter-bar, .back-to-top-wrap, .glossary-toggle-btn, .compare-dock { display: none !important; }
       #glossaryBody { display: block !important; }
       .card, .table-wrap, .glossary-section, .glossary-card { box-shadow: none; border-color: #ccc; }
       .container { max-width: 100%; padding: 10px 0; }
@@ -846,7 +939,7 @@
         <button type="button" class="region-tab" data-region="Central" onclick="setRegion('Central', this)">Central India <span class="cnt" id="count-central">0</span></button>
       </div>
 
-      <!-- HIGH-CONTRAST BORDERLESS INSIGHTS PANEL -->
+      <!-- DATA-DRIVEN INSIGHTS & GEO-SCHEMATIC PANEL -->
       <div class="insights-panel hidden" id="insightsDrawer">
         <div class="kpi-strip">
           <div class="kpi-item"><span class="kpi-val" id="kpi-total">0</span><span class="kpi-lbl">Verified Monuments</span></div>
@@ -856,18 +949,13 @@
         <div class="insights-grid">
           <div>
             <div class="insight-header">
-              <span class="insight-title">Regional Distribution</span>
-              <span class="insight-readout" id="regionReadout">Hover or tap a zone</span>
+              <span class="insight-title">Regional & State Coverage (Data-Driven Map)</span>
+              <span class="insight-readout" id="regionReadout">Click a state or zone</span>
             </div>
-            <div class="dist-bar">
-              <div class="dist-seg seg-east" id="bar-east" style="width: 17%" onmouseenter="inspectRegion('East')" onclick="inspectRegion('East')"></div>
-              <div class="dist-seg seg-northeast" id="bar-northeast" style="width: 16%" onmouseenter="inspectRegion('North East')" onclick="inspectRegion('North East')"></div>
-              <div class="dist-seg seg-west" id="bar-west" style="width: 17%" onmouseenter="inspectRegion('West')" onclick="inspectRegion('West')"></div>
-              <div class="dist-seg seg-north" id="bar-north" style="width: 17%" onmouseenter="inspectRegion('North')" onclick="inspectRegion('North')"></div>
-              <div class="dist-seg seg-south" id="bar-south" style="width: 17%" onmouseenter="inspectRegion('South')" onclick="inspectRegion('South')"></div>
-              <div class="dist-seg seg-central" id="bar-central" style="width: 16%" onmouseenter="inspectRegion('Central')" onclick="inspectRegion('Central')"></div>
+            <div class="geo-map-wrap">
+              <div class="india-schematic" id="indiaSchematicMap" title="Click any state tile to filter records"></div>
+              <div class="legend" id="regionLegend"></div>
             </div>
-            <div class="legend" id="regionLegend"></div>
           </div>
           <div>
             <div class="insight-header">
@@ -935,7 +1023,7 @@
         </div>
       </section>
 
-      <!-- BOX-FREE STACKED ATTRIBUTION -->
+      <!-- PROPORTIONAL STACKED ATTRIBUTION -->
       <div class="credits-section">
         <div class="credits-row">
           <strong>Supervised By</strong>
@@ -1006,6 +1094,27 @@
           <button type="submit" class="submit-btn" id="submitBtn">Save Record to Database</button>
           <div id="statusMsg" class="status-msg"></div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING COMPARISON DOCK -->
+  <div id="compareDock" class="compare-dock hidden no-print">
+    <span id="compareDockText">1 monument selected</span>
+    <button type="button" class="compare-dock-btn" id="openCompareBtn" onclick="openCompareModal()" disabled>Compare (2)</button>
+    <button type="button" class="compare-clear" onclick="clearCompare()">Clear</button>
+  </div>
+
+  <!-- 2-MONUMENT SIDE-BY-SIDE COMPARISON MODAL -->
+  <div id="compareModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'compareModal')">
+    <div class="modal-box" style="max-width: 780px;">
+      <div class="modal-header">
+        <h3>Comparative Structural & Material Analysis</h3>
+        <button class="close-x" onclick="closeModal('compareModal')">×</button>
+      </div>
+      <div id="compareBody"></div>
+      <div class="modal-actions">
+        <button class="ghost-btn" onclick="closeModal('compareModal')">Close</button>
       </div>
     </div>
   </div>
@@ -1166,8 +1275,52 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
-    const CACHE_KEY = "nitr_medieval_materials_cache_v8";
+    const CACHE_KEY = "nitr_medieval_materials_cache_v9";
     let allRecords = [];
+    let compareSelection = [];
+
+    const REGION_COLORS = {
+      "East": { hex: "#7c2d12", rgb: "124, 45, 18" },
+      "North East": { hex: "#0f766e", rgb: "15, 118, 110" },
+      "West": { hex: "#d97706", rgb: "217, 119, 6" },
+      "North": { hex: "#1e3a8a", rgb: "30, 58, 138" },
+      "South": { hex: "#15803d", rgb: "21, 128, 61" },
+      "Central": { hex: "#b91c1c", rgb: "185, 28, 28" }
+    };
+
+    const INDIA_STATE_GRID = [
+      { code: "JK", name: "Jammu and Kashmir", col: 2, row: 1 },
+      { code: "LA", name: "Ladakh", col: 3, row: 1 },
+      { code: "HP", name: "Himachal Pradesh", col: 2, row: 2 },
+      { code: "UK", name: "Uttarakhand", col: 3, row: 2 },
+      { code: "PB", name: "Punjab", col: 1, row: 3 },
+      { code: "HR", name: "Haryana", col: 2, row: 3 },
+      { code: "DL", name: "Delhi", col: 3, row: 3 },
+      { code: "UP", name: "Uttar Pradesh", col: 4, row: 3 },
+      { code: "SK", name: "Sikkim", col: 5, row: 3 },
+      { code: "AR", name: "Arunachal Pradesh", col: 6, row: 3 },
+      { code: "RJ", name: "Rajasthan", col: 1, row: 4 },
+      { code: "MP", name: "Madhya Pradesh", col: 2, row: 4 },
+      { code: "BR", name: "Bihar", col: 3, row: 4 },
+      { code: "JH", name: "Jharkhand", col: 4, row: 4 },
+      { code: "AS", name: "Assam", col: 5, row: 4 },
+      { code: "NL", name: "Nagaland", col: 6, row: 4 },
+      { code: "GJ", name: "Gujarat", col: 1, row: 5 },
+      { code: "CG", name: "Chhattisgarh", col: 3, row: 5 },
+      { code: "WB", name: "West Bengal", col: 4, row: 5 },
+      { code: "ML", name: "Meghalaya", col: 5, row: 5 },
+      { code: "MN", name: "Manipur", col: 6, row: 5 },
+      { code: "MH", name: "Maharashtra", col: 2, row: 6 },
+      { code: "OD", name: "Odisha", col: 4, row: 6 },
+      { code: "TR", name: "Tripura", col: 5, row: 6 },
+      { code: "MZ", name: "Mizoram", col: 6, row: 6 },
+      { code: "GA", name: "Goa", col: 1, row: 7 },
+      { code: "KA", name: "Karnataka", col: 2, row: 7 },
+      { code: "TG", name: "Telangana", col: 3, row: 7 },
+      { code: "AP", name: "Andhra Pradesh", col: 4, row: 7 },
+      { code: "KL", name: "Kerala", col: 2, row: 8 },
+      { code: "TN", name: "Tamil Nadu", col: 3, row: 8 }
+    ];
 
     const GLOSSARY_DIVISIONS = [
       { id: "div1", title: "Division I: Structural Dimension Stones & Petrology", catKey: "cat:stone" },
@@ -1463,12 +1616,29 @@
         if (tab) tab.classList.add("active");
       }
       buildStateDropdown();
+      renderDataDrivenMap();
+      updateZoneReadoutLabel();
+      renderRecords();
+    }
+
+    function selectStateFromMap(stateName, regionName) {
+      if (currentState === stateName) {
+        currentState = "All";
+      } else {
+        currentRegion = regionName || "All";
+        document.querySelectorAll(".region-tab").forEach(b => b.classList.toggle("active", b.dataset.region === currentRegion));
+        buildStateDropdown();
+        currentState = stateName;
+        document.getElementById("stateFilter").value = stateName;
+      }
+      renderDataDrivenMap();
       updateZoneReadoutLabel();
       renderRecords();
     }
 
     function onStateDropdownChange() {
       currentState = document.getElementById("stateFilter").value;
+      renderDataDrivenMap();
       updateZoneReadoutLabel();
       renderRecords();
     }
@@ -1497,6 +1667,7 @@
       document.querySelectorAll(".region-tab").forEach(b => b.classList.toggle("active", b.dataset.region === "All"));
       document.getElementById("eraFilter").value = "All";
       buildStateDropdown();
+      renderDataDrivenMap();
       updateZoneReadoutLabel();
       document.getElementById("searchInput").value = "";
       document.getElementById("materialFilter").value = "All";
@@ -1537,6 +1708,50 @@
       sel.innerHTML = html;
       sel.value = states.includes(currentState) ? currentState : "All";
       currentState = sel.value;
+    }
+
+    function renderDataDrivenMap() {
+      const mapEl = document.getElementById("indiaSchematicMap");
+      if (!mapEl) return;
+
+      const stateData = {};
+      allRecords.forEach(r => {
+        const st = String(r.State || "").trim();
+        const reg = String(r.Region || "").trim();
+        if (!st) return;
+        if (!stateData[st]) stateData[st] = { count: 0, region: reg };
+        stateData[st].count += 1;
+        if (reg) stateData[st].region = reg;
+      });
+
+      const maxCnt = Math.max(1, ...Object.values(stateData).map(d => d.count));
+
+      mapEl.innerHTML = INDIA_STATE_GRID.map(tile => {
+        const matchKey = Object.keys(stateData).find(k => k.toLowerCase() === tile.name.toLowerCase());
+        const info = matchKey ? stateData[matchKey] : null;
+        const isActive = matchKey && currentState === matchKey;
+        let bg = "#e7e5e4";
+        let fg = "#78716c";
+        let title = `${tile.name}: 0 records`;
+
+        if (info && info.count > 0) {
+          const palette = REGION_COLORS[info.region] || { rgb: "124, 45, 18" };
+          const alpha = (0.42 + (info.count / maxCnt) * 0.58).toFixed(2);
+          bg = `rgba(${palette.rgb}, ${alpha})`;
+          fg = "#ffffff";
+          title = `${matchKey} (${formatZoneLabel(info.region)}): ${info.count} record${info.count > 1 ? "s" : ""}`;
+        }
+
+        const clickHandler = info
+          ? `selectStateFromMap('${escapeAttr(matchKey)}', '${escapeAttr(info.region)}')`
+          : `inspectStatePreview('${escapeAttr(title)}')`;
+
+        return `<div class="state-tile ${isActive ? "active-state-tile" : ""}" style="grid-column:${tile.col};grid-row:${tile.row};background:${bg};color:${fg};" title="${escapeAttr(title)}" onmouseenter="inspectStatePreview('${escapeAttr(title)}')" onclick="${clickHandler}">${tile.code}</div>`;
+      }).join("");
+    }
+
+    function inspectStatePreview(label) {
+      document.getElementById("regionReadout").textContent = label;
     }
 
     function buildDynamicMaterials() {
@@ -1597,6 +1812,7 @@
       }
       updateStats();
       buildStateDropdown();
+      renderDataDrivenMap();
       buildDynamicMaterials();
       renderGlossary();
       renderRecords();
@@ -1668,30 +1884,12 @@
       document.getElementById("kpi-total").textContent = total;
       document.getElementById("kpi-states").textContent = uniqueStates.size;
 
-      const zones = [
-        { key: "East", id: "east", cls: "seg-east" },
-        { key: "North East", id: "northeast", cls: "seg-northeast" },
-        { key: "West", id: "west", cls: "seg-west" },
-        { key: "North", id: "north", cls: "seg-north" },
-        { key: "South", id: "south", cls: "seg-south" },
-        { key: "Central", id: "central", cls: "seg-central" }
-      ];
-
-      zones.forEach(z => {
-        const cnt = regionStats[z.key];
-        const pct = total > 0 ? (cnt / total) * 100 : (100 / 6);
-        const barEl = document.getElementById(`bar-${z.id}`);
-        if (barEl) {
-          barEl.style.display = (total > 0 && cnt === 0) ? "none" : "block";
-          barEl.style.width = pct + "%";
-          barEl.title = `${formatZoneLabel(z.key)}: ${cnt} (${Math.round(pct)}%)`;
-        }
-      });
-
+      const zones = ["East", "North East", "West", "North", "South", "Central"];
       document.getElementById("regionLegend").innerHTML = zones.map(z => {
-        const cnt = regionStats[z.key];
+        const cnt = regionStats[z];
         const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
-        return `<span class="legend-item" data-zone="${z.key}" onmouseenter="inspectRegion('${z.key}')" onclick="inspectRegion('${z.key}')"><i class="dot ${z.cls}"></i> ${z.key}: ${pct}% (${cnt})</span>`;
+        const col = REGION_COLORS[z].hex;
+        return `<div class="legend-item" data-zone="${z}" onmouseenter="inspectRegion('${z}')" onclick="setRegion('${z}')"><span class="legend-left"><i class="dot" style="background:${col}"></i> ${z}</span><span><strong>${pct}%</strong> (${cnt})</span></div>`;
       }).join("");
 
       if (total > 0) {
@@ -1721,8 +1919,88 @@
 
     function renderMaterialTags(matString, rawQuery) {
       const parts = String(matString || "").split(/[,&]/).map(s => s.trim()).filter(Boolean);
-      if (parts.length === 0) return "";
-      return `<div class="mat-tags-row">${parts.map(p => `<span class="mat-tag">${highlightText(p, rawQuery)}</span>`).join("")}</div>`;
+      if (parts.length === 0) return "-";
+      return parts.map(p => `<span class="mat-tag">${highlightText(p, rawQuery)}</span>`).join("");
+    }
+
+    function toggleCompare(idx) {
+      const rec = currentFiltered[idx];
+      if (!rec) return;
+      const key = `${rec.Monument}__${rec.State}`;
+      const existingIdx = compareSelection.findIndex(item => `${item.Monument}__${item.State}` === key);
+      if (existingIdx > -1) {
+        compareSelection.splice(existingIdx, 1);
+      } else {
+        if (compareSelection.length >= 2) compareSelection.shift();
+        compareSelection.push(rec);
+      }
+      updateCompareDock();
+      renderRecords();
+    }
+
+    function clearCompare() {
+      compareSelection = [];
+      updateCompareDock();
+      renderRecords();
+    }
+
+    function updateCompareDock() {
+      const dock = document.getElementById("compareDock");
+      const text = document.getElementById("compareDockText");
+      const btn = document.getElementById("openCompareBtn");
+      if (compareSelection.length === 0) {
+        dock.classList.add("hidden");
+        return;
+      }
+      dock.classList.remove("hidden");
+      text.textContent = compareSelection.length === 1
+        ? `Selected: ${compareSelection[0].Monument} (pick 1 more)`
+        : `${compareSelection[0].Monument} vs. ${compareSelection[1].Monument}`;
+      btn.disabled = compareSelection.length < 2;
+    }
+
+    function openCompareModal() {
+      if (compareSelection.length < 2) return;
+      const [a, b] = compareSelection;
+      document.getElementById("compareBody").innerHTML = `
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <td><strong>${escapeAttr(a.Monument)}</strong></td>
+              <td><strong>${escapeAttr(b.Monument)}</strong></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Zone & State</th>
+              <td>${formatZoneLabel(a.Region)} • ${escapeAttr(a.State)}</td>
+              <td>${formatZoneLabel(b.Region)} • ${escapeAttr(b.State)}</td>
+            </tr>
+            <tr>
+              <th>Era / Dynasty</th>
+              <td>${escapeAttr(a.Era)}</td>
+              <td>${escapeAttr(b.Era)}</td>
+            </tr>
+            <tr>
+              <th>Primary Materials</th>
+              <td>${escapeAttr(a.Material_Type)}</td>
+              <td>${escapeAttr(b.Material_Type)}</td>
+            </tr>
+            <tr>
+              <th>Composition & Engineering Notes</th>
+              <td>${escapeAttr(a.Composition)}</td>
+              <td>${escapeAttr(b.Composition)}</td>
+            </tr>
+            <tr>
+              <th>Literature Reference</th>
+              <td>${escapeAttr(a.Reference)}</td>
+              <td>${escapeAttr(b.Reference)}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+      openModal("compareModal");
     }
 
     function renderRecords() {
@@ -1813,7 +2091,9 @@
         return;
       }
 
-      container.innerHTML = filtered.map((r, idx) => `
+      container.innerHTML = filtered.map((r, idx) => {
+        const isCompared = compareSelection.some(item => `${item.Monument}__${item.State}` === `${r.Monument}__${r.State}`);
+        return `
         <div class="card">
           <div class="card-header">
             <div class="card-title">${highlightText(r.Monument || "Untitled Structure", rawQuery)}</div>
@@ -1822,7 +2102,7 @@
           <div class="meta"><strong>Era:</strong> ${highlightText(r.Era, rawQuery)}</div>
           <div class="card-body-split">
             <div class="card-main detail-grid">
-              ${renderMaterialTags(r.Material_Type, rawQuery)}
+              <div class="mat-row-inline"><strong>Material:</strong> ${renderMaterialTags(r.Material_Type, rawQuery)}</div>
               <div class="detail-row"><strong>Composition & Notes:</strong> ${highlightText(r.Composition, rawQuery)}</div>
               <div class="detail-row"><strong>Source:</strong> ${highlightText(r.Reference, rawQuery)}</div>
             </div>
@@ -1831,13 +2111,15 @@
           <div class="card-footer">
             <span>Logged: ${r.Timestamp ? String(r.Timestamp).split("T")[0] : "Database Record"}</span>
             <div class="card-btns">
+              <button class="mini-btn ${isCompared ? "selected-compare" : ""}" onclick="toggleCompare(${idx})">${isCompared ? "✓ Selected" : "Compare"}</button>
               <button class="mini-btn" onclick="openSpecsModal(${idx})">Full Specs</button>
               <button class="mini-btn" onclick="copyCitation(${idx}, this)">Cite</button>
               <button class="mini-btn" onclick="openEditModal(${idx})">Edit</button>
             </div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function checkDuplicate(val) {
