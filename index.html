@@ -226,7 +226,6 @@
       padding: 2px 8px;
       border-radius: 6px;
     }
-    /* High-Contrast Segmented Bar with Crisp Gaps */
     .dist-bar {
       display: flex;
       gap: 2px;
@@ -242,12 +241,12 @@
       transition: opacity 0.15s, transform 0.15s;
     }
     .dist-seg:hover { opacity: 0.85; transform: scaleY(1.08); }
-    .seg-east { background: #7c2d12; }       /* Deep Terracotta */
-    .seg-northeast { background: #0f766e; }  /* Teal Slate */
-    .seg-west { background: #d97706; }       /* Warm Ochre */
-    .seg-north { background: #1e3a8a; }      /* Indigo Ink */
-    .seg-south { background: #15803d; }      /* Forest Moss */
-    .seg-central { background: #b91c1c; }    /* Crimson Brick */
+    .seg-east { background: #7c2d12; }
+    .seg-northeast { background: #0f766e; }
+    .seg-west { background: #d97706; }
+    .seg-north { background: #1e3a8a; }
+    .seg-south { background: #15803d; }
+    .seg-central { background: #b91c1c; }
 
     .legend {
       display: grid;
@@ -274,7 +273,6 @@
     }
     .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 
-    /* High-Contrast Material Share Bars */
     .mat-bars-list { display: grid; gap: 8px; }
     .mat-bar-row {
       display: grid;
@@ -290,7 +288,7 @@
     .mat-bar-fill { height: 100%; background: var(--primary); border-radius: 4px; transition: width 0.25s ease; }
     .mat-bar-val { text-align: right; color: var(--text-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-    /* Single Unified Filter Row (Search + Timeline + State + Material + Sort) */
+    /* Single Unified Filter Row */
     .search-toolbar {
       display: grid;
       grid-template-columns: 1.45fr 0.9fr 0.85fr 0.95fr 0.85fr auto;
@@ -478,25 +476,32 @@
       cursor: pointer;
     }
 
-    /* Box-Free Editorial Materials Reference & Glossary */
+    /* Standout Framed Materials Reference & Glossary Box */
     .glossary-section {
-      margin-top: 32px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
+      margin-top: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
     .glossary-header {
       width: 100%;
+      background: #f5efe6;
+      padding: 15px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
       cursor: pointer;
-      padding-bottom: 12px;
+      transition: background 0.15s;
     }
+    .glossary-header:hover { background: #efe7db; }
     .glossary-title-group h2 {
       font-family: 'Merriweather', Georgia, serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--primary);
     }
     .glossary-title-group p {
@@ -507,15 +512,19 @@
     .glossary-header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .glossary-toggle-lbl {
-      font-size: 0.79rem;
+    .glossary-toggle-btn {
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--primary);
+      color: #fff;
+      background: var(--primary);
+      padding: 5px 12px;
+      border-radius: 6px;
     }
     .glossary-body {
-      padding-top: 8px;
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--border);
     }
     .div-filter-bar {
       display: flex;
@@ -527,7 +536,7 @@
       padding: 6px 12px;
       border-radius: 7px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       color: var(--text-secondary);
       font-size: 0.77rem;
       font-weight: 600;
@@ -561,7 +570,7 @@
       gap: 12px;
     }
     .glossary-card {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 15px;
@@ -569,7 +578,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: var(--shadow-sm);
       break-inside: avoid;
     }
     .glossary-card-top {
@@ -610,7 +618,7 @@
       margin-bottom: 8px;
     }
     .icon-edit-btn {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       border-radius: 6px;
@@ -656,7 +664,7 @@
       text-align: center;
     }
     .back-top-btn {
-      background: transparent;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--primary);
       font-size: 0.78rem;
@@ -667,8 +675,8 @@
       transition: 0.15s;
     }
     .back-top-btn:hover {
-      background: var(--surface);
       border-color: var(--primary);
+      background: #fff7ed;
     }
 
     /* Form Styling */
@@ -795,9 +803,9 @@
       body { background: #fff; padding: 0; }
       header { background: #fff !important; color: #000 !important; border-bottom: 2px solid #7c2d12; padding: 12px 0; }
       header p { color: #333; }
-      .top-bar, .search-toolbar, .card-btns, .no-print, .modal-backdrop, .icon-edit-btn, .div-filter-bar, .back-to-top-wrap { display: none !important; }
+      .top-bar, .search-toolbar, .card-btns, .no-print, .modal-backdrop, .icon-edit-btn, .div-filter-bar, .back-to-top-wrap, .glossary-toggle-btn { display: none !important; }
       #glossaryBody { display: block !important; }
-      .card, .table-wrap, .glossary-card { box-shadow: none; border-color: #ccc; }
+      .card, .table-wrap, .glossary-section, .glossary-card { box-shadow: none; border-color: #ccc; }
       .container { max-width: 100%; padding: 10px 0; }
     }
   </style>
@@ -903,7 +911,7 @@
 
       <div id="records-container" class="loader">Loading recorded materials...</div>
 
-      <!-- BOX-FREE TABBED MATERIALS REFERENCE & GLOSSARY -->
+      <!-- STANDOUT FRAMED MATERIALS REFERENCE & GLOSSARY -->
       <section class="glossary-section" id="materialsReferenceSection">
         <div class="glossary-header" onclick="toggleGlossary()">
           <div class="glossary-title-group">
@@ -911,17 +919,17 @@
             <p>Categorized engineering reference linking medieval Indian materials to BIS testing standards</p>
           </div>
           <div class="glossary-header-actions">
-            <button type="button" class="mini-btn no-print" onclick="event.stopPropagation(); openGlossaryModal(-1)">+ Add Material</button>
-            <span class="glossary-toggle-lbl" id="glossaryToggleLabel">Expand Reference</span>
+            <button type="button" class="ghost-btn no-print" onclick="event.stopPropagation(); openGlossaryModal(-1)">+ Add Material</button>
+            <span class="glossary-toggle-btn" id="glossaryToggleLabel">Expand Reference ▾</span>
           </div>
         </div>
         <div class="glossary-body hidden" id="glossaryBody">
           <div class="div-filter-bar no-print" id="divisionFilterBar">
-            <button type="button" class="div-pill active" data-div="div1" onclick="setGlossaryDivision('div1', this)">I. Dimension Stones</button>
+            <button type="button" class="div-pill active" data-div="All" onclick="setGlossaryDivision('All', this)">All Divisions (12)</button>
+            <button type="button" class="div-pill" data-div="div1" onclick="setGlossaryDivision('div1', this)">I. Dimension Stones</button>
             <button type="button" class="div-pill" data-div="div2" onclick="setGlossaryDivision('div2', this)">II. Binders & Bio-Additives</button>
             <button type="button" class="div-pill" data-div="div3" onclick="setGlossaryDivision('div3', this)">III. Bricks & Stucco</button>
             <button type="button" class="div-pill" data-div="div4" onclick="setGlossaryDivision('div4', this)">IV. Metal & Timber Joinery</button>
-            <button type="button" class="div-pill" data-div="All" onclick="setGlossaryDivision('All', this)">All Divisions (12)</button>
           </div>
           <div id="glossaryDivisionsContainer"></div>
         </div>
@@ -1158,7 +1166,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
-    const CACHE_KEY = "nitr_medieval_materials_cache_v7";
+    const CACHE_KEY = "nitr_medieval_materials_cache_v8";
     let allRecords = [];
 
     const GLOSSARY_DIVISIONS = [
@@ -1188,7 +1196,7 @@
     let currentRegion = "All";
     let currentState = "All";
     let currentEra = "All";
-    let currentGlossaryDiv = "div1";
+    let currentGlossaryDiv = "All";
     let viewMode = "card";
     let activeTab = "explore";
     let regionStats = { East: 0, "North East": 0, West: 0, North: 0, South: 0, Central: 0 };
@@ -1250,7 +1258,7 @@
       const body = document.getElementById("glossaryBody");
       const lbl = document.getElementById("glossaryToggleLabel");
       const isHidden = forceOpen ? (body.classList.remove("hidden"), false) : body.classList.toggle("hidden");
-      lbl.textContent = isHidden ? "Expand Reference" : "Collapse Reference";
+      lbl.textContent = isHidden ? "Expand Reference ▾" : "Collapse Reference ▴";
     }
 
     function setGlossaryDivision(divId, el) {
