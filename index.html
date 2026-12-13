@@ -156,7 +156,7 @@
     }
     .region-tile.active .lbl { color: #fde68a; }
 
-    /* Visible Era Timeline Strip */
+    /* Chronological Era Timeline Strip */
     .era-strip {
       display: flex;
       align-items: center;
@@ -170,7 +170,7 @@
       box-shadow: var(--shadow-sm);
     }
     .era-strip-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-secondary);
       text-transform: uppercase;
@@ -195,123 +195,117 @@
       color: #92400e;
     }
 
-    /* Collapsible Analytics & State Drawer */
+    /* Decluttered 2-Column Analytics Drawer */
     .insights-drawer {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
     }
-    @media (max-width: 720px) { .insights-drawer { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .insights-drawer { grid-template-columns: 1fr; gap: 16px; } }
     .insight-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .insight-title {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: var(--text-secondary);
     }
     .insight-readout {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--primary);
-      background: var(--accent-soft);
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
       padding: 2px 8px;
       border-radius: 6px;
     }
     .dist-bar {
       display: flex;
-      height: 12px;
+      height: 11px;
       border-radius: 6px;
       overflow: hidden;
       background: #e7e5e4;
       cursor: pointer;
     }
-    .dist-seg { transition: opacity 0.15s, transform 0.15s; height: 100%; }
-    .dist-seg:hover { opacity: 0.85; }
-    .seg-east { background: #d97706; }
-    .seg-northeast { background: #7e22ce; }
-    .seg-west { background: #0f766e; }
-    .seg-north { background: #1d4ed8; }
-    .seg-south { background: #7c2d12; }
-    .seg-central { background: #4d7c0f; }
+    .dist-seg { transition: opacity 0.15s; height: 100%; }
+    .dist-seg:hover { opacity: 0.82; }
+    /* Cohesive Warm Heritage Palette (Terracotta, Ochre, Amber, Granite, Basalt) */
+    .seg-east { background: #7c2d12; }
+    .seg-northeast { background: #9a3412; }
+    .seg-west { background: #b45309; }
+    .seg-north { background: #d97706; }
+    .seg-south { background: #57534e; }
+    .seg-central { background: #78716c; }
 
     .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 9px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 10px;
+      margin-top: 12px;
     }
+    @media (max-width: 480px) { .legend { grid-template-columns: repeat(2, 1fr); } }
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 6px;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
       cursor: pointer;
-      transition: 0.15s;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: 0.12s;
     }
     .legend-item:hover, .legend-item.selected {
-      background: var(--accent-soft);
-      border-color: #fcd34d;
+      color: var(--primary);
+      font-weight: 600;
+      background: #fff7ed;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
-    .mat-pills-summary { display: flex; flex-wrap: wrap; gap: 6px; }
-    .mat-chip {
+    /* Clean Horizontal Progress Bars for Materials */
+    .mat-bars-list { display: grid; gap: 8px; }
+    .mat-bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 58px;
+      align-items: center;
+      gap: 10px;
       font-size: 0.75rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 6px;
-      color: var(--text);
       cursor: pointer;
-      transition: 0.15s;
     }
-    .mat-chip:hover, .mat-chip.active-chip {
-      background: var(--accent-soft);
-      border-color: #f59e0b;
-      color: #92400e;
-      font-weight: 600;
-    }
-    .state-row-drawer {
-      grid-column: 1 / -1;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
+    .mat-bar-row:hover .mat-bar-lbl { color: var(--primary); font-weight: 600; }
+    .mat-bar-lbl { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mat-bar-track { height: 7px; background: #f5f5f4; border-radius: 4px; overflow: hidden; }
+    .mat-bar-fill { height: 100%; background: var(--primary-light); border-radius: 4px; transition: width 0.25s ease; }
+    .mat-bar-val { text-align: right; color: var(--text-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-    /* Search & Filter Toolbar */
+    /* 4-Column Search & Filter Toolbar (Includes State Dropdown) */
     .search-toolbar {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr auto;
+      grid-template-columns: 1.5fr 0.9fr 1fr 0.9fr auto;
       gap: 8px;
       margin-bottom: 14px;
       align-items: center;
     }
-    @media (max-width: 820px) { .search-toolbar { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 900px) { .search-toolbar { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .search-toolbar { grid-template-columns: 1fr; } }
 
     .search-box, .select-control {
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       background: var(--surface);
       color: var(--text);
       box-shadow: var(--shadow-sm);
@@ -431,6 +425,16 @@
       color: var(--primary);
     }
     .mini-btn:hover { background: var(--accent-soft); }
+    .mat-chip {
+      font-size: 0.73rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .mat-chip:hover { background: var(--accent-soft); color: #92400e; border-color: #fcd34d; }
 
     /* Table View */
     .table-wrap {
@@ -454,7 +458,7 @@
       cursor: pointer;
     }
 
-    /* Research-Grade Materials Reference & Glossary */
+    /* Tabbed Research-Grade Materials Reference & Glossary */
     .glossary-box {
       margin-top: 28px;
       background: var(--surface);
@@ -504,15 +508,15 @@
       gap: 6px;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px dashed var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .div-pill {
-      padding: 5px 11px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text-secondary);
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -529,31 +533,29 @@
     }
     .division-section:last-child { margin-bottom: 0; }
     .division-heading {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--primary);
-      background: #fff7ed;
-      border-left: 3px solid var(--primary);
-      padding: 6px 12px;
-      border-radius: 0 6px 6px 0;
       margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
     }
     .glossary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 12px;
     }
     .glossary-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 13px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       break-inside: avoid;
     }
     .glossary-card-top {
@@ -563,7 +565,7 @@
       gap: 8px;
     }
     .glossary-card h4 {
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.35;
@@ -578,20 +580,20 @@
       display: inline-block;
       font-size: 0.71rem;
       font-weight: 600;
-      color: #1e40af;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      color: #92400e;
+      background: var(--accent-soft);
+      border: 1px solid #fde68a;
       padding: 2px 7px;
       border-radius: 5px;
-      margin-top: 4px;
+      margin-top: 5px;
     }
     .glossary-photo {
       width: 100%;
-      height: 118px;
+      height: 125px;
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid var(--border);
-      margin-top: 4px;
+      margin-bottom: 8px;
     }
     .icon-edit-btn {
       background: var(--surface);
@@ -611,35 +613,42 @@
     .glossary-card p {
       font-size: 0.8rem;
       color: var(--text-secondary);
-      line-height: 1.52;
+      line-height: 1.54;
     }
 
-    /* Research Team & Supervisor Credits Box */
+    /* Equal, Balanced Project Credits Section */
     .credits-card {
       margin-top: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 18px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
       font-size: 0.82rem;
+    }
+    @media (max-width: 720px) { .credits-card { grid-template-columns: 1fr; } }
+    .credits-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
     }
     .credits-block strong {
       color: var(--primary);
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
     .credits-block span {
       color: var(--text);
       font-weight: 500;
+      display: block;
+      line-height: 1.45;
     }
 
     /* Form Styling */
@@ -830,7 +839,7 @@
         </div>
       </div>
 
-      <!-- VISIBLE CHRONOLOGICAL ERA TIMELINE STRIP -->
+      <!-- CHRONOLOGICAL ERA TIMELINE STRIP -->
       <div class="era-strip">
         <span class="era-strip-label">Timeline:</span>
         <button type="button" class="era-pill active" data-era="All" onclick="setEra('All', this)">All Eras</button>
@@ -839,11 +848,11 @@
         <button type="button" class="era-pill" data-era="mughal" onclick="setEra('mughal', this)">Mughal & Late Medieval (16th–18th C.)</button>
       </div>
 
-      <!-- COLLAPSIBLE ANALYTICS & STATE QUICK-FILTER DRAWER -->
+      <!-- DECLUTTERED 2-COLUMN ANALYTICS DRAWER -->
       <div class="insights-drawer hidden" id="insightsDrawer">
         <div>
           <div class="insight-header">
-            <span class="insight-title">Regional Share</span>
+            <span class="insight-title">Regional Distribution</span>
             <span class="insight-readout" id="regionReadout">Tap/hover a zone</span>
           </div>
           <div class="dist-bar">
@@ -858,21 +867,18 @@
         </div>
         <div>
           <div class="insight-header">
-            <span class="insight-title">Material Classes (Click to Filter)</span>
+            <span class="insight-title">Material Composition Share</span>
           </div>
-          <div class="mat-pills-summary" id="material-summary-chips"></div>
-        </div>
-        <div class="state-row-drawer">
-          <div class="insight-header">
-            <span class="insight-title">Filter by State / UT (Click to Isolate)</span>
-          </div>
-          <div class="mat-pills-summary" id="state-summary-chips"></div>
+          <div class="mat-bars-list" id="material-summary-bars"></div>
         </div>
       </div>
 
-      <!-- SEARCH & FILTER TOOLBAR -->
+      <!-- CLEAN 4-CONTROL SEARCH & FILTER TOOLBAR -->
       <div class="search-toolbar">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search monument, state, century, lime, surkhi, laterite..." oninput="renderRecords()" />
+        <input type="text" id="searchInput" class="search-box" placeholder="Search monument, century, lime, surkhi, laterite..." oninput="renderRecords()" />
+        <select id="stateFilter" class="select-control" onchange="onStateDropdownChange()">
+          <option value="All">All States / UTs</option>
+        </select>
         <select id="materialFilter" class="select-control" onchange="renderRecords()">
           <option value="All">All Material Types</option>
         </select>
@@ -894,7 +900,7 @@
 
       <div id="records-container" class="loader">Loading recorded materials...</div>
 
-      <!-- RESEARCH-GRADE MATERIALS REFERENCE & GLOSSARY -->
+      <!-- TABBED RESEARCH-GRADE MATERIALS REFERENCE & GLOSSARY -->
       <div class="glossary-box" id="materialsReferenceSection">
         <div class="glossary-header" onclick="toggleGlossary()">
           <div class="glossary-title-group">
@@ -908,25 +914,27 @@
         </div>
         <div class="glossary-body hidden" id="glossaryBody">
           <div class="div-filter-bar no-print" id="divisionFilterBar">
-            <button type="button" class="div-pill active" data-div="All" onclick="setGlossaryDivision('All', this)">All Divisions (4)</button>
-            <button type="button" class="div-pill" data-div="div1" onclick="setGlossaryDivision('div1', this)">I. Dimension Stones</button>
+            <button type="button" class="div-pill active" data-div="div1" onclick="setGlossaryDivision('div1', this)">I. Dimension Stones</button>
             <button type="button" class="div-pill" data-div="div2" onclick="setGlossaryDivision('div2', this)">II. Binders & Bio-Additives</button>
             <button type="button" class="div-pill" data-div="div3" onclick="setGlossaryDivision('div3', this)">III. Bricks & Stucco</button>
             <button type="button" class="div-pill" data-div="div4" onclick="setGlossaryDivision('div4', this)">IV. Metal & Timber Joinery</button>
+            <button type="button" class="div-pill" data-div="All" onclick="setGlossaryDivision('All', this)">All Divisions (12)</button>
           </div>
           <div id="glossaryDivisionsContainer"></div>
         </div>
       </div>
 
-      <!-- RESEARCH TEAM & SUPERVISOR ATTRIBUTION -->
+      <!-- EQUAL & BALANCED PROJECT ATTRIBUTION -->
       <div class="credits-card">
         <div class="credits-block">
           <strong>Supervised By</strong>
-          <span>Prof. Mahendra Gattu, Assistant Professor, Dept. of Civil Engineering, NIT Rourkela</span>
+          <span>Prof. Mahendra Gattu (Principal Investigator) & Prof. Bibekananda Mandal (Co-Principal Investigator)</span>
+          <span style="color:var(--text-secondary);font-size:0.78rem;margin-top:2px;">Department of Civil Engineering, NIT Rourkela</span>
         </div>
         <div class="credits-block">
           <strong>Compiled & Developed By</strong>
-          <span>Ashutosh Rout (125CE0051) & Ketha Sadvik (125CE0059) • B.Tech Civil Engineering</span>
+          <span>Ashutosh Rout (125CE0051) & Ketha Sadvik (125CE0059)</span>
+          <span style="color:var(--text-secondary);font-size:0.78rem;margin-top:2px;">B.Tech Civil Engineering, NIT Rourkela</span>
         </div>
       </div>
     </div>
@@ -1145,7 +1153,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
-    const CACHE_KEY = "nitr_medieval_materials_cache_v5";
+    const CACHE_KEY = "nitr_medieval_materials_cache_v6";
     let allRecords = [];
 
     const GLOSSARY_DIVISIONS = [
@@ -1175,17 +1183,17 @@
     let currentRegion = "All";
     let currentState = "All";
     let currentEra = "All";
-    let currentGlossaryDiv = "All";
+    let currentGlossaryDiv = "div1";
     let viewMode = "card";
     let activeTab = "explore";
     let regionStats = { East: 0, "North East": 0, West: 0, North: 0, South: 0, Central: 0 };
 
     const CORE_TAXONOMY = [
-      { key: "cat:stone", label: "Stone & Ashlar Masonry", regex: /stone|granite|marble|sandstone|laterite|khondalite|chlorite|ashlar|basalt|limestone|quartzite|schist/i },
-      { key: "cat:lime", label: "Lime, Surkhi & Organic Mortar", regex: /lime|surkhi|mortar|jaggery|urad|organic|binder|pozzolan|karal|kadukkai/i },
+      { key: "cat:stone", label: "Stone & Ashlar", regex: /stone|granite|marble|sandstone|laterite|khondalite|chlorite|ashlar|basalt|limestone|quartzite|schist/i },
+      { key: "cat:lime", label: "Lime & Surkhi", regex: /lime|surkhi|mortar|jaggery|urad|organic|binder|pozzolan|karal|kadukkai/i },
       { key: "cat:brick", label: "Brick & Terracotta", regex: /brick|terracotta|lakhauri|chakori|kiln|burnt clay/i },
       { key: "cat:plaster", label: "Plaster & Stucco", regex: /plaster|stucco|vajra|chunam|araish|sudhai/i },
-      { key: "cat:metal_timber", label: "Timber, Bamboo & Metal Joinery", regex: /iron|timber|wood|bamboo|copper|dowel|cramp|clamp|deodar|kath-kuni/i }
+      { key: "cat:metal_timber", label: "Metal & Timber", regex: /iron|timber|wood|bamboo|copper|dowel|cramp|clamp|deodar|kath-kuni/i }
     ];
 
     function formatZoneLabel(region) {
@@ -1290,7 +1298,7 @@
         if (items.length === 0) return "";
         return `
           <div class="division-section">
-            <div class="division-heading">${divObj.title}</div>
+            ${currentGlossaryDiv === "All" ? `<div class="division-heading">${divObj.title}</div>` : ""}
             <div class="glossary-grid">
               ${items.map(item => {
                 const cat = CORE_TAXONOMY.find(c => c.key === item.catKey);
@@ -1298,6 +1306,7 @@
                 return `
                   <div class="glossary-card">
                     <div>
+                      ${item.imgUrl ? `<img class="glossary-photo" src="${escapeAttr(item.imgUrl)}" alt="${escapeAttr(item.name)}" loading="lazy" onerror="this.style.display='none'" />` : ""}
                       <div class="glossary-card-top">
                         <div>
                           <h4>${highlightText(item.name, "")}</h4>
@@ -1308,7 +1317,6 @@
                           <button type="button" class="icon-edit-btn no-print" title="Edit or delete material" onclick="openGlossaryModal(${item._idx})">✎</button>
                         </div>
                       </div>
-                      ${item.imgUrl ? `<img class="glossary-photo" src="${escapeAttr(item.imgUrl)}" alt="${escapeAttr(item.name)}" loading="lazy" onerror="this.style.display='none'" />` : ""}
                     </div>
                     <p>${highlightText(item.cleanDesc, "")}</p>
                   </div>
@@ -1441,15 +1449,14 @@
         const tile = document.querySelector(`.region-tile[data-region="${region}"]`);
         if (tile) tile.classList.add("active");
       }
+      buildStateDropdown();
       updateZoneReadoutLabel();
-      buildStateChips();
       renderRecords();
     }
 
-    function setStateFilter(stateName) {
-      currentState = currentState === stateName ? "All" : stateName;
+    function onStateDropdownChange() {
+      currentState = document.getElementById("stateFilter").value;
       updateZoneReadoutLabel();
-      buildStateChips();
       renderRecords();
     }
 
@@ -1478,8 +1485,8 @@
       currentEra = "All";
       document.querySelectorAll(".region-tile").forEach(b => b.classList.toggle("active", b.dataset.region === "All"));
       document.querySelectorAll(".era-pill").forEach(b => b.classList.toggle("active", b.dataset.era === "All"));
+      buildStateDropdown();
       updateZoneReadoutLabel();
-      buildStateChips();
       document.getElementById("searchInput").value = "";
       document.getElementById("materialFilter").value = "All";
       document.getElementById("sortOrder").value = "newest";
@@ -1502,24 +1509,29 @@
       return 999;
     }
 
-    function buildStateChips() {
-      const el = document.getElementById("state-summary-chips");
-      if (!el) return;
+    function buildStateDropdown() {
+      const sel = document.getElementById("stateFilter");
+      if (!sel) return;
       const counts = {};
       allRecords.forEach(r => {
+        if (currentRegion !== "All" && r.Region !== currentRegion) return;
         const st = String(r.State || "").trim();
         if (st) counts[st] = (counts[st] || 0) + 1;
       });
       const states = Object.keys(counts).sort();
-      el.innerHTML = states.length > 0
-        ? states.map(st => `<span class="mat-chip ${currentState === st ? "active-chip" : ""}" onclick="setStateFilter('${escapeAttr(st)}')">${st}: <strong>${counts[st]}</strong></span>`).join("")
-        : `<span class="mat-chip">No states logged yet</span>`;
+      let html = `<option value="All">All States / UTs (${states.length})</option>`;
+      states.forEach(st => {
+        html += `<option value="${escapeAttr(st)}">${st} (${counts[st]})</option>`;
+      });
+      sel.innerHTML = html;
+      sel.value = states.includes(currentState) ? currentState : "All";
+      currentState = sel.value;
     }
 
     function buildDynamicMaterials() {
       const select = document.getElementById("materialFilter");
       const currentVal = select.value;
-      const summaryEl = document.getElementById("material-summary-chips");
+      const barsEl = document.getElementById("material-summary-bars");
       const total = allRecords.length;
 
       const coreCounts = CORE_TAXONOMY.map(cat => {
@@ -1536,10 +1548,13 @@
         });
       });
 
-      const activeChips = coreCounts.filter(c => c.count > 0);
-      summaryEl.innerHTML = activeChips.length > 0
-        ? activeChips.map(c => `<span class="mat-chip" onclick="filterByMaterialClass('${c.key}')">${c.label.split("&")[0].trim()}: <strong>${c.count}</strong> (${c.pct}%)</span>`).join("")
-        : `<span class="mat-chip">No records indexed yet</span>`;
+      barsEl.innerHTML = coreCounts.map(c => `
+        <div class="mat-bar-row" onclick="filterByMaterialClass('${c.key}')">
+          <span class="mat-bar-lbl">${c.label}</span>
+          <div class="mat-bar-track"><div class="mat-bar-fill" style="width:${c.pct}%"></div></div>
+          <span class="mat-bar-val">${c.count} (${c.pct}%)</span>
+        </div>
+      `).join("");
 
       let opts = `<option value="All">All Material Types (${allRecords.length})</option>`;
       opts += `<optgroup label="Broad Material Classes">`;
@@ -1570,7 +1585,7 @@
         }
       }
       updateStats();
-      buildStateChips();
+      buildStateDropdown();
       buildDynamicMaterials();
       renderGlossary();
       renderRecords();
@@ -1659,7 +1674,7 @@
       document.getElementById("regionLegend").innerHTML = zones.map(z => {
         const cnt = regionStats[z.key];
         const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
-        return `<span class="legend-item" data-zone="${z.key}" onmouseenter="inspectRegion('${z.key}')" onclick="inspectRegion('${z.key}')"><i class="dot ${z.cls}"></i> ${z.key}: <strong>${pct}%</strong> (${cnt})</span>`;
+        return `<span class="legend-item" data-zone="${z.key}" onmouseenter="inspectRegion('${z.key}')" onclick="inspectRegion('${z.key}')"><i class="dot ${z.cls}"></i> ${z.key}: ${pct}% (${cnt})</span>`;
       }).join("");
 
       if (total > 0) {
@@ -1868,12 +1883,12 @@
         pin: document.getElementById("editPin").value,
         _row: document.getElementById("editRow").value,
         Region: document.getElementById("editRegion").value,
-        State: document.getElementById("editState").value,
-        Monument: document.getElementById("editMonument").value,
-        Era: document.getElementById("editEra").value,
-        Material_Type: document.getElementById("editMaterial").value,
-        Composition: document.getElementById("editComposition").value,
-        Reference: document.getElementById("editReference").value,
+        State: document.getElementById("editState").value.trim(),
+        Monument: document.getElementById("editMonument").value.trim(),
+        Era: document.getElementById("editEra").value.trim(),
+        Material_Type: document.getElementById("editMaterial").value.trim(),
+        Composition: document.getElementById("editComposition").value.trim(),
+        Reference: document.getElementById("editReference").value.trim(),
         Image_URL: document.getElementById("editImageUrl").value.trim()
       };
 
@@ -1976,12 +1991,12 @@
       const payload = {
         action: "create",
         Region: document.getElementById("Region").value,
-        State: document.getElementById("State").value,
-        Monument: document.getElementById("Monument").value,
-        Era: document.getElementById("Era").value,
-        Material_Type: document.getElementById("Material_Type").value,
-        Composition: document.getElementById("Composition").value,
-        Reference: document.getElementById("Reference").value,
+        State: document.getElementById("State").value.trim(),
+        Monument: document.getElementById("Monument").value.trim(),
+        Era: document.getElementById("Era").value.trim(),
+        Material_Type: document.getElementById("Material_Type").value.trim(),
+        Composition: document.getElementById("Composition").value.trim(),
+        Reference: document.getElementById("Reference").value.trim(),
         Image_URL: document.getElementById("Image_URL").value.trim()
       };
 
