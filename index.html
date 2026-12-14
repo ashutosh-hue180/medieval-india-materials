@@ -787,6 +787,19 @@
       border: 1px solid var(--border);
       margin-bottom: 8px;
     }
+    .glossary-photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .glossary-photo-pair img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
     .icon-edit-btn {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1368,7 +1381,7 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT GLOSSARY MATERIAL MODAL -->
+  <!-- ADD / EDIT GLOSSARY MATERIAL MODAL (SUPPORTS 1 OR 2 SIDE-BY-SIDE IMAGES) -->
   <div id="glossaryModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'glossaryModal')">
     <div class="modal-box">
       <div class="modal-header">
@@ -1380,7 +1393,7 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Material Title *</label>
-            <input type="text" id="gName" placeholder="e.g., Kankar Lime Concrete" required />
+            <input type="text" id="gName" placeholder="e.g., Khondalite & Vesicular Laterite" required />
           </div>
           <div class="form-group">
             <label>Engineering Division *</label>
@@ -1391,13 +1404,17 @@
               <option value="div4">Division IV: Metallic & Timber Joinery</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="form-group full">
             <label>Relevant BIS / IS Testing Codes (Optional)</label>
-            <input type="text" id="gIsCode" placeholder="e.g., IS 6932 • IS 1344" />
+            <input type="text" id="gIsCode" placeholder="e.g., IS 1121 • IS 3620" />
           </div>
           <div class="form-group">
-            <label>Material Image URL (Optional)</label>
-            <input type="url" id="gImgUrl" placeholder="https://upload.wikimedia.org/... (optional)" />
+            <label>Primary Material Image URL (Optional)</label>
+            <input type="url" id="gImgUrl1" placeholder="https://upload.wikimedia.org/... (Image 1)" />
+          </div>
+          <div class="form-group">
+            <label>Secondary Material Image URL (Optional • Side-by-Side)</label>
+            <input type="url" id="gImgUrl2" placeholder="https://upload.wikimedia.org/... (Image 2)" />
           </div>
           <div class="form-group full">
             <label>Technical Characterization & Engineering Role *</label>
@@ -1601,7 +1618,7 @@
     function parseGlossaryItem(raw) {
       let div = raw.div || "";
       let isCode = raw.isCode || "";
-      let imgUrl = raw.imgUrl || "";
+      let imgRaw = raw.imgUrl || "";
       let desc = String(raw.desc || "");
 
       if (!div) {
@@ -1621,12 +1638,28 @@
             const v = part.slice(eqIdx + 1).trim();
             if (k === "div" && v) div = v;
             if (k === "is" && v) isCode = v;
-            if (k === "img" && v) imgUrl = v;
+            if (k === "img" && v) imgRaw = v;
           }
         });
       }
 
-      return { ...raw, div, isCode, imgUrl, cleanDesc: desc };
+      const imgs = String(imgRaw || "")
+        .split(";;")
+        .map(u => u.trim())
+        .filter(u => u.startsWith("http"));
+
+      return { ...raw, div, isCode, imgUrl1: imgs[0] || "", imgUrl2: imgs[1] || "", imgs, cleanDesc: desc };
+    }
+
+    function renderGlossaryImages(item) {
+      if (!item.imgs || item.imgs.length === 0) return "";
+      if (item.imgs.length >= 2) {
+        return `<div class="glossary-photo-pair">
+          <img src="${escapeAttr(item.imgs[0])}" alt="${escapeAttr(item.name)} 1" loading="lazy" onerror="this.style.display='none'" />
+          <img src="${escapeAttr(item.imgs[1])}" alt="${escapeAttr(item.name)} 2" loading="lazy" onerror="this.style.display='none'" />
+        </div>`;
+      }
+      return `<img class="glossary-photo" src="${escapeAttr(item.imgs[0])}" alt="${escapeAttr(item.name)}" loading="lazy" onerror="this.style.display='none'" />`;
     }
 
     function formatGlossaryDescription(cleanDesc) {
@@ -1674,7 +1707,7 @@
                 return `
                   <div class="glossary-card">
                     <div>
-                      ${item.imgUrl ? `<img class="glossary-photo" src="${escapeAttr(item.imgUrl)}" alt="${escapeAttr(item.name)}" loading="lazy" onerror="this.style.display='none'" />` : ""}
+                      ${renderGlossaryImages(item)}
                       <div class="glossary-card-top">
                         <div>
                           <h4>${highlightText(item.name, "")}</h4>
@@ -1737,7 +1770,8 @@
       document.getElementById("gName").value = isEdit ? parsed.name : "";
       document.getElementById("gDivKey").value = isEdit ? parsed.div : "div1";
       document.getElementById("gIsCode").value = isEdit ? parsed.isCode : "";
-      document.getElementById("gImgUrl").value = isEdit ? parsed.imgUrl : "";
+      document.getElementById("gImgUrl1").value = isEdit ? parsed.imgUrl1 : "";
+      document.getElementById("gImgUrl2").value = isEdit ? parsed.imgUrl2 : "";
       document.getElementById("gDesc").value = isEdit ? parsed.cleanDesc : "";
       document.getElementById("gPin").value = "";
       document.getElementById("gStatusMsg").textContent = "";
@@ -1757,9 +1791,11 @@
       const divVal = document.getElementById("gDivKey").value;
       const divObj = GLOSSARY_DIVISIONS.find(d => d.id === divVal);
       const isVal = document.getElementById("gIsCode").value.trim();
-      const imgVal = document.getElementById("gImgUrl").value.trim();
+      const img1 = document.getElementById("gImgUrl1").value.trim();
+      const img2 = document.getElementById("gImgUrl2").value.trim();
+      const combinedImg = [img1, img2].filter(Boolean).join(";;");
       const rawDesc = document.getElementById("gDesc").value.trim();
-      const packedDesc = `[META:div=${divVal}|is=${isVal}|img=${imgVal}] ${rawDesc}`;
+      const packedDesc = `[META:div=${divVal}|is=${isVal}|img=${combinedImg}] ${rawDesc}`;
 
       const payload = {
         action: rowVal ? "glossary_update" : "glossary_create",
