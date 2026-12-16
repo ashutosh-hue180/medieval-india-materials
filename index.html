@@ -2475,7 +2475,19 @@
         .replace(/</g, "\x26lt;")
         .replace(/>/g, "\x26gt;");
     }
-
+function formatReference(refText, query = "") {
+      const raw = String(refText || "-").trim();
+      if (!raw || raw === "-") return "-";
+      const urlRegex = /(https?:\/\/[^\s<>"']+)/g;
+      return raw.split(urlRegex).map((part, i) => {
+        if (!part) return "";
+        if (i % 2 === 1) {
+          const cleanUrl = escapeAttr(part);
+          return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;word-break:break-all;">${cleanUrl}</a>`;
+        }
+        return highlightText(part, query);
+      }).join("");
+    }
     function highlightText(text, query) {
       const safe = String(text || "-")
         .replace(/&/g, "\x26amp;")
@@ -2668,7 +2680,7 @@
                     <td>${highlightText(r.Era, rawQuery)}</td>
                     <td>${highlightText(r.Material_Type, rawQuery)}</td>
                     <td>${highlightText(r.Composition, rawQuery)}</td>
-                    <td>${highlightText(r.Reference, rawQuery)}</td>
+                    <td>${formatReference(r.Reference, rawQuery)}</td>
                     <td>${r.Image_URL ? `<img class="table-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onclick="openLightbox('${escapeAttr(r.Image_URL)}', '${escapeAttr(r.Monument)}')" onerror="this.outerHTML='-'" />` : "-"}</td>
                     <td class="no-print"><button class="mini-btn" onclick="openEditModal(${idx})">Edit</button></td>
                   </tr>
@@ -2695,7 +2707,7 @@
             <div class="card-main detail-grid">
               <div class="mat-row-inline"><strong>Material:</strong> ${renderMaterialTags(r.Material_Type, rawQuery)}</div>
               <div class="detail-row"><strong>Composition & Notes:</strong> ${highlightText(r.Composition, rawQuery)}</div>
-              <div class="detail-row"><strong>Source:</strong> ${highlightText(r.Reference, rawQuery)}</div>
+              <div class="detail-row"><strong>Source:</strong> ${formatReference(r.Reference, rawQuery)}</div>
             </div>
             ${r.Image_URL ? `<img class="card-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" loading="lazy" onclick="openLightbox('${escapeAttr(r.Image_URL)}', '${escapeAttr(r.Monument)}')" onerror="this.style.display='none'" />` : ""}
           </div>
@@ -2766,7 +2778,7 @@
         <div class="detail-row"><strong>Era / Dynasty:</strong> ${escapeAttr(r.Era || "-")}</div>
         <div class="detail-row"><strong>Primary Building Material:</strong> ${escapeAttr(r.Material_Type || "-")}</div>
         <div class="detail-row"><strong>Composition, Mix Ratio & Engineering Notes:</strong><br>${escapeAttr(r.Composition || "-")}</div>
-        <div class="detail-row"><strong>Literature Reference:</strong> ${escapeAttr(r.Reference || "-")}</div>
+        <div class="detail-row"><strong>Literature Reference:</strong> ${formatReference(r.Reference)}</div>
         <div class="detail-row"><strong>Archive Timestamp:</strong> ${escapeAttr(r.Timestamp || "-")}</div>
       `;
       document.getElementById("specCiteBtn").onclick = function() { copyCitationByRecord(r, this); };
