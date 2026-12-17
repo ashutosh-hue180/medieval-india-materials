@@ -2106,12 +2106,12 @@
     }
 
     function escapeAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/"/g, """)
-        .replace(/</g, "<")
-        .replace(/>/g, ">");
-    }
+  return String(str || "")
+    .replace(/&/g, "\x26amp;")
+    .replace(/\x22/g, "\x26quot;")
+    .replace(/</g, "\x26lt;")
+    .replace(/>/g, "\x26gt;");
+}
 
     function jsStr(str) {
       return escapeAttr(
@@ -2136,15 +2136,15 @@
       }).join("");
     }
 
-    function highlightText(text, query) {
-      const safe = String(text || "-")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">");
-      if (!query || query.trim().length < 2) return safe;
-      const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
-    }
+   function highlightText(text, query) {
+  const safe = String(text || "-")
+    .replace(/&/g, "\x26amp;")
+    .replace(/</g, "\x26lt;")
+    .replace(/>/g, "\x26gt;");
+  if (!query || query.trim().length < 2) return safe;
+  const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+}
 
     /* Field 6 Structured Bullet Pack / Unpack / Render */
     function buildCompositionText(prefix = "") {
