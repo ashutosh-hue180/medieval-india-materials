@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Building Materials in Medieval India | Dept. of Civil Engineering, NIT Rourkela</title>
+  <meta name="description" content="Research repository of building materials in medieval India mapping historical monuments to petrological divisions and BIS/IS testing standards. Department of Civil Engineering, NIT Rourkela (IKS Division Project)." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
@@ -32,7 +33,7 @@
       padding-bottom: 56px;
     }
 
-    /* Standalone Editorial Masthead with Dual Institutional Logos */
+    /* Standalone Editorial Masthead with Optional Dual Institutional Logos */
     header {
       background: var(--primary);
       color: #fff;
@@ -564,6 +565,30 @@
     }
     .detail-grid { display: grid; gap: 7px; font-size: 0.88rem; }
     .detail-row strong { color: var(--text); font-weight: 600; }
+
+    /* Slim Technical Specification Bullet List */
+    .tech-spec-list {
+      margin: 4px 0 2px 17px;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .tech-spec-list li {
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .tech-spec-list li::marker {
+      color: var(--accent);
+    }
+    .tech-spec-list li strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    table .tech-spec-list {
+      margin-top: 0;
+      font-size: 0.81rem;
+    }
+
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -921,31 +946,195 @@
       margin-bottom: 10px;
     }
 
-    /* Proportional Box-Free Stacked Attribution & Back to Top */
-    .credits-section {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      gap: 14px;
-      font-size: 0.9rem;
+    /* Borderless Editorial Project Team Directory (Amber Accent) */
+    .team-editorial {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 2px solid var(--accent);
     }
-    .credits-row strong {
-      color: var(--primary);
+    .team-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .team-heading-wrap h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.06rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .team-heading-wrap p {
       font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .team-add-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #d6d3d1;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.16s ease;
+      flex-shrink: 0;
+    }
+    .team-add-circle:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+    .team-sublabel {
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      display: block;
-      margin-bottom: 3px;
+      letter-spacing: 0.06em;
+      color: #b45309;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .credits-row span {
+    .team-sublabel::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .team-pi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 680px) {
+      .team-pi-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+    .team-student-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+    @media (max-width: 860px) {
+      .team-student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .team-student-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+    .team-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      position: relative;
+      padding: 2px 0;
+    }
+    .team-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      user-select: none;
+    }
+    .team-person.is-pi .team-avatar {
+      width: 48px;
+      height: 48px;
+      font-size: 0.9rem;
+      background: #fff7ed;
+      color: var(--primary);
+      border-color: #fed7aa;
+    }
+    .team-avatar img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .team-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .team-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .team-name {
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--text);
-      font-weight: 500;
-      line-height: 1.5;
+      line-height: 1.3;
     }
+    .team-person.is-pi .team-name {
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+    .team-meta {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-top: 1px;
+    }
+    .team-meta a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .team-meta a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .team-roll {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #78716c;
+      letter-spacing: 0.02em;
+    }
+    .team-edit-subtle {
+      background: transparent;
+      border: none;
+      color: #a8a29e;
+      font-size: 0.78rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0.45;
+      transition: 0.14s;
+      flex-shrink: 0;
+    }
+    .team-person:hover .team-edit-subtle,
+    .team-edit-subtle:focus {
+      opacity: 1;
+      color: var(--primary);
+      background: var(--accent-soft);
+    }
+    .team-empty-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
     .back-to-top-wrap {
-      margin-top: 20px;
+      margin-top: 24px;
       text-align: center;
     }
     .back-top-btn {
@@ -1002,6 +1191,54 @@
       border-color: var(--primary);
     }
     .form-group textarea { min-height: 85px; resize: vertical; }
+
+    /* Slim Structured Sub-Fields for Field 6 */
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .tech-subgrid {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+    }
+    @media (max-width: 640px) { .tech-subgrid { grid-template-columns: 1fr; } }
+    .tech-subfield.span-full { grid-column: 1 / -1; }
+    .tech-subfield label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tech-subfield label span {
+      font-weight: 400;
+      color: #a8a29e;
+      font-size: 0.71rem;
+    }
+    .tech-subfield textarea {
+      min-height: 58px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      border-radius: 7px;
+      resize: vertical;
+    }
+    .inline-err {
+      color: #b91c1c;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
     .dup-warn {
       display: flex;
       justify-content: space-between;
@@ -1056,6 +1293,9 @@
     }
     .modal-box.modal-wide {
       max-width: 980px;
+    }
+    .modal-box.modal-compact {
+      max-width: 480px;
     }
     .modal-header {
       display: flex;
@@ -1157,7 +1397,7 @@
       body { background: #fff; padding: 0; }
       header { background: #fff !important; color: #000 !important; border-bottom: 2px solid #7c2d12; padding: 12px 0; }
       header p { color: #333; }
-      .top-bar, .search-toolbar, .active-chips-bar, .pagination-bar, .card-btns, .no-print, .modal-backdrop, .lightbox-backdrop, .icon-edit-btn, .div-filter-bar, .back-to-top-wrap, .glossary-toggle-btn, .compare-dock, .floating-top-btn { display: none !important; }
+      .top-bar, .search-toolbar, .active-chips-bar, .pagination-bar, .card-btns, .no-print, .modal-backdrop, .lightbox-backdrop, .icon-edit-btn, .div-filter-bar, .back-to-top-wrap, .glossary-toggle-btn, .compare-dock, .floating-top-btn, .team-add-circle, .team-edit-subtle { display: none !important; }
       #glossaryBody { display: block !important; }
       .card, .table-wrap, .glossary-section, .glossary-card { box-shadow: none; border-color: #ccc; }
       .container { max-width: 100%; padding: 10px 0; }
@@ -1191,17 +1431,19 @@
         margin-bottom: 14px;
       }
       .dossier-row { margin-bottom: 10px; font-size: 0.92rem; line-height: 1.55; }
-      .dossier-row strong { color: #7c2d12; display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+      .dossier-row > strong { color: #7c2d12; display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
     }
   </style>
 </head>
 <body>
- <header id="topHeader">
+  <header id="topHeader">
     <div class="header-inner">
+      <img src="nitr-logo.png" alt="NIT Rourkela" class="header-logo" onerror="this.style.display='none'" />
       <div class="header-text">
         <h1>Building Materials in Medieval India</h1>
         <p>Department of Civil Engineering, NIT Rourkela • Indian Knowledge Systems (IKS) Division Project</p>
       </div>
+      <img src="iks-logo.png" alt="IKS Division" class="header-logo" onerror="this.style.display='none'" />
     </div>
   </header>
 
@@ -1328,13 +1570,22 @@
         </div>
       </section>
 
-      <!-- PROPORTIONAL STACKED ATTRIBUTION -->
-      <div class="credits-section">
-        <div class="credits-row">
-          <strong>Supervised By</strong>
-          <span>Prof. Mahendra Gattu (PI) & Prof. Bibekananda Mandal (Co-PI) • Dept. of Civil Engineering, NIT Rourkela</span>
+      <!-- OPEN BORDERLESS EDITORIAL TEAM DIRECTORY -->
+      <section class="team-editorial" id="teamSection">
+        <div class="team-header-row">
+          <div class="team-heading-wrap">
+            <h2>Project Investigators & Research Team</h2>
+            <p>Department of Civil Engineering, NIT Rourkela</p>
+          </div>
+          <button type="button" class="team-add-circle no-print" onclick="openTeamAddModal()" title="Add Research Team Member" aria-label="Add Research Team Member">+</button>
         </div>
-      </div>
+
+        <div class="team-sublabel">Principal Investigators</div>
+        <div class="team-pi-grid" id="teamPiMount"></div>
+
+        <div class="team-sublabel">Research Team</div>
+        <div class="team-student-grid" id="teamStudentMount"></div>
+      </section>
 
       <div class="back-to-top-wrap no-print">
         <button type="button" class="back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Back to Top</button>
@@ -1377,13 +1628,39 @@
               <label>5. Primary Building Material *</label>
               <input type="text" id="Material_Type" placeholder="e.g., Khondalite Stone, Laterite, Wrought Iron Clamps" required />
             </div>
+
+            <!-- FIELD 6: 5 SLIM OPTIONAL BULLET SUB-FIELDS -->
             <div class="form-group full">
-              <label>6. Composition, Mix Ratio & Engineering Notes *</label>
-              <textarea id="Composition" placeholder="Describe mortar mix, organic additives (jaggery/urad dal), stone joinery, or durability observations..." required></textarea>
+              <label>6. Technical Specifications & Engineering Notes *</label>
+              <div class="field-hint">All sub-fields are optional—leave blank if verified data is unavailable (fill at least one).</div>
+              <div class="tech-subgrid">
+                <div class="tech-subfield">
+                  <label>Material Application & Mix Ratio <span>Optional</span></label>
+                  <textarea id="spec_material" placeholder="How material is used (core vs. cladding), mortar mix ratio, bio-additives (jaggery, urad dal)..."></textarea>
+                </div>
+                <div class="tech-subfield">
+                  <label>Geometry & Architectural Aspects <span>Optional</span></label>
+                  <textarea id="spec_geometry" placeholder="Dimensions of columns, wall thickness, plinth geometry, spans, structural proportions..."></textarea>
+                </div>
+                <div class="tech-subfield">
+                  <label>Mortar & Structural Interlocking <span>Optional</span></label>
+                  <textarea id="spec_interlocking" placeholder="Mortar used or dry-stone masonry; joint interlocking (mortise-and-tenon, tongue-and-groove, iron cramps/dowels)..."></textarea>
+                </div>
+                <div class="tech-subfield">
+                  <label>Historical & Cultural Context <span>Optional</span></label>
+                  <textarea id="spec_history" placeholder="Brief formal history, patronage, architectural style (strictly factual, no religious commentary)..."></textarea>
+                </div>
+                <div class="tech-subfield span-full">
+                  <label>Additional Engineering Notes (Other) <span>Optional</span></label>
+                  <textarea id="spec_other" placeholder="Durability, weathering behavior, conservation status, or any additional engineering observations..."></textarea>
+                </div>
+              </div>
+              <div id="specValidationMsg" class="inline-err hidden">Please fill in at least one technical specification field above.</div>
             </div>
+
             <div class="form-group">
               <label>7. Literature Source / Reference *</label>
-              <input type="text" id="Reference" placeholder="e.g., ASI Report / Official Textbook / Govt. Portal" required />
+              <input type="text" id="Reference" placeholder="e.g., ASI Report / Official Textbook / Govt. Portal URL" required />
             </div>
             <div class="form-group">
               <label>8. Monument Image URL (Optional)</label>
@@ -1439,7 +1716,7 @@
 
   <!-- 2-MONUMENT SIDE-BY-SIDE COMPARISON MODAL -->
   <div id="compareModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'compareModal')">
-    <div class="modal-box" style="max-width: 780px;">
+    <div class="modal-box" style="max-width: 820px;">
       <div class="modal-header">
         <h3>Comparative Structural & Material Analysis</h3>
         <button class="close-x" onclick="closeModal('compareModal')">×</button>
@@ -1479,8 +1756,8 @@
         <li><strong>Monument Naming:</strong> Include city/district if helpful, e.g., <em>Brihadisvara Temple, Thanjavur</em>.</li>
         <li><strong>Era / Century Format:</strong> Always use CE/BCE with dynasty in parentheses, e.g., <em>11th Century CE (Chola Dynasty)</em> so chronological sorting works cleanly.</li>
         <li><strong>Primary Material:</strong> List main structural materials separated by commas (new materials are auto-indexed in the filter dropdown).</li>
-        <li><strong>Composition & Engineering Notes:</strong> Mention binder-to-aggregate ratios (e.g., 1:3 lime-surkhi), organic additives (jaggery, urad dal, kadukkai), joinery, or weathering behavior.</li>
-        <li><strong>Reference Format:</strong> Cite verifiable sources such as <em>ASI Conservation Report / Official Textbook</em>, <em>UNESCO World Heritage Dossier</em>, or government portals.</li>
+        <li><strong>Technical Specifications (Field 6):</strong> Fill only the bullet sub-fields where verified data is available (material application/mix ratio, geometry/dimensions, mortar & interlocking joints, brief formal history without religious commentary, and extra engineering notes). Blank sub-fields are automatically omitted.</li>
+        <li><strong>Reference Format:</strong> Cite verifiable sources such as <em>ASI Conservation Reports</em>, official textbooks, or direct government portal URLs (URLs become clickable automatically).</li>
         <li><strong>Image URL (Optional):</strong> Paste a direct image link (ending in <code>.jpg</code> / <code>.png</code>) if available; leave blank if unavailable.</li>
       </ol>
       <div class="modal-actions">
@@ -1525,8 +1802,29 @@
             <input type="text" id="editMaterial" required />
           </div>
           <div class="form-group full">
-            <label>Composition & Engineering Notes *</label>
-            <textarea id="editComposition" required></textarea>
+            <label>Technical Specifications & Engineering Notes *</label>
+            <div class="tech-subgrid">
+              <div class="tech-subfield">
+                <label>Material Application & Mix Ratio <span>Optional</span></label>
+                <textarea id="edit_spec_material"></textarea>
+              </div>
+              <div class="tech-subfield">
+                <label>Geometry & Architectural Aspects <span>Optional</span></label>
+                <textarea id="edit_spec_geometry"></textarea>
+              </div>
+              <div class="tech-subfield">
+                <label>Mortar & Structural Interlocking <span>Optional</span></label>
+                <textarea id="edit_spec_interlocking"></textarea>
+              </div>
+              <div class="tech-subfield">
+                <label>Historical & Cultural Context <span>Optional</span></label>
+                <textarea id="edit_spec_history"></textarea>
+              </div>
+              <div class="tech-subfield span-full">
+                <label>Additional Engineering Notes (Other) <span>Optional</span></label>
+                <textarea id="edit_spec_other"></textarea>
+              </div>
+            </div>
           </div>
           <div class="form-group">
             <label>Literature Reference *</label>
@@ -1551,7 +1849,7 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT GLOSSARY MATERIAL MODAL (SUPPORTS 1 OR 2 SIDE-BY-SIDE IMAGES) -->
+  <!-- ADD / EDIT GLOSSARY MATERIAL MODAL -->
   <div id="glossaryModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'glossaryModal')">
     <div class="modal-box">
       <div class="modal-header">
@@ -1605,6 +1903,76 @@
     </div>
   </div>
 
+  <!-- ADD RESEARCH TEAM MEMBER MODAL (STUDENTS ONLY, NO PIN, NO PHOTO URL) -->
+  <div id="teamAddModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'teamAddModal')">
+    <div class="modal-box modal-compact">
+      <div class="modal-header">
+        <h3>Add Research Team Member</h3>
+        <button class="close-x" onclick="closeModal('teamAddModal')">×</button>
+      </div>
+      <form id="teamAddForm" onsubmit="submitTeamMember(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="tAddName" placeholder="e.g., Ashutosh Rout" required />
+        </div>
+        <div class="form-group">
+          <label>Roll Number *</label>
+          <input type="text" id="tAddRoll" placeholder="e.g., 125CE0051" required />
+        </div>
+        <div class="form-group">
+          <label>Role / Assigned Zone *</label>
+          <input type="text" id="tAddRole" placeholder="e.g., East India Zone • Portal Architecture" required />
+        </div>
+        <div class="field-hint" style="margin-bottom: 4px;">An initials badge is generated automatically. Share a formal portrait with the portal lead if you want your photo added.</div>
+        <div id="tAddStatusMsg" class="status-msg"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" onclick="closeModal('teamAddModal')">Cancel</button>
+          <button type="submit" class="ghost-btn" id="tAddSaveBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);">Add to Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN EDIT / DELETE TEAM MEMBER MODAL (PIN-PROTECTED, PHOTO UPLOAD PATH SUPPORT) -->
+  <div id="teamEditModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'teamEditModal')">
+    <div class="modal-box modal-compact">
+      <div class="modal-header">
+        <h3 id="teamEditTitle">Edit Team Profile</h3>
+        <button class="close-x" onclick="closeModal('teamEditModal')">×</button>
+      </div>
+      <form id="teamEditForm" onsubmit="saveTeamEdit(event)">
+        <input type="hidden" id="tEditRow" />
+        <input type="hidden" id="tEditCategory" />
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="tEditName" required />
+        </div>
+        <div class="form-group">
+          <label id="tEditRollLabel">Roll Number *</label>
+          <input type="text" id="tEditRoll" required />
+        </div>
+        <div class="form-group">
+          <label>Role / Designation *</label>
+          <input type="text" id="tEditRole" required />
+        </div>
+        <div class="form-group">
+          <label>Portrait Path or URL (Optional • Admin Only)</label>
+          <input type="text" id="tEditPhoto" placeholder="e.g., team/name.jpg or https://..." />
+        </div>
+        <div class="form-group">
+          <label>Admin Security PIN *</label>
+          <input type="password" id="tEditPin" placeholder="Enter 4-digit Admin PIN" required />
+        </div>
+        <div id="tEditStatusMsg" class="status-msg"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn danger" id="tEditDeleteBtn" onclick="deleteTeamMember()">Delete</button>
+          <button type="button" class="ghost-btn" onclick="closeModal('teamEditModal')">Cancel</button>
+          <button type="submit" class="ghost-btn" id="tEditSaveBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer>
     <div>Department of Civil Engineering, National Institute of Technology Rourkela</div>
     <div style="margin-top: 4px; font-weight: 500;">Supported by Indian Knowledge Systems (IKS) Division, Ministry of Education, Govt. of India</div>
@@ -1612,7 +1980,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyCa81kaePkQhfm0yX9y4CnKC0oojV6ZFBc_mWfpcXw1m8K_Ebsq24RImXcDy5AalZ/exec";
-    const CACHE_KEY = "nitr_medieval_materials_cache_v10";
+    const CACHE_KEY = "nitr_medieval_materials_cache_v11";
     let allRecords = [];
     let compareSelection = [];
     let currentPage = 1;
@@ -1620,6 +1988,20 @@
     let showAllRecords = false;
     let duplicateMatchRecord = null;
     let hashHandled = false;
+
+    const TECH_SPEC_FIELDS = [
+      { key: "material", label: "Material Application & Mix Ratio" },
+      { key: "geometry", label: "Geometry & Architectural Aspects" },
+      { key: "interlocking", label: "Mortar & Structural Interlocking" },
+      { key: "history", label: "Historical & Cultural Context" },
+      { key: "other", label: "Additional Engineering Notes" }
+    ];
+
+    const DEFAULT_TEAM = [
+      { name: "Prof. Mahendra Gattu", rollNo: "gattum@nitrkl.ac.in", category: "PI", roleZone: "Principal Investigator • Assistant Professor, Dept. of Civil Engineering", photoUrl: "" },
+      { name: "Prof. Bibekananda Mandal", rollNo: "mandalb@nitrkl.ac.in", category: "PI", roleZone: "Co-Principal Investigator • Assistant Professor, Dept. of Civil Engineering", photoUrl: "" }
+    ];
+    let teamItems = [...DEFAULT_TEAM];
 
     const REGION_COLORS = {
       "North": { hex: "#1e3a8a", rgb: "30, 58, 138" },
@@ -1717,6 +2099,294 @@
     function formatZoneLabel(region) {
       if (!region || region === "All") return "All Regions";
       return `${region} India`;
+    }
+
+    /* Field 6 Structured Bullet Pack / Unpack / Render */
+    function buildCompositionText(prefix = "") {
+      const lines = [];
+      TECH_SPEC_FIELDS.forEach(f => {
+        const el = document.getElementById(`${prefix}spec_${f.key}`);
+        if (!el) return;
+        const val = el.value.trim().replace(/\s*\n+\s*/g, " ");
+        if (val) lines.push(`• ${f.label}: ${val}`);
+      });
+      return lines.join("\n");
+    }
+
+    function parseComposition(rawText) {
+      const text = String(rawText || "").trim();
+      const map = { material: "", geometry: "", interlocking: "", history: "", other: "" };
+      if (!text) return { structured: false, items: [], map };
+
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const items = [];
+      let matchedAny = false;
+
+      lines.forEach(line => {
+        const cleanLine = line.replace(/^[•\-\*]\s*/, "");
+        let matched = null;
+        for (const f of TECH_SPEC_FIELDS) {
+          const prefix = f.label + ":";
+          if (cleanLine.toLowerCase().startsWith(prefix.toLowerCase())) {
+            const val = cleanLine.slice(prefix.length).trim();
+            matched = { key: f.key, label: f.label, value: val };
+            break;
+          }
+        }
+        if (matched && matched.value) {
+          matchedAny = true;
+          map[matched.key] = map[matched.key] ? `${map[matched.key]} ${matched.value}` : matched.value;
+          items.push(matched);
+        } else if (cleanLine) {
+          if (matchedAny && items.length > 0) {
+            const last = items[items.length - 1];
+            last.value += " " + cleanLine;
+            map[last.key] = last.value;
+          } else {
+            map.other = map.other ? `${map.other} ${cleanLine}` : cleanLine;
+          }
+        }
+      });
+
+      if (!matchedAny) {
+        return { structured: false, items: [], map: { material: "", geometry: "", interlocking: "", history: "", other: text } };
+      }
+      return { structured: true, items, map };
+    }
+
+    function populateCompositionFields(rawText, prefix = "") {
+      const parsed = parseComposition(rawText);
+      TECH_SPEC_FIELDS.forEach(f => {
+        const el = document.getElementById(`${prefix}spec_${f.key}`);
+        if (el) el.value = parsed.map[f.key] || "";
+      });
+    }
+
+    function renderCompositionHTML(rawText, rawQuery = "") {
+      const text = String(rawText || "").trim();
+      if (!text) return "-";
+      const parsed = parseComposition(text);
+      if (!parsed.structured) {
+        return highlightText(text, rawQuery);
+      }
+      return `<ul class="tech-spec-list">${parsed.items.map(it =>
+        `<li><strong>${escapeAttr(it.label)}:</strong> ${highlightText(it.value, rawQuery)}</li>`
+      ).join("")}</ul>`;
+    }
+
+    /* Smart Initials Generator (Ignores Prof. / Dr. / Titles) */
+    function getInitials(fullName) {
+      let cleaned = String(fullName || "").trim();
+      while (/^(prof\.?|dr\.?|mr\.?|mrs\.?|ms\.?|shri\.?|smt\.?|er\.?)\s+/i.test(cleaned)) {
+        cleaned = cleaned.replace(/^(prof\.?|dr\.?|mr\.?|mrs\.?|ms\.?|shri\.?|smt\.?|er\.?)\s+/i, "").trim();
+      }
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    /* Render Open Borderless Editorial Team Directory */
+    function renderTeam() {
+      const piMount = document.getElementById("teamPiMount");
+      const studentMount = document.getElementById("teamStudentMount");
+      if (!piMount || !studentMount) return;
+
+      const indexed = teamItems.map((m, idx) => ({ ...m, _idx: idx }));
+      const pis = indexed.filter(m => String(m.category || "").toUpperCase() === "PI");
+      const students = indexed.filter(m => String(m.category || "").toUpperCase() !== "PI");
+
+      const renderPerson = (m, isPi) => {
+        const initials = getInitials(m.name);
+        const safePhoto = String(m.photoUrl || "").trim();
+        const photoHtml = safePhoto
+          ? `<img src="${escapeAttr(safePhoto)}" alt="${escapeAttr(m.name)}" loading="lazy" onclick="openLightbox('${escapeAttr(safePhoto)}', '${escapeAttr(m.name)}')" onerror="this.remove()" />`
+          : "";
+
+        let subMeta = "";
+        if (isPi) {
+          const email = String(m.rollNo || "").trim();
+          const emailHtml = email.includes("@")
+            ? `<div class="team-meta"><a href="mailto:${escapeAttr(email)}">${escapeAttr(email)}</a></div>`
+            : (email ? `<div class="team-meta">${escapeAttr(email)}</div>` : "");
+          subMeta = `
+            ${m.roleZone ? `<div class="team-meta">${escapeAttr(m.roleZone)}</div>` : ""}
+            ${emailHtml}
+          `;
+        } else {
+          subMeta = `
+            ${m.rollNo ? `<div class="team-roll">${escapeAttr(m.rollNo)}</div>` : ""}
+            ${m.roleZone ? `<div class="team-meta">${escapeAttr(m.roleZone)}</div>` : ""}
+          `;
+        }
+
+        return `
+          <div class="team-person ${isPi ? "is-pi" : ""}">
+            <div class="team-avatar">${escapeAttr(initials)}${photoHtml}</div>
+            <div class="team-info">
+              <div class="team-name-line">
+                <span class="team-name">${escapeAttr(m.name)}</span>
+                <button type="button" class="team-edit-subtle no-print" title="Admin edit profile" onclick="openTeamEditModal(${m._idx})">✎</button>
+              </div>
+              ${subMeta}
+            </div>
+          </div>
+        `;
+      };
+
+      piMount.innerHTML = pis.length > 0
+        ? pis.map(m => renderPerson(m, true)).join("")
+        : `<div class="team-empty-note">Principal Investigators loading...</div>`;
+
+      studentMount.innerHTML = students.length > 0
+        ? students.map(m => renderPerson(m, false)).join("")
+        : `<div class="team-empty-note">Research team members can register their profile using the + button above.</div>`;
+    }
+
+    function openTeamAddModal() {
+      document.getElementById("teamAddForm").reset();
+      document.getElementById("tAddStatusMsg").textContent = "";
+      openModal("teamAddModal");
+    }
+
+    async function submitTeamMember(e) {
+      e.preventDefault();
+      const btn = document.getElementById("tAddSaveBtn");
+      const msg = document.getElementById("tAddStatusMsg");
+      btn.disabled = true;
+      btn.textContent = "Adding...";
+      msg.textContent = "";
+
+      const payload = {
+        action: "team_create",
+        name: document.getElementById("tAddName").value.trim(),
+        rollNo: document.getElementById("tAddRoll").value.trim(),
+        roleZone: document.getElementById("tAddRole").value.trim()
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        const result = await res.json();
+        if (result.status === "error") {
+          msg.style.color = "#b91c1c";
+          msg.textContent = result.message || "Unable to add member.";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "Profile added to Research Team!";
+          await fetchRecords(true);
+          setTimeout(() => closeModal("teamAddModal"), 700);
+        }
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error while saving profile.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Add to Team";
+      }
+    }
+
+    function openTeamEditModal(idx) {
+      const m = teamItems[idx];
+      if (!m) return;
+      if (!m._row) {
+        alert("Please ensure your updated Code.gs (with the Team tab) is deployed as a New Version first.");
+        return;
+      }
+      const isPi = String(m.category || "").toUpperCase() === "PI";
+      document.getElementById("teamEditTitle").textContent = isPi ? "Edit Investigator Profile" : "Edit Team Member Profile";
+      document.getElementById("tEditRollLabel").textContent = isPi ? "Official Email *" : "Roll Number *";
+      document.getElementById("tEditRow").value = m._row;
+      document.getElementById("tEditCategory").value = m.category || "Research Team";
+      document.getElementById("tEditName").value = m.name || "";
+      document.getElementById("tEditRoll").value = m.rollNo || "";
+      document.getElementById("tEditRole").value = m.roleZone || "";
+      document.getElementById("tEditPhoto").value = m.photoUrl || "";
+      document.getElementById("tEditPin").value = "";
+      document.getElementById("tEditStatusMsg").textContent = "";
+      document.getElementById("tEditDeleteBtn").classList.toggle("hidden", isPi);
+      openModal("teamEditModal");
+    }
+
+    async function saveTeamEdit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("tEditSaveBtn");
+      const msg = document.getElementById("tEditStatusMsg");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      msg.textContent = "";
+
+      const payload = {
+        action: "team_update",
+        pin: document.getElementById("tEditPin").value,
+        _row: document.getElementById("tEditRow").value,
+        name: document.getElementById("tEditName").value.trim(),
+        rollNo: document.getElementById("tEditRoll").value.trim(),
+        category: document.getElementById("tEditCategory").value,
+        roleZone: document.getElementById("tEditRole").value.trim(),
+        photoUrl: document.getElementById("tEditPhoto").value.trim()
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        const result = await res.json();
+        if (result.status === "error") {
+          msg.style.color = "#b91c1c";
+          msg.textContent = result.message || "Incorrect Admin PIN.";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "Profile updated!";
+          await fetchRecords(true);
+          setTimeout(() => closeModal("teamEditModal"), 700);
+        }
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error while updating profile.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Changes";
+      }
+    }
+
+    async function deleteTeamMember() {
+      const pin = document.getElementById("tEditPin").value;
+      const msg = document.getElementById("tEditStatusMsg");
+      if (!pin) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Enter your 4-digit Admin PIN above before deleting.";
+        return;
+      }
+      if (!confirm("Remove this team member from the directory?")) return;
+
+      const btn = document.getElementById("tEditDeleteBtn");
+      btn.disabled = true;
+      btn.textContent = "Deleting...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "team_delete",
+            pin: pin,
+            _row: document.getElementById("tEditRow").value
+          })
+        });
+        const result = await res.json();
+        if (result.status === "error") {
+          msg.style.color = "#b91c1c";
+          msg.textContent = result.message || "Incorrect Admin PIN.";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "Removed.";
+          await fetchRecords(true);
+          setTimeout(() => closeModal("teamEditModal"), 600);
+        }
+      } catch (err) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error while deleting.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Delete";
+      }
     }
 
     function renderSkeletons() {
@@ -2109,7 +2779,7 @@
         <div class="dossier-row"><strong>Geographical Zone & State</strong>${formatZoneLabel(rec.Region)} — ${escapeAttr(rec.State || "-")}</div>
         <div class="dossier-row"><strong>Era / Dynasty / Century</strong>${escapeAttr(rec.Era || "-")}</div>
         <div class="dossier-row"><strong>Primary Building Material</strong>${escapeAttr(rec.Material_Type || "-")}</div>
-        <div class="dossier-row"><strong>Composition, Mix Ratio & Engineering Notes</strong>${escapeAttr(rec.Composition || "-")}</div>
+        <div class="dossier-row"><strong>Technical Specifications & Engineering Notes</strong>${renderCompositionHTML(rec.Composition, "")}</div>
         <div class="dossier-row"><strong>Literature Source / Reference</strong>${escapeAttr(rec.Reference || "-")}</div>
         <div class="dossier-row"><strong>Citation</strong>${escapeAttr(rec.Monument)} (${escapeAttr(rec.State)}, ${formatZoneLabel(rec.Region)}) — ${escapeAttr(rec.Era)}. Material: ${escapeAttr(rec.Material_Type)}. Source: ${escapeAttr(rec.Reference)}. [Medieval Building Materials Database, NIT Rourkela]</div>
       `;
@@ -2380,12 +3050,16 @@
         if (Array.isArray(payload.glossary) && payload.glossary.length > 0) {
           glossaryItems = payload.glossary;
         }
+        if (Array.isArray(payload.team) && payload.team.length > 0) {
+          teamItems = payload.team;
+        }
       }
       updateStats();
       buildStateDropdown();
       renderDataDrivenMap();
       buildDynamicMaterials();
       renderGlossary();
+      renderTeam();
       renderRecords();
       checkHashMonument();
       document.getElementById("syncStatus").textContent = labelText;
@@ -2401,9 +3075,11 @@
           if (cached) {
             applyLoadedData(JSON.parse(cached), "Cached • Syncing...");
           } else {
+            renderTeam();
             renderSkeletons();
           }
         } catch (e) {
+          renderTeam();
           renderSkeletons();
         }
       }
@@ -2419,6 +3095,7 @@
           syncEl.textContent = "Offline (Cached)";
         } else {
           syncEl.textContent = "Offline";
+          renderTeam();
           document.getElementById("records-container").innerHTML = '<div class="loader">Unable to load records. Check internet connection.</div>';
         }
       }
@@ -2470,12 +3147,13 @@
 
     function escapeAttr(str) {
       return String(str || "")
-        .replace(/&/g, "\x26amp;")
-        .replace(/\x22/g, "\x26quot;")
-        .replace(/</g, "\x26lt;")
-        .replace(/>/g, "\x26gt;");
+        .replace(/&/g, "&")
+        .replace(/"/g, """)
+        .replace(/</g, "<")
+        .replace(/>/g, ">");
     }
-function formatReference(refText, query = "") {
+
+    function formatReference(refText, query = "") {
       const raw = String(refText || "-").trim();
       if (!raw || raw === "-") return "-";
       const urlRegex = /(https?:\/\/[^\s<>"']+)/g;
@@ -2488,11 +3166,12 @@ function formatReference(refText, query = "") {
         return highlightText(part, query);
       }).join("");
     }
+
     function highlightText(text, query) {
       const safe = String(text || "-")
-        .replace(/&/g, "\x26amp;")
-        .replace(/</g, "\x26lt;")
-        .replace(/>/g, "\x26gt;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">");
       if (!query || query.trim().length < 2) return safe;
       const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
@@ -2569,14 +3248,14 @@ function formatReference(refText, query = "") {
               <td>${escapeAttr(b.Material_Type)}</td>
             </tr>
             <tr>
-              <th>Composition & Engineering Notes</th>
-              <td>${escapeAttr(a.Composition)}</td>
-              <td>${escapeAttr(b.Composition)}</td>
+              <th>Technical Specifications & Notes</th>
+              <td>${renderCompositionHTML(a.Composition, "")}</td>
+              <td>${renderCompositionHTML(b.Composition, "")}</td>
             </tr>
             <tr>
               <th>Literature Reference</th>
-              <td>${escapeAttr(a.Reference)}</td>
-              <td>${escapeAttr(b.Reference)}</td>
+              <td>${formatReference(a.Reference)}</td>
+              <td>${formatReference(b.Reference)}</td>
             </tr>
           </tbody>
         </table>
@@ -2663,7 +3342,7 @@ function formatReference(refText, query = "") {
                   <th>Monument</th>
                   <th>Era / Dynasty</th>
                   <th>Primary Material</th>
-                  <th>Composition & Engineering Notes</th>
+                  <th>Technical Specifications & Notes</th>
                   <th>Reference</th>
                   <th>Image</th>
                   <th class="no-print">Action</th>
@@ -2679,7 +3358,7 @@ function formatReference(refText, query = "") {
                     <td><strong>${highlightText(r.Monument, rawQuery)}</strong></td>
                     <td>${highlightText(r.Era, rawQuery)}</td>
                     <td>${highlightText(r.Material_Type, rawQuery)}</td>
-                    <td>${highlightText(r.Composition, rawQuery)}</td>
+                    <td>${renderCompositionHTML(r.Composition, rawQuery)}</td>
                     <td>${formatReference(r.Reference, rawQuery)}</td>
                     <td>${r.Image_URL ? `<img class="table-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onclick="openLightbox('${escapeAttr(r.Image_URL)}', '${escapeAttr(r.Monument)}')" onerror="this.outerHTML='-'" />` : "-"}</td>
                     <td class="no-print"><button class="mini-btn" onclick="openEditModal(${idx})">Edit</button></td>
@@ -2706,7 +3385,7 @@ function formatReference(refText, query = "") {
           <div class="card-body-split">
             <div class="card-main detail-grid">
               <div class="mat-row-inline"><strong>Material:</strong> ${renderMaterialTags(r.Material_Type, rawQuery)}</div>
-              <div class="detail-row"><strong>Composition & Notes:</strong> ${highlightText(r.Composition, rawQuery)}</div>
+              <div class="detail-row"><strong>Technical Specifications & Notes:</strong> ${renderCompositionHTML(r.Composition, rawQuery)}</div>
               <div class="detail-row"><strong>Source:</strong> ${formatReference(r.Reference, rawQuery)}</div>
             </div>
             ${r.Image_URL ? `<img class="card-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" loading="lazy" onclick="openLightbox('${escapeAttr(r.Image_URL)}', '${escapeAttr(r.Monument)}')" onerror="this.style.display='none'" />` : ""}
@@ -2765,7 +3444,7 @@ function formatReference(refText, query = "") {
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeLightbox();
-        ["referencePopupModal", "compareModal", "specsModal", "guideModal", "editModal", "glossaryModal"].forEach(closeModal);
+        ["referencePopupModal", "compareModal", "specsModal", "guideModal", "editModal", "glossaryModal", "teamAddModal", "teamEditModal"].forEach(closeModal);
       }
     });
 
@@ -2777,7 +3456,7 @@ function formatReference(refText, query = "") {
         <div class="detail-row"><strong>Geographical Zone:</strong> ${formatZoneLabel(r.Region)} (${escapeAttr(r.State || "-")})</div>
         <div class="detail-row"><strong>Era / Dynasty:</strong> ${escapeAttr(r.Era || "-")}</div>
         <div class="detail-row"><strong>Primary Building Material:</strong> ${escapeAttr(r.Material_Type || "-")}</div>
-        <div class="detail-row"><strong>Composition, Mix Ratio & Engineering Notes:</strong><br>${escapeAttr(r.Composition || "-")}</div>
+        <div class="detail-row"><strong>Technical Specifications & Engineering Notes:</strong>${renderCompositionHTML(r.Composition, "")}</div>
         <div class="detail-row"><strong>Literature Reference:</strong> ${formatReference(r.Reference)}</div>
         <div class="detail-row"><strong>Archive Timestamp:</strong> ${escapeAttr(r.Timestamp || "-")}</div>
       `;
@@ -2803,7 +3482,7 @@ function formatReference(refText, query = "") {
       document.getElementById("editMonument").value = r.Monument || "";
       document.getElementById("editEra").value = r.Era || "";
       document.getElementById("editMaterial").value = r.Material_Type || "";
-      document.getElementById("editComposition").value = r.Composition || "";
+      populateCompositionFields(r.Composition || "", "edit_");
       document.getElementById("editReference").value = r.Reference || "";
       document.getElementById("editImageUrl").value = r.Image_URL || "";
       document.getElementById("editPin").value = "";
@@ -2813,8 +3492,15 @@ function formatReference(refText, query = "") {
 
     async function saveEditedRecord(e) {
       e.preventDefault();
-      const btn = document.getElementById("saveEditBtn");
       const msg = document.getElementById("editStatusMsg");
+      const packedComposition = buildCompositionText("edit_");
+      if (!packedComposition) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Fill in at least one Technical Specification field before saving.";
+        return;
+      }
+
+      const btn = document.getElementById("saveEditBtn");
       btn.disabled = true;
       btn.textContent = "Updating...";
       msg.textContent = "";
@@ -2828,7 +3514,7 @@ function formatReference(refText, query = "") {
         Monument: document.getElementById("editMonument").value.trim(),
         Era: document.getElementById("editEra").value.trim(),
         Material_Type: document.getElementById("editMaterial").value.trim(),
-        Composition: document.getElementById("editComposition").value.trim(),
+        Composition: packedComposition,
         Reference: document.getElementById("editReference").value.trim(),
         Image_URL: document.getElementById("editImageUrl").value.trim()
       };
@@ -2925,7 +3611,7 @@ function formatReference(refText, query = "") {
       const headers = ["Timestamp", "Region", "State", "Monument", "Era", "Material_Type", "Composition", "Reference", "Image_URL"];
       const csvRows = [
         headers.join(","),
-        ...currentFiltered.map(r => headers.map(h => `"${String(r[h] || "").replace(/\x22/g, '""')}"`).join(","))
+        ...currentFiltered.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
       ];
       const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -2938,6 +3624,15 @@ function formatReference(refText, query = "") {
 
     async function submitRecord(e) {
       e.preventDefault();
+      const specErr = document.getElementById("specValidationMsg");
+      const packedComposition = buildCompositionText("");
+      if (!packedComposition) {
+        specErr.classList.remove("hidden");
+        document.getElementById("spec_material").focus();
+        return;
+      }
+      specErr.classList.add("hidden");
+
       const btn = document.getElementById("submitBtn");
       const msg = document.getElementById("statusMsg");
       btn.disabled = true;
@@ -2951,7 +3646,7 @@ function formatReference(refText, query = "") {
         Monument: document.getElementById("Monument").value.trim(),
         Era: document.getElementById("Era").value.trim(),
         Material_Type: document.getElementById("Material_Type").value.trim(),
-        Composition: document.getElementById("Composition").value.trim(),
+        Composition: packedComposition,
         Reference: document.getElementById("Reference").value.trim(),
         Image_URL: document.getElementById("Image_URL").value.trim()
       };
