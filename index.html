@@ -1438,12 +1438,16 @@
 <body>
   <header id="topHeader">
     <div class="header-inner">
-      <img src="nitr-logo.png" alt="NIT Rourkela" class="header-logo" onerror="this.style.display='none'" />
+      <!-- Uncomment when nitr-logo.png is uploaded to repo root:
+      <img src="nitr-logo.png" alt="NIT Rourkela" class="header-logo" />
+      -->
       <div class="header-text">
         <h1>Building Materials in Medieval India</h1>
         <p>Department of Civil Engineering, NIT Rourkela • Indian Knowledge Systems (IKS) Division Project</p>
       </div>
-      <img src="iks-logo.png" alt="IKS Division" class="header-logo" onerror="this.style.display='none'" />
+      <!-- Uncomment when iks-logo.png is uploaded to repo root:
+      <img src="iks-logo.png" alt="IKS Division" class="header-logo" />
+      -->
     </div>
   </header>
 
@@ -1933,7 +1937,7 @@
     </div>
   </div>
 
-  <!-- ADMIN EDIT / DELETE TEAM MEMBER MODAL (PIN-PROTECTED, PHOTO UPLOAD PATH SUPPORT) -->
+  <!-- ADMIN EDIT / DELETE TEAM MEMBER MODAL (PIN-PROTECTED, PHOTO PATH SUPPORT) -->
   <div id="teamEditModal" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'teamEditModal')">
     <div class="modal-box modal-compact">
       <div class="modal-header">
@@ -2101,6 +2105,47 @@
       return `${region} India`;
     }
 
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/"/g, """)
+        .replace(/</g, "<")
+        .replace(/>/g, ">");
+    }
+
+    function jsStr(str) {
+      return escapeAttr(
+        String(str || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/'/g, "\\'")
+          .replace(/\r?\n/g, " ")
+      );
+    }
+
+    function formatReference(refText, query = "") {
+      const raw = String(refText || "-").trim();
+      if (!raw || raw === "-") return "-";
+      const urlRegex = /(https?:\/\/[^\s<>"']+)/g;
+      return raw.split(urlRegex).map((part, i) => {
+        if (!part) return "";
+        if (i % 2 === 1) {
+          const cleanUrl = escapeAttr(part);
+          return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;word-break:break-all;">${cleanUrl}</a>`;
+        }
+        return highlightText(part, query);
+      }).join("");
+    }
+
+    function highlightText(text, query) {
+      const safe = String(text || "-")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">");
+      if (!query || query.trim().length < 2) return safe;
+      const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+    }
+
     /* Field 6 Structured Bullet Pack / Unpack / Render */
     function buildCompositionText(prefix = "") {
       const lines = [];
@@ -2200,7 +2245,7 @@
         const initials = getInitials(m.name);
         const safePhoto = String(m.photoUrl || "").trim();
         const photoHtml = safePhoto
-          ? `<img src="${escapeAttr(safePhoto)}" alt="${escapeAttr(m.name)}" loading="lazy" onclick="openLightbox('${escapeAttr(safePhoto)}', '${escapeAttr(m.name)}')" onerror="this.remove()" />`
+          ? `<img src="${escapeAttr(safePhoto)}" alt="${escapeAttr(m.name)}" loading="lazy" onclick="openLightbox('${jsStr(safePhoto)}', '${jsStr(m.name)}')" onerror="this.remove()" />`
           : "";
 
         let subMeta = "";
@@ -2521,11 +2566,11 @@
       if (!item.imgs || item.imgs.length === 0) return "";
       if (item.imgs.length >= 2) {
         return `<div class="glossary-photo-pair">
-          <img src="${escapeAttr(item.imgs[0])}" alt="${escapeAttr(item.name)} 1" loading="lazy" onclick="openLightbox('${escapeAttr(item.imgs[0])}', '${escapeAttr(item.name)}')" onerror="this.style.display='none'" />
-          <img src="${escapeAttr(item.imgs[1])}" alt="${escapeAttr(item.name)} 2" loading="lazy" onclick="openLightbox('${escapeAttr(item.imgs[1])}', '${escapeAttr(item.name)}')" onerror="this.style.display='none'" />
+          <img src="${escapeAttr(item.imgs[0])}" alt="${escapeAttr(item.name)} 1" loading="lazy" onclick="openLightbox('${jsStr(item.imgs[0])}', '${jsStr(item.name)}')" onerror="this.style.display='none'" />
+          <img src="${escapeAttr(item.imgs[1])}" alt="${escapeAttr(item.name)} 2" loading="lazy" onclick="openLightbox('${jsStr(item.imgs[1])}', '${jsStr(item.name)}')" onerror="this.style.display='none'" />
         </div>`;
       }
-      return `<img class="glossary-photo" src="${escapeAttr(item.imgs[0])}" alt="${escapeAttr(item.name)}" loading="lazy" onclick="openLightbox('${escapeAttr(item.imgs[0])}', '${escapeAttr(item.name)}')" onerror="this.style.display='none'" />`;
+      return `<img class="glossary-photo" src="${escapeAttr(item.imgs[0])}" alt="${escapeAttr(item.name)}" loading="lazy" onclick="openLightbox('${jsStr(item.imgs[0])}', '${jsStr(item.name)}')" onerror="this.style.display='none'" />`;
     }
 
     function formatGlossaryDescription(cleanDesc) {
@@ -2580,7 +2625,7 @@
                           ${item.isCode ? `<span class="is-badge">BIS: ${highlightText(item.isCode, "")}</span>` : ""}
                         </div>
                         <div class="glossary-card-controls">
-                          <span class="mat-chip" onclick="closeModal('referencePopupModal'); filterByMaterialClass('${escapeAttr(item.catKey)}')">${count} logged</span>
+                          <span class="mat-chip" onclick="closeModal('referencePopupModal'); filterByMaterialClass('${jsStr(item.catKey)}')">${count} logged</span>
                           <button type="button" class="icon-edit-btn no-print" title="Edit or delete material" onclick="openGlossaryModal(${item._idx})">✎</button>
                         </div>
                       </div>
@@ -2972,10 +3017,10 @@
         }
 
         const clickHandler = info
-          ? `selectStateFromMap('${escapeAttr(matchKey)}', '${escapeAttr(info.region)}')`
-          : `inspectStatePreview('${escapeAttr(title)}')`;
+          ? `selectStateFromMap('${jsStr(matchKey)}', '${jsStr(info.region)}')`
+          : `inspectStatePreview('${jsStr(title)}')`;
 
-        return `<div class="state-tile ${isActive ? "active-state-tile" : ""}" style="grid-column:${tile.col};grid-row:${tile.row};background:${bg};color:${fg};" title="${escapeAttr(title)}" onmouseenter="inspectStatePreview('${escapeAttr(title)}')" onclick="${clickHandler}">${tile.code}</div>`;
+        return `<div class="state-tile ${isActive ? "active-state-tile" : ""}" style="grid-column:${tile.col};grid-row:${tile.row};background:${bg};color:${fg};" title="${escapeAttr(title)}" onmouseenter="inspectStatePreview('${jsStr(title)}')" onclick="${clickHandler}">${tile.code}</div>`;
       }).join("");
     }
 
@@ -3087,7 +3132,7 @@
       try {
         const res = await fetch(SCRIPT_URL);
         const fresh = await res.json();
-        localStorage.setItem(CACHE_KEY, JSON.stringify(fresh));
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(fresh)); } catch (e) {}
         const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         applyLoadedData(fresh, `Synced ${timeStr}`);
       } catch (err) {
@@ -3143,38 +3188,6 @@
       } else {
         document.getElementById("regionReadout").textContent = "No records yet";
       }
-    }
-
-    function escapeAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/"/g, """)
-        .replace(/</g, "<")
-        .replace(/>/g, ">");
-    }
-
-    function formatReference(refText, query = "") {
-      const raw = String(refText || "-").trim();
-      if (!raw || raw === "-") return "-";
-      const urlRegex = /(https?:\/\/[^\s<>"']+)/g;
-      return raw.split(urlRegex).map((part, i) => {
-        if (!part) return "";
-        if (i % 2 === 1) {
-          const cleanUrl = escapeAttr(part);
-          return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;word-break:break-all;">${cleanUrl}</a>`;
-        }
-        return highlightText(part, query);
-      }).join("");
-    }
-
-    function highlightText(text, query) {
-      const safe = String(text || "-")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">");
-      if (!query || query.trim().length < 2) return safe;
-      const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
     }
 
     function renderMaterialTags(matString, rawQuery) {
@@ -3360,7 +3373,7 @@
                     <td>${highlightText(r.Material_Type, rawQuery)}</td>
                     <td>${renderCompositionHTML(r.Composition, rawQuery)}</td>
                     <td>${formatReference(r.Reference, rawQuery)}</td>
-                    <td>${r.Image_URL ? `<img class="table-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onclick="openLightbox('${escapeAttr(r.Image_URL)}', '${escapeAttr(r.Monument)}')" onerror="this.outerHTML='-'" />` : "-"}</td>
+                    <td>${r.Image_URL ? `<img class="table-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onclick="openLightbox('${jsStr(r.Image_URL)}', '${jsStr(r.Monument)}')" onerror="this.outerHTML='-'" />` : "-"}</td>
                     <td class="no-print"><button class="mini-btn" onclick="openEditModal(${idx})">Edit</button></td>
                   </tr>
                 `;
@@ -3388,7 +3401,7 @@
               <div class="detail-row"><strong>Technical Specifications & Notes:</strong> ${renderCompositionHTML(r.Composition, rawQuery)}</div>
               <div class="detail-row"><strong>Source:</strong> ${formatReference(r.Reference, rawQuery)}</div>
             </div>
-            ${r.Image_URL ? `<img class="card-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" loading="lazy" onclick="openLightbox('${escapeAttr(r.Image_URL)}', '${escapeAttr(r.Monument)}')" onerror="this.style.display='none'" />` : ""}
+            ${r.Image_URL ? `<img class="card-thumb" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" loading="lazy" onclick="openLightbox('${jsStr(r.Image_URL)}', '${jsStr(r.Monument)}')" onerror="this.style.display='none'" />` : ""}
           </div>
           <div class="card-footer">
             <span>Logged: ${r.Timestamp ? String(r.Timestamp).split("T")[0] : "Database Record"}</span>
@@ -3452,7 +3465,7 @@
       if (!r) return;
       document.getElementById("specTitle").textContent = r.Monument || "Monument Specifications";
       document.getElementById("specBody").innerHTML = `
-        ${r.Image_URL ? `<img class="spec-photo" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onclick="openLightbox('${escapeAttr(r.Image_URL)}', '${escapeAttr(r.Monument)}')" onerror="this.style.display='none'" />` : ""}
+        ${r.Image_URL ? `<img class="spec-photo" src="${escapeAttr(r.Image_URL)}" alt="${escapeAttr(r.Monument)}" onclick="openLightbox('${jsStr(r.Image_URL)}', '${jsStr(r.Monument)}')" onerror="this.style.display='none'" />` : ""}
         <div class="detail-row"><strong>Geographical Zone:</strong> ${formatZoneLabel(r.Region)} (${escapeAttr(r.State || "-")})</div>
         <div class="detail-row"><strong>Era / Dynasty:</strong> ${escapeAttr(r.Era || "-")}</div>
         <div class="detail-row"><strong>Primary Building Material:</strong> ${escapeAttr(r.Material_Type || "-")}</div>
