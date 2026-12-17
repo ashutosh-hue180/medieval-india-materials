@@ -1433,19 +1433,33 @@
       .dossier-row { margin-bottom: 10px; font-size: 0.92rem; line-height: 1.55; }
       .dossier-row > strong { color: #7c2d12; display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
     }
+    .header-logo {
+  height: 54px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .header-logo {
+    height: 40px;
+    max-width: 72px;
+  }
+}
   </style>
 </head>
 <body>
   <header id="topHeader">
     <div class="header-inner">
-     
+      <img src="nitr-logo.png" alt="NIT Rourkela" class="header-logo" />
       <div class="header-text">
         <h1>Building Materials in Medieval India</h1>
         <p>Department of Civil Engineering, NIT Rourkela • Indian Knowledge Systems (IKS) Division Project</p>
       </div>
-      <!-- Uncomment when iks-logo.png is uploaded to repo root:
       <img src="iks-logo.png" alt="IKS Division" class="header-logo" />
-      -->
     </div>
   </header>
 
